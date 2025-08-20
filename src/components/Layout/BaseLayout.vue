@@ -1,7 +1,7 @@
-<script setup>
+<script setup lang="ts">
   import { useRouter } from 'vue-router';
   import UserLayoutHeaderAction from '@/components/Layout/UserLayoutHeaderAction.vue';
-  import { getAppName } from '@/utils/common.js';
+  import { getAppName } from '@/utils/common';
 
   const router = useRouter();
 </script>

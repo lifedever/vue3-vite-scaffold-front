@@ -1,56 +1,41 @@
-<script setup>
+<script setup lang="ts">
   import BaseLayout from '@/components/Layout/BaseLayout.vue';
-  import { computed, onMounted, reactive, watch } from 'vue';
+  import { computed, onMounted, reactive } from 'vue';
   import { useRoute, useRouter } from 'vue-router';
-  import { useUserStore } from '@/store/modules/user.js';
-  import { GetMenusByRole, Menus, Role } from '@/utils/Menus.js';
-  import FontAwesomeIcon from '@/components/FontAwesome/vue/FontAwesomeIcon.vue';
 
-  const userStore = useUserStore();
   const router = useRouter();
   const route = useRoute();
 
-  const role = computed(() => userStore.user?.systemUser?.role);
-  const isAdmin = computed(() => role.value === Role.Admin.value);
-  const roleMenus = computed(() => GetMenusByRole());
-  const isAccess = computed(() => {
-    return (route.meta.admin && userStore.isAdminGet) || !route.meta.admin;
-  });
-  const menuTitle = computed(() => route.meta.title);
+  // 示例菜单数据，实际项目中可以从API获取
+  const menus = reactive([
+    {
+      index: 'dashboard',
+      title: '仪表盘',
+      icon: 'dashboard',
+    },
+    {
+      index: 'users',
+      title: '用户管理',
+      icon: 'users',
+    },
+    {
+      index: 'settings',
+      title: '系统设置',
+      icon: 'cog',
+    },
+  ]);
 
-  const data = reactive({});
+  const menuTitle = computed(() => route.meta?.title || '管理后台');
 
-  const handleSelect = menu => {
-    data.currentMenu = menu;
+  const handleSelect = (menu: string) => {
     router.push({
       name: menu,
     });
   };
 
-  watch(
-    () => route.name,
-    value => {
-      if (value === 'Admin') {
-        if (roleMenus.value.length > 0) {
-          const firstMenu = roleMenus.value[0];
-          if (firstMenu.children) {
-            router.replace({
-              name: firstMenu.children[0].index,
-            });
-          }else {
-            router.replace({
-              name: firstMenu.index,
-            });
-          }
-        }
-      }
-    },
-    {
-      immediate: true,
-    }
-  );
-
-  onMounted(() => {});
+  onMounted(() => {
+    // 初始化逻辑
+  });
 </script>
 
 <template>
@@ -60,61 +45,71 @@
         <span>{{ menuTitle }}</span>
       </div>
     </template>
-    <el-container class="base-container" v-if="isAccess">
+    <el-container class="base-container">
       <el-aside width="200px" style="background: #ffffff; padding: 5px 4px">
         <el-menu
           unique-opened
           style="height: calc(100vh - 120px); border-right: none"
-          :default-active="route.meta.menu || route.name"
+          :default-active="route.name"
           @select="handleSelect"
         >
-          <template v-for="menu in roleMenus">
-            <el-sub-menu v-if="menu.children" :index="menu.index">
-              <template #title>
-                <span style="width: 20px; line-height: 1">
-                  <font-awesome-icon :icon="menu.icon" />
-                </span>
-                <span>{{ menu.title }}</span>
-              </template>
-              <template v-for="subMenu in menu.children">
-                <el-menu-item :index="subMenu.index">
-                  <span>{{ subMenu.title }}</span>
-                </el-menu-item>
-              </template>
-            </el-sub-menu>
-
-            <el-menu-item v-else :index="menu.index">
-              <template #title>
-                <span style="width: 20px; line-height: 1">
-                  <font-awesome-icon :icon="menu.icon" />
-                </span>
-                <span>{{ menu.title }}</span>
-              </template>
-            </el-menu-item>
-          </template>
+          <el-menu-item v-for="menu in menus" :key="menu.index" :index="menu.index">
+            <template #title>
+              <span style="width: 20px; line-height: 1">
+                <el-icon><component :is="menu.icon" /></el-icon>
+              </span>
+              <span>{{ menu.title }}</span>
+            </template>
+          </el-menu-item>
         </el-menu>
       </el-aside>
       <el-main style="padding: 0 10px">
-        <router-view></router-view>
+        <div class="welcome-content">
+          <el-card>
+            <h2>欢迎使用Vue3 + TypeScript 脚手架</h2>
+            <p>这是一个基于Vue3、TypeScript、Vite、Element Plus的前端脚手架项目。</p>
+            <el-divider />
+            <h3>主要特性：</h3>
+            <ul>
+              <li>Vue 3 + TypeScript</li>
+              <li>Vite 构建工具</li>
+              <li>Element Plus UI组件库</li>
+              <li>Vue Router 4</li>
+              <li>Pinia 状态管理</li>
+              <li>封装的通用组件</li>
+            </ul>
+          </el-card>
+        </div>
       </el-main>
     </el-container>
-    <el-card
-      v-else
-      header="系统访问限制"
-      style="
-        width: 300px;
-        margin-top: calc(50vh - 200px);
-        margin-left: calc(50% - 150px);
-      "
-    >
-      <el-alert type="error" :closable="false" show-icon>无访问权限</el-alert>
-    </el-card>
   </base-layout>
 </template>
 
 <style scoped lang="less">
   .base-container {
     height: 100%;
+  }
+
+  .welcome-content {
+    padding: 20px;
+
+    h2 {
+      color: var(--el-color-primary);
+      margin-bottom: 16px;
+    }
+
+    h3 {
+      margin: 16px 0 8px 0;
+    }
+
+    ul {
+      margin: 0;
+      padding-left: 20px;
+
+      li {
+        margin: 8px 0;
+      }
+    }
   }
 
   :deep(.el-menu-item) {

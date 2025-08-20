@@ -1,28 +1,35 @@
-<script setup>
-  import KsForm from '@/components/Form/KsForm.vue';
-  import KsFormItemInput from '@/components/Form/KsFormItemInput.vue';
-  import { reactive } from 'vue';
+<script setup lang="ts">
+  import { reactive, ref } from 'vue';
   import { useRouter } from 'vue-router';
-  import { getAppName } from '@/utils/common.js';
+  import { ElMessage } from 'element-plus';
 
   const router = useRouter();
-  const data = reactive({
-    form: {
-      loginName: undefined,
-      password: undefined,
-    },
+  const loading = ref(false);
+
+  const form = reactive({
+    username: '',
+    password: '',
   });
 
-  const handleSuccess = () => {
-    router.push('/');
-  };
+  const handleLogin = async () => {
+    if (!form.username || !form.password) {
+      ElMessage.warning('请输入用户名和密码');
+      return;
+    }
 
-  const handleError = err => {
-    console.log(err);
-  };
+    loading.value = true;
 
-  const wechatLogin = () => {
-    router.push('WechatLogin');
+    try {
+      // 模拟登录请求
+      await new Promise(resolve => setTimeout(resolve, 1000));
+
+      ElMessage.success('登录成功');
+      router.push('/admin');
+    } catch (error) {
+      ElMessage.error('登录失败');
+    } finally {
+      loading.value = false;
+    }
   };
 </script>
 
@@ -32,61 +39,58 @@
       <div class="login-form">
         <div class="form-header">
           <div class="title">
-            <div>{{getAppName()}}</div>
+            <div>Vue3 脚手架</div>
           </div>
-          <div class="sub-title">欢迎回来，请登录您的账户</div>
+          <div class="sub-title">欢迎使用，请登录您的账户</div>
         </div>
 
         <div class="title-list">
           <div class="item">
-            <span class="item-text">系统稳定</span>
+            <span class="item-text">现代化架构</span>
           </div>
           <div class="item">
-            <span class="item-text">服务专业</span>
+            <span class="item-text">TypeScript支持</span>
           </div>
           <div class="item">
-            <span class="item-text">响应快速</span>
+            <span class="item-text">开箱即用</span>
           </div>
         </div>
 
         <div class="form-container">
-          <ks-form
-            :show-icon="false"
-            label-position="top"
-            url="/api/admin/login"
-            :model="data.form"
-            @success="handleSuccess"
-            @error="handleError"
-            :form-data="false"
-            success-message="登录成功"
-            submit-btn-text="立即登录"
-          >
+          <el-form @submit.prevent="handleLogin">
             <div class="input-group">
-              <ks-form-item-input
-                prop="loginName"
-                label=""
-                placeholder="请输入账号"
-                v-model="data.form.loginName"
-                required
-              ></ks-form-item-input>
+              <el-input
+                v-model="form.username"
+                placeholder="请输入用户名"
+                size="large"
+              />
             </div>
 
             <div class="input-group">
-              <ks-form-item-input
+              <el-input
+                v-model="form.password"
                 type="password"
-                prop="password"
-                v-model="data.form.password"
-                label=""
                 placeholder="请输入密码"
-                required
-              ></ks-form-item-input>
+                size="large"
+                @keyup.enter="handleLogin"
+              />
             </div>
 
             <div class="forgot-password">
-              <span class="forgot-text">忘记密码？</span>
-              <span class="contact-text">联系工作人员</span>
+              <span class="forgot-text">演示账号：</span>
+              <span class="contact-text">admin / 123456</span>
             </div>
-          </ks-form>
+
+            <el-button
+              type="primary"
+              size="large"
+              :loading="loading"
+              @click="handleLogin"
+              style="width: 100%"
+            >
+              立即登录
+            </el-button>
+          </el-form>
         </div>
       </div>
     </div>

@@ -73,9 +73,9 @@
   </base-container>
 </template>
 
-<script setup>
+<script setup lang="ts">
   import BaseContainer from '@/components/Container/BaseContainer/BaseContainer.vue';
-  import { get } from '@/core/request.js';
+  import { get } from '@/core/request';
   import _isArray from 'lodash/isArray';
   import { useRoute, useRouter } from 'vue-router';
   import clearObj from '@gefangshuai/frontend-utils/js/object/clearObj.js';

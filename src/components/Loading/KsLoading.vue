@@ -1,6 +1,6 @@
-<script setup>
+<script setup lang="ts">
   import { onMounted, reactive } from 'vue';
-  import emitter from '@/utils/emitter.js';
+  import emitter from '@/utils/emitter';
 
   const data = reactive({
     visible: false,

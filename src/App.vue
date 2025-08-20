@@ -1,5 +1,5 @@
-<script setup>
-  import zhCn from 'element-plus/dist/locale/zh-cn.mjs'
+<script setup lang="ts">
+  import zhCn from 'element-plus/dist/locale/zh-cn.mjs';
   import KsModal from '@/components/Modal/KsModal.vue';
 </script>
 

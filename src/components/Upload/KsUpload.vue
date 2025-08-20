@@ -21,8 +21,8 @@
   </el-upload>
 </template>
 
-<script setup>
-  import { useMessage } from '@/utils/ksMsg.js';
+<script setup lang="ts">
+  import { useMessage } from '@/utils/ksMsg';
   import { computed, ref } from 'vue';
 
   const props = defineProps({

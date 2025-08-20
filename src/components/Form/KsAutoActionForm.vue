@@ -21,11 +21,11 @@
   </el-form>
 </template>
 
-<script setup>
-  import { post } from '@/core/request.js';
+<script setup lang="ts">
+  import { post } from '@/core/request';
   import toFormData from '@gefangshuai/frontend-utils/js/object/toFormData.js';
   import { useMessage } from '@/util/ksMsg.js';
-  import { useModal } from '@/components/Modal/index.js';
+  import { useModal } from '@/components/Modal/index';
   import {onMounted, ref, watch} from "vue";
 
   const props = defineProps({

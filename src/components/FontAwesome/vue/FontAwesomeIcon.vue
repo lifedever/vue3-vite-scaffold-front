@@ -1,4 +1,4 @@
-<script setup>
+<script setup lang="ts">
   import '../css/all.min.css';
 
   const props = defineProps({

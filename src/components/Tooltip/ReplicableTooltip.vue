@@ -1,4 +1,4 @@
-<script setup>
+<script setup lang="ts">
   import { computed, onMounted, reactive, watch } from 'vue';
   import { copyText } from 'vue3-clipboard';
 

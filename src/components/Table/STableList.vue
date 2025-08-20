@@ -50,8 +50,8 @@
   </div>
 </template>
 
-<script setup>
-  import { get } from '@/core/request.js';
+<script setup lang="ts">
+  import { get } from '@/core/request';
   import _isArray from 'lodash/isArray';
   import { useRoute } from 'vue-router';
   import clearObj from '@gefangshuai/frontend-utils/js/object/clearObj.js';

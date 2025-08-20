@@ -164,15 +164,28 @@
   </div>
 </template>
 
-<script setup>
+<script setup lang="ts">
 import { ref, onMounted } from 'vue'
 import { useRouter } from 'vue-router'
 import { ElMessage } from 'element-plus'
 import FontAwesomeButton from '@/components/FontAwesome/vue/FontAwesomeButton.vue'
 
-const router = useRouter()
-const versionInfo = ref(null)
-const loading = ref(true)
+interface VersionInfo {
+  name: string;
+  version: string;
+  buildVersion: string;
+  buildTime: string;
+  environment: string;
+  git: {
+    branch: string;
+    commit: string;
+    commitDate: string;
+  };
+}
+
+const router = useRouter();
+const versionInfo = ref<VersionInfo | null>(null);
+const loading = ref(true);
 
 // 加载版本信息
 const loadVersionInfo = async () => {
@@ -190,15 +203,15 @@ const loadVersionInfo = async () => {
 }
 
 // 获取环境类型样式
-const getEnvType = (env) => {
-  const envMap = {
+const getEnvType = (env: string): string => {
+  const envMap: Record<string, string> = {
     'production': 'success',
     'development': 'info',
     'test': 'warning',
     'staging': 'warning'
-  }
-  return envMap[env] || 'info'
-}
+  };
+  return envMap[env] || 'info';
+};
 
 // 获取时间差
 const getTimeAgo = (timestamp) => {

@@ -1,4 +1,4 @@
-<script setup>
+<script setup lang="ts">
   import Vditor from 'vditor';
   import 'vditor/dist/index.css';
   import { onMounted, reactive, ref } from 'vue';

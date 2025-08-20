@@ -23,9 +23,9 @@
   </base-container>
 </template>
 
-<script setup>
+<script setup lang="ts">
   import BaseContainer from '@/components/Container/BaseContainer/BaseContainer.vue';
-  import { get } from '@/core/request.js';
+  import { get } from '@/core/request';
   import { computed, onMounted, reactive, ref, watch } from 'vue';
 
   const props = defineProps({

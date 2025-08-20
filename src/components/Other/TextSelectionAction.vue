@@ -1,4 +1,4 @@
-<script setup>
+<script setup lang="ts">
   import { computed, onBeforeUnmount, onMounted, reactive, ref } from 'vue';
   import { useMarked } from '@/utils/markdown.js';
 

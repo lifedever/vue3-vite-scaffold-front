@@ -7,7 +7,7 @@
   </el-form-item>
 </template>
 
-<script setup>
+<script setup lang="ts">
 import {computed, reactive} from "vue";
 
   const props = defineProps({

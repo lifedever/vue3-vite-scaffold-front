@@ -8,7 +8,7 @@
     </el-col>
   </el-row>
 </template>
-<script setup>
+<script setup lang="ts">
   const props = defineProps({
     rowConfig: {
       type: Object,

@@ -54,11 +54,11 @@
   </teleport>
 </template>
 
-<script setup>
+<script setup lang="ts">
   import { useRoute, useRouter } from 'vue-router';
   import TextBlock from '@/components/Other/TextBlock.vue';
   import FontAwesomeIcon from '@/components/FontAwesome/vue/FontAwesomeIcon.vue';
-  import { useUserStore } from '@/store/modules/user.js';
+  import { useUserStore } from '@/store/modules/user';
   import { computed, onMounted, reactive, ref, watch } from 'vue';
 
   const userStore = useUserStore();

@@ -16,8 +16,8 @@
   </el-form-item>
 </template>
 
-<script setup>
-  import { checkMail, checkMobile } from '@/utils/validator.js';
+<script setup lang="ts">
+  import { checkMail, checkMobile } from '@/utils/validator';
   import {computed, onMounted, reactive, watch} from "vue";
 
   const props = defineProps({

@@ -1,4 +1,4 @@
-<script setup>
+<script setup lang="ts">
   import _sumBy from 'lodash/sumBy.js';
   import { computed } from 'vue';
 

@@ -70,11 +70,11 @@
   </el-form-item>
 </template>
 
-<script setup>
+<script setup lang="ts">
   import { UploadFilled } from '@element-plus/icons-vue';
   import KsUpload from '@/components/Upload/KsUpload.vue';
   import { computed, reactive, toRaw, watch } from 'vue';
-  import { viewImages } from '@/utils/common.js';
+  import { viewImages } from '@/utils/common';
 
   const props = defineProps({
     label: {

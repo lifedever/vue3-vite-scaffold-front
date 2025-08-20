@@ -1,4 +1,4 @@
-<script setup>
+<script setup lang="ts">
   import KsForm from '@/components/Form/KsForm.vue';
   import KsFormItemInput from '@/components/Form/KsFormItemInput.vue';
   import { reactive } from 'vue';

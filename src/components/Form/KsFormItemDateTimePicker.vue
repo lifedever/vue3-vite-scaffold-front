@@ -13,7 +13,7 @@
   </el-form-item>
 </template>
 
-<script setup>
+<script setup lang="ts">
   import dayjs from 'dayjs';
   import {computed, ref, watch} from "vue";
 

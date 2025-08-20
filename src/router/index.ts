@@ -1,0 +1,28 @@
+import { createRouter, createWebHistory } from 'vue-router';
+import constantRoutes from './routes';
+
+const router = createRouter({
+  history: createWebHistory(),
+  routes: constantRoutes,
+  scrollBehavior(to, from, savedPosition) {
+    if (savedPosition) {
+      return savedPosition;
+    } else {
+      return { top: 0 };
+    }
+  },
+});
+
+// 简化的路由守卫
+router.beforeEach((to, from, next) => {
+  // 如果是匿名路由，直接通过
+  if (to.meta?.anonymous) {
+    next();
+  } else {
+    // 这里可以添加登录验证逻辑
+    // 目前简化为直接通过
+    next();
+  }
+});
+
+export default router;

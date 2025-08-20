@@ -25,9 +25,9 @@
   </el-form-item>
 </template>
 
-<script setup>
+<script setup lang="ts">
   import { checkMail, checkMobile } from '@/util/validator.js';
-  import { get, post } from '@/core/request.js';
+  import { get, post } from '@/core/request';
   import { useMessage } from '@/util/ksMsg.js';
   import toFormData from '@gefangshuai/frontend-utils/js/object/toFormData.js';
   import {computed, onMounted, watch} from "vue";

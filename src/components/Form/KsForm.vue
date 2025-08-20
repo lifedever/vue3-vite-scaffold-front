@@ -33,50 +33,40 @@
   </el-form>
 </template>
 
-<script setup>
-  import { post } from '@/core/request.js';
+<script setup lang="ts">
+  import { post } from '@/core/request';
   import toFormData from '@gefangshuai/frontend-utils/js/object/toFormData.js';
-  import { useMessage } from '@/utils/ksMsg.js';
-  import { useModal } from '@/components/Modal/index.js';
+  import { useMessage } from '@/utils/ksMsg';
+  import { useModal } from '@/components/Modal/index';
   import { onMounted, reactive, ref, toRaw, watch } from 'vue';
   import clearObj from '@gefangshuai/frontend-utils/js/object/clearObj.js';
   import { CircleCheck } from '@element-plus/icons-vue';
 
-  const props = defineProps({
-    model: Object,
-    config: Object,
-    url: String,
-    formData: {
-      type: Boolean,
-      default: true,
-    },
-    submitBtnText: {
-      type: String,
-      default: '保存',
-    },
-    successMessage: {
-      type: String,
-      default: '保存成功',
-    },
-    closeModal: {
-      type: Boolean,
-      default: true,
-    },
-    showCancel: {
-      type: Boolean,
-      default: false,
-    },
-    labelPosition: {
-      type: String,
-      default: 'right',
-    },
-    showIcon: {
-      type: Boolean,
-      default: true,
-    },
-    beforeUpload: Function,
-    hideButton: Boolean,
-    beforeSubmit: Function,
+  interface Props {
+    model?: Record<string, any>;
+    config?: Record<string, any>;
+    url?: string;
+    formData?: boolean;
+    submitBtnText?: string;
+    successMessage?: string;
+    closeModal?: boolean;
+    showCancel?: boolean;
+    labelPosition?: 'left' | 'right' | 'top';
+    showIcon?: boolean;
+    beforeUpload?: Function;
+    hideButton?: boolean;
+    beforeSubmit?: Function;
+  }
+
+  const props = withDefaults(defineProps<Props>(), {
+    formData: true,
+    submitBtnText: '保存',
+    successMessage: '保存成功',
+    closeModal: true,
+    showCancel: false,
+    labelPosition: 'right',
+    showIcon: true,
+    hideButton: false,
   });
 
   const formRef = ref(null);

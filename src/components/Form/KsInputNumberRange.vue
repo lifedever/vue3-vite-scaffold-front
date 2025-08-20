@@ -1,4 +1,4 @@
-<script setup>
+<script setup lang="ts">
   import TextBlock from '@/components/Other/TextBlock.vue';
   import { onMounted, reactive, ref } from 'vue';
 

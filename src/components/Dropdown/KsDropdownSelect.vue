@@ -1,4 +1,4 @@
-<script setup>
+<script setup lang="ts">
   import { ArrowDown } from '@element-plus/icons-vue';
   import TextBlock from '@/components/Other/TextBlock.vue';
   import { onMounted, reactive } from 'vue';

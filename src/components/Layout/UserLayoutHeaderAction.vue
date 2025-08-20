@@ -1,12 +1,12 @@
-<script setup>
+<script setup lang="ts">
   import { ArrowDown, UserFilled } from '@element-plus/icons-vue';
   import TextBlock from '@/components/Other/TextBlock.vue';
-  import { useUserStore } from '@/store/modules/user.js';
+  import { useUserStore } from '@/store/modules/user';
   import { computed, ref, onMounted } from 'vue';
-  import { useConfirm } from '@/components/Confirm/index.js';
-  import { appApi } from '@/api/appApi.js';
+  import { useConfirm } from '@/components/Confirm/index';
+  // import { appApi } from '@/api'; // 已移除业务相关API
   import { useRouter } from 'vue-router';
-  import { useModal } from '@/components/Modal/index.js';
+  import { useModal } from '@/components/Modal/index';
 
   const userStore = useUserStore();
   const userGet = computed(() => userStore.userGet);

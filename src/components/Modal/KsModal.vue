@@ -23,11 +23,21 @@
   </teleport>
 </template>
 
-<script setup>
+<script setup lang="ts">
   import _assign from 'lodash/merge';
-  import emitter from '@/utils/emitter.js';
+  import emitter from '@/utils/emitter';
   import { ref, reactive, onMounted, onBeforeUnmount, watch } from 'vue';
   import { useRoute } from 'vue-router';
+
+  interface ModalView {
+    modal: Record<string, any>;
+    component: any;
+    props: any;
+    ok: (comRef?: any) => void;
+    cancel: () => void;
+    footer?: boolean;
+    visible?: boolean;
+  }
 
   const comRef = ref(null);
   const visible = ref(false);
@@ -39,7 +49,8 @@
       props: null,
       ok: () => {},
       cancel: () => {},
-    },
+      footer: false,
+    } as ModalView,
   });
 
   const init = () => {
@@ -55,12 +66,12 @@
     };
   };
 
-  const openModal = view => {
+  const openModal = (view: Partial<ModalView>) => {
     init();
     state.view = _assign({}, state.view, view);
     visible.value = view.visible || true;
   };
-  const updateModal = viewOpt => {
+  const updateModal = (viewOpt: Partial<ModalView>) => {
     visible.value =
       viewOpt.visible === undefined || viewOpt.visible === null
         ? true
@@ -77,15 +88,15 @@
   };
 
   onMounted(() => {
-    emitter.on('bus_openModal', openModal);
-    emitter.on('bus_updateModal', updateModal);
+    emitter.on('bus_openModal', openModal as any);
+    emitter.on('bus_updateModal', updateModal as any);
     emitter.on('bus_closeModal', closeModal);
 
     console.log('SModal Ready!', JSON.parse(JSON.stringify(emitter)));
   });
   onBeforeUnmount(() => {
-    emitter.off('bus_openModal', openModal);
-    emitter.off('bus_updateModal', updateModal);
+    emitter.off('bus_openModal', openModal as any);
+    emitter.off('bus_updateModal', updateModal as any);
     emitter.off('bus_closeModal', closeModal);
   });
   watch(

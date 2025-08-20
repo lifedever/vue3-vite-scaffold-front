@@ -1,4 +1,4 @@
-<script setup>
+<script setup lang="ts">
   import FontAwesomeIcon from '@/components/FontAwesome/vue/FontAwesomeIcon.vue';
 
   const props = defineProps({

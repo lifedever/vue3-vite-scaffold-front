@@ -38,7 +38,7 @@
   </tree-container>
 </template>
 
-<script setup>
+<script setup lang="ts">
   import TreeContainer from '@/components/Container/TreeContainer/TreeContainer.vue';
   import TableContainer from '@/components/Container/TableContainer/TableContainer.vue';
 
