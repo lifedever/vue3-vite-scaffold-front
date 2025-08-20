@@ -11,7 +11,7 @@
   const menus = reactive([
     {
       index: 'MicroApp',
-      title: '微前端应用',
+      title: '微应用',
       icon: 'fa-solid fa-grid-2',
     },
     {
