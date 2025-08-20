@@ -1,0 +1,146 @@
+import { ref, computed, watch, readonly } from 'vue';
+import type { MenuItem, MenuConfig } from './types';
+import { menuConfig, findMenuById } from './config';
+import MenuUtils from './utils';
+import { microAppStateManager } from '@/utils/microAppState';
+
+// 菜单状态管理
+const activeMenuId = ref<string>('');
+const menuHistory = ref<string[]>([]);
+const userPermissions = ref<string[]>([]);
+
+// 初始化菜单状态
+const initializeMenuState = () => {
+  // 尝试从状态管理器恢复上次的激活菜单
+  const savedActiveApp = microAppStateManager.getActiveApp();
+  if (savedActiveApp && findMenuById(menuConfig.items, savedActiveApp)) {
+    activeMenuId.value = savedActiveApp;
+  } else {
+    // 使用默认菜单
+    activeMenuId.value = menuConfig.defaultActive || '';
+  }
+};
+
+// 菜单组合式函数
+export function useMenu(config?: Partial<MenuConfig>) {
+  const currentConfig = { ...menuConfig, ...config };
+
+  // 初始化菜单状态
+  if (!activeMenuId.value) {
+    initializeMenuState();
+  }
+  
+  // 当前激活的菜单
+  const activeMenu = computed(() => {
+    return findMenuById(currentConfig.items, activeMenuId.value);
+  });
+
+  // 过滤后的菜单列表
+  const filteredMenus = computed(() => {
+    return currentConfig.items.filter(menu => {
+      // 权限检查
+      if (!MenuUtils.checkMenuPermission(menu, userPermissions.value)) {
+        return false;
+      }
+      // 隐藏检查
+      return !menu.meta?.hidden;
+    });
+  });
+
+  // 菜单面包屑
+  const breadcrumb = computed(() => {
+    if (!activeMenuId.value) return [];
+    return MenuUtils.getMenuBreadcrumb(currentConfig.items, activeMenuId.value);
+  });
+
+  // 设置激活菜单
+  const setActiveMenu = (menuId: string) => {
+    const menu = findMenuById(currentConfig.items, menuId);
+    if (!menu) {
+      console.warn(`菜单 ${menuId} 不存在`);
+      return false;
+    }
+
+    // 权限检查
+    if (!MenuUtils.checkMenuPermission(menu, userPermissions.value)) {
+      console.warn(`没有权限访问菜单 ${menuId}`);
+      return false;
+    }
+
+    activeMenuId.value = menuId;
+
+    // 保存到状态管理器
+    microAppStateManager.setActiveApp(menuId);
+
+    // 记录访问历史
+    if (!menuHistory.value.includes(menuId)) {
+      menuHistory.value.push(menuId);
+      // 限制历史记录数量
+      if (menuHistory.value.length > 10) {
+        menuHistory.value.shift();
+      }
+    }
+
+    return true;
+  };
+
+  // 获取菜单参数
+  const getMenuParams = (menuId?: string) => {
+    const menu = findMenuById(currentConfig.items, menuId || activeMenuId.value);
+    return menu?.meta?.params || {};
+  };
+
+  // 检查是否为微应用
+  const isMicroApp = (menuId?: string) => {
+    const menu = findMenuById(currentConfig.items, menuId || activeMenuId.value);
+    return menu?.meta?.isMicroApp || false;
+  };
+
+  // 搜索菜单
+  const searchMenus = (keyword: string) => {
+    return MenuUtils.searchMenus(currentConfig.items, keyword);
+  };
+
+  // 设置用户权限
+  const setUserPermissions = (permissions: string[]) => {
+    userPermissions.value = permissions;
+  };
+
+  // 获取菜单历史
+  const getMenuHistory = () => {
+    return menuHistory.value.slice();
+  };
+
+  // 清除菜单历史
+  const clearMenuHistory = () => {
+    menuHistory.value = [];
+  };
+
+  // 监听菜单变化
+  watch(activeMenuId, (newMenuId, oldMenuId) => {
+    console.log(`菜单切换: ${oldMenuId} -> ${newMenuId}`);
+  });
+
+  return {
+    // 状态
+    activeMenuId: readonly(activeMenuId),
+    activeMenu,
+    filteredMenus,
+    breadcrumb,
+    menuHistory: readonly(menuHistory),
+    
+    // 方法
+    setActiveMenu,
+    getMenuParams,
+    isMicroApp,
+    searchMenus,
+    setUserPermissions,
+    getMenuHistory,
+    clearMenuHistory,
+    
+    // 配置
+    config: currentConfig
+  };
+}
+
+export default useMenu;

@@ -2,13 +2,15 @@
   import { reactive, ref } from 'vue';
   import { useRouter } from 'vue-router';
   import { ElMessage } from 'element-plus';
+  import { useAuth } from '@/utils/auth';
 
   const router = useRouter();
+  const { login } = useAuth();
   const loading = ref(false);
 
   const form = reactive({
-    username: '',
-    password: '',
+    username: 'admin',
+    password: '123456',
   });
 
   const handleLogin = async () => {
@@ -20,13 +22,16 @@
     loading.value = true;
 
     try {
-      // 模拟登录请求
-      await new Promise(resolve => setTimeout(resolve, 1000));
+      const success = await login(form.username, form.password);
 
-      ElMessage.success('登录成功');
-      router.push('/');
+      if (success) {
+        ElMessage.success('登录成功');
+        router.push('/micro');
+      } else {
+        ElMessage.error('用户名或密码错误');
+      }
     } catch (error) {
-      ElMessage.error('登录失败');
+      ElMessage.error('登录失败，请稍后重试');
     } finally {
       loading.value = false;
     }

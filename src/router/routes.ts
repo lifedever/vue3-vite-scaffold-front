@@ -1,4 +1,5 @@
 import type { RouteRecordRaw } from 'vue-router';
+import { generateAutoRoutes } from './autoRoutes';
 
 const constantRoutes: RouteRecordRaw[] = [
   {
@@ -15,37 +16,19 @@ const constantRoutes: RouteRecordRaw[] = [
     },
   },
   {
-    name: 'Login',
-    path: '/login',
-    component: () => import('@/pages/login/Login.vue'),
-    meta: {
-      title: '登录',
-      anonymous: true,
-    },
-  },
-  {
-    name: 'Version',
-    path: '/version',
-    component: () => import('@/pages/version/Version.vue'),
-    meta: {
-      title: '版本信息',
-      anonymous: true,
-    },
-  },
-  {
-    name: 'ServerError',
-    path: '/server-error',
-    component: () => import('@/pages/server-error/ServerError.vue'),
-    meta: {
-      title: '服务器错误',
-      anonymous: true,
-    },
-  },
-  {
     path: '/:pathMatch(.*)*',
     name: 'NotFound',
     redirect: '/',
   },
 ];
 
-export default constantRoutes;
+// 生成自动路由
+const autoRoutes = generateAutoRoutes();
+
+// 合并所有路由
+const allRoutes: RouteRecordRaw[] = [
+  ...constantRoutes,
+  ...autoRoutes
+];
+
+export default allRoutes;

@@ -1,12 +1,15 @@
 <script setup lang="ts">
   import { ref, watch, nextTick, onMounted, onUnmounted } from 'vue';
   import { initMicroApps, startMicroApp, destroyMicroApp, microApps } from '@/utils/wujie';
+  import { buildMicroAppUrl } from '@/utils/microAppParams';
+  import FontAwesomeIcon from '@/components/FontAwesome/vue/FontAwesomeIcon.vue';
 
   interface Props {
     currentApp: {
       id: string;
       title: string;
       url: string;
+      params?: Record<string, any>;
     };
   }
 
@@ -17,13 +20,13 @@
   const useWujie = ref(true); // 是否使用wujie，可以切换为iframe模式
 
   // 启动应用
-  const startApp = async (appId: string, url: string) => {
+  const startApp = async (appId: string, url: string, params?: Record<string, any>) => {
     try {
       loading.value = true;
       error.value = '';
-      
+
       await nextTick();
-      
+
       if (useWujie.value) {
         // 使用wujie模式
         // 销毁其他应用
@@ -33,16 +36,18 @@
           }
         });
 
-        // 启动新应用
-        await startMicroApp(appId, `#wujie-container-${appId}`);
+        // 启动新应用，传递参数
+        await startMicroApp(appId, `#wujie-container-${appId}`, params);
       } else {
         // 使用iframe模式作为降级方案
         const iframe = document.getElementById(`iframe-container-${appId}`) as HTMLIFrameElement;
         if (iframe) {
-          iframe.src = url;
+          // 构建带参数的URL
+          const urlWithParams = buildMicroAppUrl(url, appId, params);
+          iframe.src = urlWithParams;
         }
       }
-      
+
     } catch (err) {
       console.error('Failed to start micro app:', err);
       error.value = '加载子应用失败，请稍后重试';
@@ -50,7 +55,8 @@
       useWujie.value = false;
       const iframe = document.getElementById(`iframe-container-${appId}`) as HTMLIFrameElement;
       if (iframe) {
-        iframe.src = url;
+        const urlWithParams = buildMicroAppUrl(url, appId, params);
+        iframe.src = urlWithParams;
       }
     } finally {
       loading.value = false;
@@ -70,7 +76,7 @@
     () => props.currentApp,
     (newApp) => {
       if (newApp && newApp.id && newApp.url) {
-        startApp(newApp.id, newApp.url);
+        startApp(newApp.id, newApp.url, newApp.params);
       }
     },
     { immediate: true }
@@ -117,7 +123,14 @@
     </div>
 
     <!-- 加载状态 -->
-    <div v-if="loading" class="loading-container" v-loading="loading" element-loading-text="正在加载子应用...">
+    <div v-if="loading" class="loading-container">
+      <div class="loading-content">
+        <FontAwesomeIcon
+          icon="fa-solid fa-spinner"
+          class="loading-icon"
+        />
+        <p>正在加载子应用...</p>
+      </div>
     </div>
 
     <!-- 错误状态 -->
@@ -203,6 +216,32 @@
     display: flex;
     align-items: center;
     justify-content: center;
+
+    .loading-content {
+      text-align: center;
+      color: #666;
+
+      .loading-icon {
+        font-size: 32px;
+        color: #409EFF;
+        animation: rotate 2s linear infinite;
+        margin-bottom: 16px;
+      }
+
+      p {
+        margin: 0;
+        font-size: 14px;
+      }
+    }
+  }
+
+  @keyframes rotate {
+    from {
+      transform: rotate(0deg);
+    }
+    to {
+      transform: rotate(360deg);
+    }
   }
 
   .error-container {

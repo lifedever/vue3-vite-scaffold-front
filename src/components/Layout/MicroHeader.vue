@@ -2,6 +2,8 @@
   import { ref } from 'vue';
   import { User, Setting, SwitchButton, ArrowDown } from '@element-plus/icons-vue';
   import { ElMessage } from 'element-plus';
+  import { useAuth } from '@/utils/auth';
+  import { useRouter } from 'vue-router';
 
   interface Props {
     currentApp: {
@@ -19,11 +21,8 @@
   const props = defineProps<Props>();
   const emit = defineEmits<Emits>();
 
-  // 用户信息
-  const userInfo = ref({
-    name: '管理员',
-    avatar: 'https://cube.elemecdn.com/0/88/03b0d39583f48206768a7534e55bcpng.png'
-  });
+  const router = useRouter();
+  const { currentUser, logout } = useAuth();
 
   // 处理用户菜单点击
   const handleUserMenuClick = (command: string) => {
@@ -31,9 +30,13 @@
       case 'profile':
         ElMessage.info('跳转到个人中心');
         break;
+      case 'settings':
+        ElMessage.info('跳转到系统设置');
+        break;
       case 'logout':
-        ElMessage.success('退出系统');
-        // 这里可以添加退出登录的逻辑
+        logout();
+        ElMessage.success('已退出系统');
+        router.push('/login');
         break;
     }
   };
@@ -64,12 +67,12 @@
     <div class="header-right">
       <el-dropdown @command="handleUserMenuClick" trigger="click">
         <div class="user-info">
-          <el-avatar 
-            :src="userInfo.avatar" 
+          <el-avatar
+            :src="currentUser?.avatar || 'https://cube.elemecdn.com/0/88/03b0d39583f48206768a7534e55bcpng.png'"
             :size="32"
             class="user-avatar"
           />
-          <span class="user-name">{{ userInfo.name }}</span>
+          <span class="user-name">{{ currentUser?.name || '用户' }}</span>
           <el-icon class="dropdown-icon">
             <component is="ArrowDown" />
           </el-icon>

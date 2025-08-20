@@ -1,14 +1,15 @@
 <script setup lang="ts">
   import { getAppName } from '@/utils/common';
-  import { Grid } from '@element-plus/icons-vue';
+  import FontAwesomeIcon from '@/components/FontAwesome/vue/FontAwesomeIcon.vue';
 </script>
 
 <template>
   <div class="micro-logo">
     <div class="logo-icon">
-      <el-icon size="28" color="#1890ff">
-        <Grid />
-      </el-icon>
+      <FontAwesomeIcon
+        icon="fa-solid fa-th-large"
+        style="font-size: 28px; color: #1890ff;"
+      />
     </div>
     <div class="logo-text" v-if="false">
       {{ getAppName() }}

@@ -1,13 +1,7 @@
 <script setup lang="ts">
-  import { Monitor, Setting, User } from '@element-plus/icons-vue';
-
-  interface MenuItem {
-    id: string;
-    icon: string;
-    title: string;
-    path: string;
-    url: string;
-  }
+  import { computed } from 'vue';
+  import type { MenuItem } from '@/menu/types';
+  import FontAwesomeIcon from '@/components/FontAwesome/vue/FontAwesomeIcon.vue';
 
   interface Props {
     menuItems: MenuItem[];
@@ -20,13 +14,6 @@
 
   const props = defineProps<Props>();
   const emit = defineEmits<Emits>();
-
-  // 图标映射
-  const iconMap: Record<string, any> = {
-    'el-icon-monitor': Monitor,
-    'el-icon-setting': Setting,
-    'el-icon-user': User,
-  };
 
   const handleMenuClick = (menuItem: MenuItem) => {
     emit('menu-change', menuItem);
@@ -43,9 +30,14 @@
       @click="handleMenuClick(item)"
     >
       <div class="menu-icon">
-        <el-icon size="20">
-          <component :is="iconMap[item.icon] || Monitor" />
-        </el-icon>
+        <FontAwesomeIcon
+          v-if="item.icon"
+          :icon="item.icon"
+        />
+        <FontAwesomeIcon
+          v-else
+          icon="fa-solid fa-home"
+        />
       </div>
       <div class="menu-title">{{ item.title }}</div>
     </div>

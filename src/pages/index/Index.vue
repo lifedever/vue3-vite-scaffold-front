@@ -24,6 +24,21 @@
       icon: 'grid',
     },
     {
+      index: 'Pages_Dashboard',
+      title: '仪表盘页面',
+      icon: 'dashboard',
+    },
+    {
+      index: 'Pages_User',
+      title: '用户管理',
+      icon: 'users',
+    },
+    {
+      index: 'Pages_System',
+      title: '系统管理',
+      icon: 'cog',
+    },
+    {
       index: 'settings',
       title: '系统设置',
       icon: 'cog',
@@ -92,9 +107,20 @@
             </ul>
             <el-divider />
             <h3>快速体验：</h3>
-            <el-button type="primary" @click="router.push('/micro')">
-              体验微前端应用
-            </el-button>
+            <div class="quick-actions">
+              <el-button type="primary" @click="router.push('/micro')">
+                体验微前端应用
+              </el-button>
+              <el-button type="success" @click="router.push('/pages/dashboard')">
+                查看仪表盘
+              </el-button>
+              <el-button type="info" @click="router.push('/pages/user')">
+                用户管理
+              </el-button>
+              <el-button type="warning" @click="router.push('/pages/system')">
+                系统管理
+              </el-button>
+            </div>
           </el-card>
         </div>
       </el-main>
@@ -126,6 +152,13 @@
       li {
         margin: 8px 0;
       }
+    }
+
+    .quick-actions {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-top: 10px;
     }
   }
 

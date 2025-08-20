@@ -1,52 +1,50 @@
 <script setup lang="ts">
-  import { ref, onMounted } from 'vue';
+  import { ref, computed, onMounted } from 'vue';
   import MicroLogo from './MicroLogo.vue';
   import MicroMenu from './MicroMenu.vue';
   import MicroHeader from './MicroHeader.vue';
   import MicroMain from './MicroMain.vue';
   import MicroMainWujie from './MicroMainWujie.vue';
+  import { useMenu } from '@/menu';
+  import type { MenuItem } from '@/menu/types';
 
-  // 菜单数据
-  const menuItems = ref([
-    {
-      id: 'dashboard',
-      icon: 'el-icon-monitor',
-      title: '仪表盘',
-      path: '/micro/dashboard',
-      url: 'https://www.baidu.com', // 示例外部应用
-    },
-    {
-      id: 'system',
-      icon: 'el-icon-setting',
-      title: '系统管理',
-      path: '/micro/system',
-      url: 'https://element-plus.org', // 示例外部应用
-    },
-    {
-      id: 'user',
-      icon: 'el-icon-user',
-      title: '用户管理',
-      path: '/micro/user',
-      url: 'https://cn.vuejs.org', // 示例外部应用
-    },
-  ]);
-
-  // 当前激活的菜单
-  const activeMenu = ref('dashboard');
-  const currentApp = ref(menuItems.value[0]);
+  // 使用菜单系统
+  const {
+    filteredMenus,
+    activeMenuId,
+    activeMenu,
+    setActiveMenu,
+    getMenuParams,
+    isMicroApp
+  } = useMenu();
 
   // 是否使用高级wujie模式
   const useAdvancedMode = ref(false);
 
+  // 当前应用信息
+  const currentApp = computed(() => {
+    const menu = activeMenu.value;
+    if (!menu) return null;
+
+    return {
+      id: menu.id,
+      title: menu.title,
+      url: menu.url || '',
+      path: menu.path || '',
+      params: getMenuParams(menu.id)
+    };
+  });
+
   // 切换菜单
-  const handleMenuChange = (menuItem: any) => {
-    activeMenu.value = menuItem.id;
-    currentApp.value = menuItem;
+  const handleMenuChange = (menuItem: MenuItem) => {
+    setActiveMenu(menuItem.id);
   };
 
   onMounted(() => {
-    // 初始化第一个应用
-    currentApp.value = menuItems.value[0];
+    // 初始化默认菜单
+    if (filteredMenus.value.length > 0 && !activeMenuId.value) {
+      setActiveMenu(filteredMenus.value[0].id);
+    }
   });
 </script>
 
@@ -62,8 +60,8 @@
       <!-- 菜单区域 -->
       <div class="micro-menu-section">
         <micro-menu
-          :menu-items="menuItems"
-          :active-menu="activeMenu"
+          :menu-items="filteredMenus"
+          :active-menu="activeMenuId"
           @menu-change="handleMenuChange"
         />
       </div>

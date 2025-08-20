@@ -1,15 +1,29 @@
-# 微前端集成框架
+# Vue3 微前端框架脚手架
 
-基于腾讯 wujie 的微前端集成框架，支持主、子应用嵌套的系统结构布局。
+基于 Vue3 + TypeScript + Vite + 腾讯 wujie 的微前端集成框架，采用"约定大于配置"的设计理念，提供开箱即用的微前端解决方案。
 
-## 功能特性
+## 🚀 核心特性
 
-- 🚀 基于腾讯 wujie 微前端框架
-- 🎨 现代化的 UI 设计，左右分栏布局
+### 微前端能力
+- 🏗️ 基于腾讯 wujie 微前端框架
 - 🔄 支持简单模式（iframe）和高级模式（wujie）切换
+- 📡 主子应用参数传递和状态共享
+- 💾 页面刷新状态保持
+- 🎯 开箱即用的示例应用
+
+### 约定大于配置
+- 📁 自动路由生成（支持递归子目录）
+- 🎨 统一的菜单配置系统（支持 FontAwesome 图标）
+- 🔧 全局配置管理
+- 📋 开发工具集成
+- 🎭 主题和国际化支持
+
+### 现代化技术栈
+- ⚡ Vue 3 + TypeScript + Vite
+- 🎨 Element Plus UI 组件库
 - 📱 响应式设计，适配不同屏幕尺寸
 - 🛠 完整的 TypeScript 支持
-- 🎯 开箱即用的示例应用
+- 🔍 开发调试工具
 
 ## 页面布局
 
@@ -132,8 +146,157 @@ const commonConfig = {
 3. 建议为每个子应用配置独立的错误处理
 4. 可以根据业务需求扩展更多的布局组件
 
-## 更多资源
+## 🎯 约定大于配置详解
+
+### 自动路由生成
+
+框架会自动扫描 `src/pages` 目录下的 `Index.vue` 文件，生成对应的路由：
+
+```
+src/pages/dashboard/Index.vue     → /pages/dashboard
+src/pages/user/Index.vue          → /pages/user
+src/pages/user/profile/Index.vue  → /pages/user/profile
+src/pages/user/settings/Index.vue → /pages/user/settings
+```
+
+### 菜单配置系统
+
+在 `src/menu/config.ts` 中配置菜单，支持 FontAwesome 图标：
+
+```typescript
+import { faTachometerAlt } from '@fortawesome/free-solid-svg-icons';
+
+export const menuItems: MenuItem[] = [
+  {
+    id: 'dashboard',
+    title: '仪表盘',
+    icon: faTachometerAlt,
+    path: '/micro/dashboard',
+    url: 'https://example.com',
+    meta: {
+      isMicroApp: true,
+      requireAuth: true,
+      params: { theme: 'light' }
+    }
+  }
+];
+```
+
+### 参数传递机制
+
+主应用可以向子应用传递参数：
+
+```typescript
+// 设置全局参数
+setGlobalParams({
+  token: 'your-token',
+  userId: '123',
+  theme: 'light'
+});
+
+// 设置应用特定参数
+setAppParams('dashboard', {
+  module: 'dashboard',
+  customData: 'value'
+});
+```
+
+### 状态保持
+
+框架自动保存和恢复：
+- 当前激活的应用
+- 应用的URL状态
+- 滚动位置
+- 表单数据
+
+## 🛠️ 开发指南
+
+### 创建新页面
+
+1. 在 `src/pages` 下创建目录
+2. 添加 `Index.vue` 文件
+3. 路由自动生成，无需手动配置
+
+### 添加微应用
+
+1. 在 `src/menu/config.ts` 中添加菜单项
+2. 设置 `meta.isMicroApp: true`
+3. 配置 `url` 和 `params`
+
+### 自定义配置
+
+在 `src/config/index.ts` 中修改全局配置：
+
+```typescript
+const config = {
+  microApp: {
+    enabled: true,
+    defaultAdvancedMode: false,
+    timeout: 30000
+  },
+  router: {
+    autoRoutes: true,
+    routePrefix: '/pages',
+    excludeDirs: ['login', 'micro']
+  }
+};
+```
+
+## 🔧 API 参考
+
+### 菜单系统
+
+```typescript
+import { useMenu } from '@/menu';
+
+const {
+  activeMenuId,
+  activeMenu,
+  filteredMenus,
+  setActiveMenu,
+  getMenuParams
+} = useMenu();
+```
+
+### 参数管理
+
+```typescript
+import {
+  setGlobalParams,
+  getGlobalParams,
+  setAppParams,
+  getAppParams
+} from '@/utils/microAppParams';
+```
+
+### 状态管理
+
+```typescript
+import {
+  setActiveApp,
+  getActiveApp,
+  setAppUrl,
+  getAppUrl
+} from '@/utils/microAppState';
+```
+
+### 认证系统
+
+```typescript
+import { useAuth } from '@/utils/auth';
+
+const {
+  isAuthenticated,
+  currentUser,
+  login,
+  logout
+} = useAuth();
+```
+
+## 📚 更多资源
 
 - [wujie 官方文档](https://github.com/Tencent/wujie)
 - [Element Plus 文档](https://element-plus.org/)
 - [Vue 3 文档](https://cn.vuejs.org/)
+- [FontAwesome 图标库](https://fontawesome.com/icons)
+- [TypeScript 文档](https://www.typescriptlang.org/)
