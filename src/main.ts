@@ -12,11 +12,7 @@ import 'element-plus/es/components/loading/style/css';
 import 'element-plus/es/components/message/style/css';
 import 'element-plus/es/components/message-box/style/css';
 import 'element-plus/theme-chalk/display.css';
-import '@/assets/iconfont/iconfont.css';
-import 'github-markdown-css/github-markdown-light.css';
-import 'highlight.js/styles/github.min.css';
 
-import 'bootstrap/dist/css/bootstrap-grid.min.css';
 import '@/assets/less/var.less';
 import '@/assets/less/override.less';
 import '@/assets/less/index.less';

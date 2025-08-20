@@ -20,18 +20,14 @@
     "@vueuse/core": "^10.9.0",
     "axios": "^1.6.8",
     "big.js": "^7.0.1",
-    "bootstrap": "^5.3.7",
     "dayjs": "^1.11.10",
     "element-plus": "^2.10.4",
-    "github-markdown-css": "^5.8.1",
-    "highlight.js": "^11.11.1",
     "lodash": "^4.17.21",
     "mitt": "^3.0.1",
     "pinia": "^2.1.7",
     "v-viewer": "^3.0.22",
     "vue": "^3.4.21",
-    "vue-router": "^4.3.0",
-
+    "vue-router": "^4.3.0"
   },
   "devDependencies": {
     "@types/lodash": "^4.17.20",
