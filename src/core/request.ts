@@ -8,10 +8,16 @@ const unifiedCatch = (err: any) => {
   console.warn(err);
   if (err.status === 401 && err.code === 'UNAUTHORIZED') {
     location.href = '/login';
-  } else if (err.status === 502 || err.response?.status === 502 || 
-             err.status === 503 || err.response?.status === 503 ||
-             err.status === 500 || err.response?.status === 500 ||
-             err.status === 504 || err.response?.status === 504) {
+  } else if (
+    err.status === 502 ||
+    err.response?.status === 502 ||
+    err.status === 503 ||
+    err.response?.status === 503 ||
+    err.status === 500 ||
+    err.response?.status === 500 ||
+    err.status === 504 ||
+    err.response?.status === 504
+  ) {
     // 服务器错误（500, 502, 503, 504），跳转到专门的错误页面
     // 避免在已经在错误页面时重复跳转造成死循环
     if (router.currentRoute.value.path !== '/server-error') {
@@ -42,7 +48,11 @@ const get = <T = any>(url: string, config?: AxiosRequestConfig): Promise<T> => {
       });
   });
 };
-const del = <T = any>(url: string, config: AxiosRequestConfig = {}, loading = true): Promise<T> => {
+const del = <T = any>(
+  url: string,
+  config: AxiosRequestConfig = {},
+  loading = true
+): Promise<T> => {
   return new Promise((resolve, reject) => {
     if (loading) useMessage().loading('删除中...');
     http
@@ -60,7 +70,11 @@ const del = <T = any>(url: string, config: AxiosRequestConfig = {}, loading = tr
   });
 };
 
-const post = <T = any>(url: string, data?: any, config?: AxiosRequestConfig): Promise<T> => {
+const post = <T = any>(
+  url: string,
+  data?: any,
+  config?: AxiosRequestConfig
+): Promise<T> => {
   return new Promise((resolve, reject) => {
     http
       .post(url, data, config)
@@ -74,7 +88,11 @@ const post = <T = any>(url: string, data?: any, config?: AxiosRequestConfig): Pr
   });
 };
 
-const postForm = <T = any>(url: string, data?: any, config?: AxiosRequestConfig): Promise<T> => {
+const postForm = <T = any>(
+  url: string,
+  data?: any,
+  config?: AxiosRequestConfig
+): Promise<T> => {
   return new Promise((resolve, reject) => {
     http
       .postForm(url, data, config)
@@ -134,7 +152,11 @@ interface DownloadFilePostParams {
  * @param data 请求数据
  * @param fileName 下载文件名称
  */
-const downloadFilePost = ({ url, data, fileName }: DownloadFilePostParams): void => {
+const downloadFilePost = ({
+  url,
+  data,
+  fileName,
+}: DownloadFilePostParams): void => {
   const loading = ElLoading.service({
     lock: true,
     text: '处理中，请稍后...',
@@ -163,7 +185,11 @@ const downloadFilePost = ({ url, data, fileName }: DownloadFilePostParams): void
  * @param data 请求数据
  * @param fileName 下载文件名称
  */
-const downloadFilePostForm = ({ url, data, fileName }: DownloadFilePostParams): void => {
+const downloadFilePostForm = ({
+  url,
+  data,
+  fileName,
+}: DownloadFilePostParams): void => {
   const loading = ElLoading.service({
     lock: true,
     text: '处理中，请稍后...',

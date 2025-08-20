@@ -8,8 +8,8 @@
   });
   const editorRef = ref(null);
   const data = reactive({
-    editor: undefined
-  })
+    editor: undefined,
+  });
   onMounted(() => {
     data.editor = new Vditor(editorRef.value, {
       mode: 'ir',
@@ -45,11 +45,11 @@
   });
 
   const getMdContent = () => {
-    return data.editor.getValue()
-  }
+    return data.editor.getValue();
+  };
   defineExpose({
     getMdContent,
-  })
+  });
 </script>
 
 <template>
@@ -73,7 +73,7 @@
       color: var(--el-text-color);
       font-size: 16px;
       pre {
-         code {
+        code {
           font-size: 14px;
           background: none;
         }
@@ -81,7 +81,7 @@
         &.vditor-ir__marker--pre.vditor-ir__marker {
           background: none;
           code {
-            background: rgba(0,0,0,.04);
+            background: rgba(0, 0, 0, 0.04);
             border: 1px solid var(--el-border-color);
             border-radius: 4px;
             margin-bottom: 10px;
@@ -91,6 +91,4 @@
       }
     }
   }
-
-
 </style>

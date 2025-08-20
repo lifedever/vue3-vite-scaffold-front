@@ -13,7 +13,7 @@
         <slot name="leftHead" v-if="$slots.leftHead"></slot>
         <div v-else>
           <el-link @click="() => router.push('/admin')">
-            <span class="title">{{getAppName()}}</span>
+            <span class="title">{{ getAppName() }}</span>
           </el-link>
         </div>
       </div>

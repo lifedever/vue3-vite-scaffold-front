@@ -61,7 +61,7 @@
    * 取消绑定
    */
   const unbindSelection = e => {
-    if(domRef.value) {
+    if (domRef.value) {
       domRef.value.removeEventListener('mouseup', handleSelected);
     }
   };

@@ -13,39 +13,43 @@
         };
       },
     },
-  })
+  });
 
   const data = reactive({
     value: undefined,
     items: [],
-  })
+  });
 
   const emitter = defineEmits(['update:modelValue']);
-  const handleChange = (e) => {
-    emitter('update:modelValue', e)
-  }
+  const handleChange = e => {
+    emitter('update:modelValue', e);
+  };
 
   const initValue = () => {
-    data.items = props.items.map(o => ({label: o[props.fieldProp.label], value: o[props.fieldProp.value]}));
+    data.items = props.items.map(o => ({
+      label: o[props.fieldProp.label],
+      value: o[props.fieldProp.value],
+    }));
 
-    if(!!data.items.find(o => o.value === props.modelValue)) {
+    if (!!data.items.find(o => o.value === props.modelValue)) {
       data.value = props.modelValue;
-    }else{
+    } else {
       //handleChange(undefined);
     }
-  }
+  };
 
+  watch(
+    () => props.items,
+    newValue => {
+      initValue();
+    },
+    {
+      immediate: true,
+      deep: true,
+    }
+  );
 
-  watch(() => props.items, (newValue) => {
-    initValue();
-  },{
-    immediate: true,
-    deep: true,
-  })
-
-  onMounted(() => {
-
-  })
+  onMounted(() => {});
 </script>
 
 <template>
@@ -58,6 +62,4 @@
   </el-select>
 </template>
 
-<style scoped lang="less">
-
-</style>
+<style scoped lang="less"></style>

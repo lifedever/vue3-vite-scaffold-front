@@ -1,7 +1,7 @@
 <template>
   <div class="table-list" v-loading="data.defaultConfig.loading">
     <el-table
-      :style="{height: height + 'px'}"
+      :style="{ height: height + 'px' }"
       ref="tableRef"
       v-bind="tableConfig"
       :expand-row-keys="expandRowKeys"
@@ -55,7 +55,7 @@
   import _isArray from 'lodash/isArray';
   import { useRoute } from 'vue-router';
   import clearObj from '@gefangshuai/frontend-utils/js/object/clearObj.js';
-  import {computed, onMounted, reactive, ref, watch} from "vue";
+  import { computed, onMounted, reactive, ref, watch } from 'vue';
 
   const props = defineProps({
     config: Object,
@@ -170,9 +170,9 @@
     return tableRef.value.getSelectionRows();
   };
 
-  const handleSortChange = (e) => {
-    emitter('sortChange', e)
-  }
+  const handleSortChange = e => {
+    emitter('sortChange', e);
+  };
 
   watch(
     () => (props.config ? props.config.pagination : undefined),

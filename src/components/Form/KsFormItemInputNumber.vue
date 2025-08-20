@@ -11,13 +11,13 @@
       :placeholder="placeholder || `请输入${label}`"
       @change="updateValue"
     />
-      <slot></slot>
+    <slot></slot>
   </el-form-item>
 </template>
 
 <script setup lang="ts">
   import { checkMail, checkMobile } from '@/utils/validator';
-  import {computed, reactive, watch} from "vue";
+  import { computed, reactive, watch } from 'vue';
 
   const props = defineProps({
     step: {

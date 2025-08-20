@@ -11,7 +11,8 @@
     >
       <template v-slot:append>
         <el-button
-          type="primary" native-type="button"
+          type="primary"
+          native-type="button"
           @click.prevent.stop="handleSendCode"
           :loading="data.loading"
           :disabled="data.time < 60"
@@ -30,7 +31,7 @@
   import { get, post } from '@/core/request';
   import { useMessage } from '@/util/ksMsg.js';
   import toFormData from '@gefangshuai/frontend-utils/js/object/toFormData.js';
-  import {computed, onMounted, watch} from "vue";
+  import { computed, onMounted, watch } from 'vue';
 
   const props = defineProps({
     maxLength: {

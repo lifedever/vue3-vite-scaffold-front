@@ -53,7 +53,11 @@
           :default-active="route.name"
           @select="handleSelect"
         >
-          <el-menu-item v-for="menu in menus" :key="menu.index" :index="menu.index">
+          <el-menu-item
+            v-for="menu in menus"
+            :key="menu.index"
+            :index="menu.index"
+          >
             <template #title>
               <span style="width: 20px; line-height: 1">
                 <el-icon><component :is="menu.icon" /></el-icon>
@@ -67,7 +71,9 @@
         <div class="welcome-content">
           <el-card>
             <h2>欢迎使用Vue3 + TypeScript 脚手架</h2>
-            <p>这是一个基于Vue3、TypeScript、Vite、Element Plus的前端脚手架项目。</p>
+            <p>
+              这是一个基于Vue3、TypeScript、Vite、Element Plus的前端脚手架项目。
+            </p>
             <el-divider />
             <h3>主要特性：</h3>
             <ul>

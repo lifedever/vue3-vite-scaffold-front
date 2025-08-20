@@ -8,7 +8,7 @@
 </template>
 
 <script setup lang="ts">
-import {computed, reactive} from "vue";
+  import { computed, reactive } from 'vue';
 
   const props = defineProps({
     label: {
@@ -17,14 +17,14 @@ import {computed, reactive} from "vue";
     },
     prop: {
       type: String,
-      required: false
+      required: false,
     },
     required: Boolean,
   });
 
   const data = reactive({
-    value: undefined
-  })
+    value: undefined,
+  });
 
   const rules = computed(() => [
     { required: props.required, message: `请选择${props.label}` },

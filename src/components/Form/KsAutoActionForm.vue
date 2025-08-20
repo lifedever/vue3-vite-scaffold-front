@@ -26,7 +26,7 @@
   import toFormData from '@gefangshuai/frontend-utils/js/object/toFormData.js';
   import { useMessage } from '@/util/ksMsg.js';
   import { useModal } from '@/components/Modal/index';
-  import {onMounted, ref, watch} from "vue";
+  import { onMounted, ref, watch } from 'vue';
 
   const props = defineProps({
     model: Object,

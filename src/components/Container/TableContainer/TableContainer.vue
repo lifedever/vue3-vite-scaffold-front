@@ -177,7 +177,7 @@
       params,
     })
       .then(result => {
-        tableRef.value.setScrollTop(0)
+        tableRef.value.setScrollTop(0);
         if (_isArray(result)) {
           // 非分页
           data.defaultConfig.data = result;

@@ -18,7 +18,7 @@
 
 <script setup lang="ts">
   import { get } from '@/core/request';
-  import {onMounted, reactive, watch} from "vue";
+  import { onMounted, reactive, watch } from 'vue';
 
   const props = defineProps({
     url: {

@@ -51,10 +51,10 @@
     useModal().open({
       component: () => import('./GonggaoModal.vue'),
       modal: {
-        width: 800
-      }
-    })
-  }
+        width: 800,
+      },
+    });
+  };
 
   onMounted(() => {
     loadVersionInfo();

@@ -13,13 +13,9 @@ import '@/assets/iconfont/iconfont.css';
 import 'github-markdown-css/github-markdown-light.css';
 import 'highlight.js/styles/github.min.css';
 
-import "bootstrap/dist/css/bootstrap-grid.min.css";
-import "@/assets/less/var.less";
-import "@/assets/less/override.less";
+import 'bootstrap/dist/css/bootstrap-grid.min.css';
+import '@/assets/less/var.less';
+import '@/assets/less/override.less';
 import '@/assets/less/index.less';
 
-createApp(App)
-  .use(store)
-  .use(router)
-  .use(directive)
-  .mount('#app');
+createApp(App).use(store).use(router).use(directive).mount('#app');

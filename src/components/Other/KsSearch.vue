@@ -16,7 +16,9 @@
 <template>
   <text-block>
     <slot></slot>
-    <el-button type="primary" class="mar-left-xs" @click="handleSearch">搜索</el-button>
+    <el-button type="primary" class="mar-left-xs" @click="handleSearch">
+      搜索
+    </el-button>
   </text-block>
 </template>
 

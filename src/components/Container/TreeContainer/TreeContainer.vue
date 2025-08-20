@@ -83,14 +83,17 @@
     }
   };
 
-  watch(() => props.url, value => {
-    loadTreeData()
-  }, {
-    immediate: true
-  })
+  watch(
+    () => props.url,
+    value => {
+      loadTreeData();
+    },
+    {
+      immediate: true,
+    }
+  );
 
-  onMounted(() => {
-  });
+  onMounted(() => {});
 </script>
 
 <style scoped lang="less">

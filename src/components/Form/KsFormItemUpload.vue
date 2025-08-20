@@ -14,7 +14,10 @@
       <template v-if="uploadStyle === 'button'">
         <el-link type="primary" v-if="data.value">
           <div v-if="isImage(data.value)">
-            <img style="width: 120px" :src="`/api/base/attachments/${data.value.id}`" />
+            <img
+              style="width: 120px"
+              :src="`/api/base/attachments/${data.value.id}`"
+            />
             <el-link class="mar-left-lg" @click.stop.prevent="imageClick">
               预览
             </el-link>
@@ -31,7 +34,7 @@
           plain
           type="primary"
         >
-          {{buttonText}}
+          {{ buttonText }}
         </el-button>
       </template>
       <div
@@ -46,7 +49,7 @@
             style="max-width: 100%; max-height: 100%"
             :src="data.value"
           />
-          <div class="text-left" v-else>{{data.value.fileName}}</div>
+          <div class="text-left" v-else>{{ data.value.fileName }}</div>
         </template>
         <template v-else>
           <el-icon class="icon" v-if="showUploadIcon">
@@ -93,7 +96,7 @@
     },
     buttonText: {
       type: String,
-      default: '点击上传'
+      default: '点击上传',
     },
     disabled: {
       type: Boolean,

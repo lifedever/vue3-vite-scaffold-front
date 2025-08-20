@@ -110,8 +110,13 @@
   }
 
   @keyframes float {
-    0%, 100% { transform: translateY(0px) rotate(0deg); }
-    50% { transform: translateY(-20px) rotate(180deg); }
+    0%,
+    100% {
+      transform: translateY(0px) rotate(0deg);
+    }
+    50% {
+      transform: translateY(-20px) rotate(180deg);
+    }
   }
 
   .login-form {
@@ -137,8 +142,14 @@
       bottom: 0;
       border-radius: 24px;
       padding: 1px;
-      background: linear-gradient(145deg, rgba(255,255,255,0.3), rgba(255,255,255,0.1));
-      mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+      background: linear-gradient(
+        145deg,
+        rgba(255, 255, 255, 0.3),
+        rgba(255, 255, 255, 0.1)
+      );
+      mask:
+        linear-gradient(#fff 0 0) content-box,
+        linear-gradient(#fff 0 0);
       mask-composite: exclude;
       pointer-events: none;
     }
@@ -207,7 +218,11 @@
       position: relative;
       padding: 24px 0;
       margin-bottom: 32px;
-      background: linear-gradient(135deg, rgba(102, 126, 234, 0.05) 0%, rgba(118, 75, 162, 0.05) 100%);
+      background: linear-gradient(
+        135deg,
+        rgba(102, 126, 234, 0.05) 0%,
+        rgba(118, 75, 162, 0.05) 100%
+      );
       border-radius: 16px;
       padding: 20px;
 
@@ -258,7 +273,11 @@
       left: -50%;
       width: 200%;
       height: 200%;
-      background: radial-gradient(circle, rgba(255,255,255,0.1) 1px, transparent 1px);
+      background: radial-gradient(
+        circle,
+        rgba(255, 255, 255, 0.1) 1px,
+        transparent 1px
+      );
       background-size: 50px 50px;
       animation: float 20s ease-in-out infinite;
       pointer-events: none;
@@ -271,12 +290,17 @@
       left: 0;
       right: 0;
       bottom: 0;
-      background: linear-gradient(45deg, rgba(255,255,255,0.05) 25%, transparent 25%),
-                  linear-gradient(-45deg, rgba(255,255,255,0.05) 25%, transparent 25%),
-                  linear-gradient(45deg, transparent 75%, rgba(255,255,255,0.05) 75%),
-                  linear-gradient(-45deg, transparent 75%, rgba(255,255,255,0.05) 75%);
+      background:
+        linear-gradient(45deg, rgba(255, 255, 255, 0.05) 25%, transparent 25%),
+        linear-gradient(-45deg, rgba(255, 255, 255, 0.05) 25%, transparent 25%),
+        linear-gradient(45deg, transparent 75%, rgba(255, 255, 255, 0.05) 75%),
+        linear-gradient(-45deg, transparent 75%, rgba(255, 255, 255, 0.05) 75%);
       background-size: 60px 60px;
-      background-position: 0 0, 0 30px, 30px -30px, -30px 0px;
+      background-position:
+        0 0,
+        0 30px,
+        30px -30px,
+        -30px 0px;
       pointer-events: none;
       opacity: 0.3;
     }

@@ -15,11 +15,7 @@
 </script>
 
 <template>
-  <el-table-column
-    :width="width"
-    :label="label"
-    :prop="prop"
-  >
+  <el-table-column :width="width" :label="label" :prop="prop">
     <template v-slot="{ row }">
       <el-tag type="success" v-if="row[prop]">{{ trueText }}</el-tag>
       <el-tag type="warning" v-else>{{ falseText }}</el-tag>

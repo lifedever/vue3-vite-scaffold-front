@@ -5,8 +5,7 @@
 
 <template>
   <el-config-provider :locale="zhCn">
-    <router-view>
-    </router-view>
+    <router-view></router-view>
     <ks-modal></ks-modal>
   </el-config-provider>
 </template>

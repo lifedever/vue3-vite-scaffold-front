@@ -1,5 +1,5 @@
 <script setup lang="ts">
-  import {onMounted, reactive} from 'vue';
+  import { onMounted, reactive } from 'vue';
 
   const props = defineProps({
     modelValue: {
@@ -9,7 +9,7 @@
   });
 
   const data = reactive({
-    value: []
+    value: [],
   });
 
   const emitter = defineEmits(['update:modelValue']);
@@ -33,11 +33,7 @@
     placeholder="请选择"
     :multiple="true"
   >
-    <el-option
-      v-for="opt in options"
-      :label="opt"
-      :value="opt"
-    >
+    <el-option v-for="opt in options" :label="opt" :value="opt">
       {{ opt }}
     </el-option>
   </el-select>

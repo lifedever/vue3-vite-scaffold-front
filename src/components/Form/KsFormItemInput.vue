@@ -3,7 +3,7 @@
     <el-input
       :type="type"
       :disabled="disabled"
-      :autosize="{ minRows: 2}"
+      :autosize="{ minRows: 2 }"
       v-model="data.value"
       :placeholder="placeholder || `请输入${label}`"
       @input="updateValue"
@@ -12,18 +12,18 @@
       :maxlength="maxLength"
     />
     <slot></slot>
-    <div v-if="helpText" class="help-text">{{ helpText}}</div>
+    <div v-if="helpText" class="help-text">{{ helpText }}</div>
   </el-form-item>
 </template>
 
 <script setup lang="ts">
   import { checkMail, checkMobile } from '@/utils/validator';
-  import {computed, onMounted, reactive, watch} from "vue";
+  import { computed, onMounted, reactive, watch } from 'vue';
 
   const props = defineProps({
     maxLength: {
       type: Number,
-      default: 500
+      default: 500,
     },
     type: {
       required: false,
@@ -99,9 +99,9 @@
     emitter('change', data.value);
   };
 
-  const handleBlur = (e) => {
-    emitter('blur', data.value)
-  }
+  const handleBlur = e => {
+    emitter('blur', data.value);
+  };
 
   watch(
     () => props.modelValue,
@@ -113,8 +113,8 @@
     }
   );
   onMounted(() => {
-    data.value = props.modelValue
-  })
+    data.value = props.modelValue;
+  });
 </script>
 
 <style scoped lang="less">

@@ -7,12 +7,12 @@ export const userApi = {
   getCurrentUser: (): Promise<any> => {
     return get('/api/user/current');
   },
-  
+
   // 用户登录
   login: (data: { username: string; password: string }): Promise<any> => {
     return post('/api/user/login', data);
   },
-  
+
   // 用户登出
   logout: (): Promise<any> => {
     return post('/api/user/logout');
@@ -25,22 +25,22 @@ export const exampleApi = {
   getList: (params?: any): Promise<PaginationData> => {
     return get('/api/example/list', { params });
   },
-  
+
   // 获取详情
   getDetail: (id: string | number): Promise<any> => {
     return get(`/api/example/${id}`);
   },
-  
+
   // 创建
   create: (data: any): Promise<any> => {
     return post('/api/example', data);
   },
-  
+
   // 更新
   update: (id: string | number, data: any): Promise<any> => {
     return post(`/api/example/${id}`, data);
   },
-  
+
   // 删除
   delete: (id: string | number): Promise<any> => {
     return post(`/api/example/${id}/delete`);

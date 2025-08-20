@@ -14,7 +14,7 @@
 </template>
 
 <script setup lang="ts">
-import {computed, ref, watch} from "vue";
+  import { computed, ref, watch } from 'vue';
 
   const props = defineProps({
     config: Object,
@@ -28,7 +28,7 @@ import {computed, ref, watch} from "vue";
     },
     type: {
       type: String,
-      default: 'date'
+      default: 'date',
     },
     label: {
       type: String,

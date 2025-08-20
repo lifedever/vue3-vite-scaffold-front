@@ -9,7 +9,7 @@
 </template>
 
 <script setup lang="ts">
-import {ref, watch} from "vue";
+  import { ref, watch } from 'vue';
 
   const props = defineProps({
     config: Object,
@@ -19,11 +19,11 @@ import {ref, watch} from "vue";
     },
     prop: {
       type: String,
-      required: true
+      required: true,
     },
     modelValue: {
       type: Boolean,
-      required: false
+      required: false,
     },
   });
 

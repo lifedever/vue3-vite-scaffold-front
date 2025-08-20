@@ -82,13 +82,14 @@
 
 .fa-icon-duotone(@fa-var) {
   .fa-icon;
-  &:extend(.fa-duotone all); // extends all pseudo-element selectors/rules inside of .fa-duotone
+  &:extend(.fa-duotone
+    all); // extends all pseudo-element selectors/rules inside of .fa-duotone
 
   &::before {
     content: @fa-var;
   }
   &::after {
-    content: %("%s%s", @fa-var, @fa-var);
+    content: %('%s%s', @fa-var, @fa-var);
   }
 }
 
@@ -100,4 +101,3 @@
     content: @fa-var;
   }
 }
-

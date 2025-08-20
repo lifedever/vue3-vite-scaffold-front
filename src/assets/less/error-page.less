@@ -116,7 +116,8 @@
 
     &:hover {
       transform: translateY(-2px);
-      box-shadow: 0 calc(var(--spacing-xs) + 2px) var(--spacing-xl) rgba(0, 0, 0, 0.15);
+      box-shadow: 0 calc(var(--spacing-xs) + 2px) var(--spacing-xl)
+        rgba(0, 0, 0, 0.15);
     }
   }
 }
@@ -171,7 +172,11 @@
 
 // 动画效果
 @keyframes bounce {
-  0%, 20%, 50%, 80%, 100% {
+  0%,
+  20%,
+  50%,
+  80%,
+  100% {
     transform: translateY(0);
   }
   40% {
@@ -192,7 +197,8 @@
 }
 
 @keyframes float {
-  0%, 100% {
+  0%,
+  100% {
     transform: translateY(0px) rotate(0deg);
     opacity: 0.6;
   }
@@ -247,24 +253,24 @@
     padding: calc(var(--spacing-2xl) + var(--spacing-xs)) var(--spacing-xl);
     margin: var(--spacing-xl);
   }
-  
+
   .error-number,
   .error-zero {
     font-size: 60px;
   }
-  
+
   .error-zero {
     width: 50px;
     height: 60px;
     margin: 0 var(--spacing-xs);
   }
-  
+
   .error-zero-inner {
     width: 35px;
     height: 35px;
     border-width: 3px;
   }
-  
+
   .error-message {
     h2 {
       font-size: 24px;
@@ -274,7 +280,7 @@
       font-size: 14px;
     }
   }
-  
+
   .error-actions {
     flex-direction: column;
     align-items: center;
@@ -290,27 +296,28 @@
   .error-page-container {
     min-height: calc(100vh - 160px);
   }
-  
+
   .error-content {
-    padding: calc(var(--spacing-2xl) + var(--spacing-xs)) calc(var(--spacing-lg) - var(--spacing-xs));
+    padding: calc(var(--spacing-2xl) + var(--spacing-xs))
+      calc(var(--spacing-lg) - var(--spacing-xs));
   }
-  
+
   .error-number,
   .error-zero {
     font-size: 50px;
   }
-  
+
   .error-zero {
     width: 45px;
     height: 50px;
   }
-  
+
   .error-zero-inner {
     width: 30px;
     height: 30px;
     border-width: 3px;
   }
-  
+
   .error-message {
     h2 {
       font-size: var(--spacing-xl);
@@ -320,4 +327,4 @@
       font-size: 13px;
     }
   }
-} 
+}

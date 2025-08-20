@@ -17,7 +17,7 @@
     props: {
       spaceBetween: Boolean,
       inline: Boolean,
-      alignTop: Boolean
+      alignTop: Boolean,
     },
   };
 </script>

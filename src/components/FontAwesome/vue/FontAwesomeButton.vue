@@ -8,7 +8,7 @@
     disabled: Boolean,
     size: {
       type: Number,
-      default: 14
+      default: 14,
     },
     type: {
       type: String,

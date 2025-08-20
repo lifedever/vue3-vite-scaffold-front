@@ -49,7 +49,7 @@ body {
       height: var(--component-size-sm);
     }
 
-    &.is-disabled, 
+    &.is-disabled,
     &.is-disabled:hover {
       border: none;
     }
@@ -65,7 +65,7 @@ body {
 
     /* ========== 按钮图标对齐优化 ========== */
     /* 自动检测并优化包含图标的按钮 */
-    &:has(i[class*="fa-"]) {
+    &:has(i[class*='fa-']) {
       .el-button__text-wrapper {
         display: flex;
         align-items: center;
@@ -75,11 +75,11 @@ body {
     }
 
     /* 通用图标按钮样式优化 */
-    i[class*="fa-"] {
+    i[class*='fa-'] {
       font-size: 0.9em;
       line-height: 1;
       flex-shrink: 0;
-      
+
       /* 确保图标不会因为父容器的字体大小变化而变形 */
       &:only-child {
         margin: 0;
@@ -100,7 +100,7 @@ body {
       gap: var(--spacing-xs);
       width: 100%;
 
-      i[class*="fa-"] {
+      i[class*='fa-'] {
         font-size: 0.9em;
         line-height: 1;
         flex-shrink: 0;
@@ -113,26 +113,26 @@ body {
 
     /* 不同尺寸按钮的图标适配 */
     &.el-button--large {
-      i[class*="fa-"] {
+      i[class*='fa-'] {
         font-size: 1em;
       }
     }
 
     &.el-button--small {
-      i[class*="fa-"] {
+      i[class*='fa-'] {
         font-size: 0.8em;
       }
-      
+
       .button-content {
         gap: calc(var(--spacing-xs) * 0.75);
       }
     }
 
     &.el-button--mini {
-      i[class*="fa-"] {
+      i[class*='fa-'] {
         font-size: 0.75em;
       }
-      
+
       .button-content {
         gap: calc(var(--spacing-xs) * 0.5);
       }
@@ -171,12 +171,18 @@ body {
   line-height: 1.8;
   overflow: auto;
 
-  h1, h2, h3, h4, h5, h6 {
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
     border-bottom: none;
     line-height: 1.8;
   }
 
-  ol, ul {
+  ol,
+  ul {
     padding-left: var(--spacing-lg);
 
     li {
@@ -243,7 +249,7 @@ body {
     display: none;
   }
 
-  /* 使用纯CSS实现的spinner动画 - 改用flex居中 */  
+  /* 使用纯CSS实现的spinner动画 - 改用flex居中 */
   &::before {
     content: '';
     width: 20px;
@@ -274,7 +280,7 @@ body {
   box-shadow: 0 2px 12px rgba(0, 0, 0, 0.15) !important;
   border-radius: var(--border-radius-base) !important;
   padding: var(--spacing-md) var(--spacing-lg) !important;
-  
+
   /* 文字样式 */
   .el-message__content {
     color: rgba(255, 255, 255, 0.95) !important;
@@ -292,7 +298,7 @@ body {
     width: 14px !important;
     height: 14px !important;
     flex-shrink: 0;
-    
+
     &::before {
       content: '';
       position: absolute;
@@ -305,7 +311,7 @@ body {
       border-radius: 50%;
       animation: el-loading-spin 1.2s linear infinite;
     }
-    
+
     /* 隐藏默认图标 */
     svg {
       display: none !important;
@@ -327,4 +333,3 @@ body {
     transform: scale(1);
   }
 }
-

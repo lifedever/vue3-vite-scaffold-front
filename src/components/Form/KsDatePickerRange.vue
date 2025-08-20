@@ -1,7 +1,7 @@
 <script setup lang="ts">
   import TextBlock from '@/components/Other/TextBlock.vue';
   import { onMounted, reactive, ref } from 'vue';
-  import {transDateFormat} from "@/util/common.js";
+  import { transDateFormat } from '@/util/common.js';
 
   const props = defineProps({
     modelValue: {
@@ -11,7 +11,7 @@
   });
 
   const data = reactive({
-    value: []
+    value: [],
   });
 
   const emitter = defineEmits(['update:modelValue']);

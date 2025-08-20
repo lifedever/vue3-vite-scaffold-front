@@ -15,8 +15,8 @@
   const style = computed(() => {
     return {
       paddingTop: `calc(50vh - ${props.offsetTop}px)`,
-    }
-  })
+    };
+  });
 </script>
 
 <template>

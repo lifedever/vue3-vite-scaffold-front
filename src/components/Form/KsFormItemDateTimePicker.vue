@@ -15,7 +15,7 @@
 
 <script setup lang="ts">
   import dayjs from 'dayjs';
-  import {computed, ref, watch} from "vue";
+  import { computed, ref, watch } from 'vue';
 
   const props = defineProps({
     config: Object,
@@ -59,7 +59,7 @@
   watch(
     () => props.modelValue,
     value => {
-      newValue.value = value
+      newValue.value = value;
     },
     {
       immediate: true,

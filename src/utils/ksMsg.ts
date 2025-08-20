@@ -19,7 +19,7 @@ const useMessage = (msg: string | null = null) => {
         icon: 'Loading', // 使用loading图标
         duration: 0, // 不自动关闭
         showClose: false,
-        customClass: 'ks-loading-message'
+        customClass: 'ks-loading-message',
       });
     },
     success: (text?: string) => {

@@ -16,7 +16,7 @@ const formatFileSize = fileSizeInBytes => {
   const MB = 1024 * KB;
   const GB = 1024 * MB;
   const TB = 1024 * GB;
-  if(typeof fileSizeInBytes !== 'number') {
+  if (typeof fileSizeInBytes !== 'number') {
     return fileSizeInBytes;
   }
 
@@ -63,13 +63,16 @@ const stripHtmlTags = html => {
  * @param markdownText
  * @returns {*}
  */
-const removeMarkdownMarkup = (markdownText) => {
+const removeMarkdownMarkup = markdownText => {
   // 替换标题标记，保留标题文本
   let text = markdownText.replace(/^(#+)(.*?)\1/gm, '$2');
   // 替换无序列表项，保留列表文本
   text = text.replace(/^(-+)(\s*)(.*)$/gm, '$3');
   // 替换链接，保留链接文本
-  text = text.replace(/($$)(.*?)($$)(.*?)($$)|(!)($$)(.*?)($$)(.*?)($$)|($)(.*?)($)/g, '$2$5$7$9');
+  text = text.replace(
+    /($$)(.*?)($$)(.*?)($$)|(!)($$)(.*?)($$)(.*?)($$)|($)(.*?)($)/g,
+    '$2$5$7$9'
+  );
   // 替换图片，保留图片描述
   text = text.replace(/(\!)($$)(.*?)($$)(.*?)($$)/g, '$3$5');
   // 替换粗体，保留粗体文本
@@ -86,7 +89,7 @@ const removeMarkdownMarkup = (markdownText) => {
   text = text.replace(/($)(.*?)($)/g, '$2');
 
   return text;
-}
+};
 
 /**
  * 将 source 中的属性值赋值给 target，以 target 属性为准，不增加 target，如果 source[key] 为空，则不赋值
@@ -98,8 +101,8 @@ const assignProps = (source, target, excludeKeys = []) => {
   const keys = Object.keys(target);
   keys.forEach(key => {
     if (excludeKeys.indexOf(key) === -1) {
-      if(source[key] !== null && source[key] !== undefined) {
-        target[key] = source[key]
+      if (source[key] !== null && source[key] !== undefined) {
+        target[key] = source[key];
       }
     }
   });
@@ -387,48 +390,48 @@ const viewImages = imageUrls => {
   viewerApi(option);
 };
 
-const convertDocToSup = (text) => {
-  return text.replace(/\[doc(\d+)\]/g, function(match, number) {
-    if(number >= 0 && number <=5) {
-      const nums = ['⑴', '⑵','⑶','⑷', '⑸']
+const convertDocToSup = text => {
+  return text.replace(/\[doc(\d+)\]/g, function (match, number) {
+    if (number >= 0 && number <= 5) {
+      const nums = ['⑴', '⑵', '⑶', '⑷', '⑸'];
       return '<sup>' + nums[number - 1] + '</sup>';
-    }else{
+    } else {
       return '<sup>' + number + '</sup>';
     }
   });
-}
+};
 
- const generateBalancedRandomArray = (n, total) =>{
-   var res = [];   //最后返回的数组
-   var range = total;  //生成随机金额的范围
-   var preTotal = 0;   //已经生成的金额的和
-   for (var i = 0; i < (n - 1); i++) {
-     var item = Math.ceil(Math.random() * (range / 2));
-     res.push(item);
-     range -= item;  //从范围内减去已经生成的金额
-     preTotal += item;   //将已经生成的金额进行累加
-   }
-   res.push(total - preTotal); //最后将剩下的金额添加到数组中
-   return res;
-}
+const generateBalancedRandomArray = (n, total) => {
+  var res = []; //最后返回的数组
+  var range = total; //生成随机金额的范围
+  var preTotal = 0; //已经生成的金额的和
+  for (var i = 0; i < n - 1; i++) {
+    var item = Math.ceil(Math.random() * (range / 2));
+    res.push(item);
+    range -= item; //从范围内减去已经生成的金额
+    preTotal += item; //将已经生成的金额进行累加
+  }
+  res.push(total - preTotal); //最后将剩下的金额添加到数组中
+  return res;
+};
 
-const scrollBottom = (dom, behavior)=> {
+const scrollBottom = (dom, behavior) => {
   dom.scrollTo({
     top: dom.scrollHeight,
     behavior: behavior || 'auto',
   });
-}
+};
 
 const getAppName = () => {
-  return import.meta.env.VITE_APP_NAME
-}
+  return import.meta.env.VITE_APP_NAME;
+};
 
-const getQuery = (dataQuery) => {
+const getQuery = dataQuery => {
   const query = Object.assign({}, {}, dataQuery);
   if (dataQuery.dateRange) {
     if (dataQuery.dateRange.length === 2) {
-      query.startDate = dataQuery.dateRange[0]
-      query.endDate = dataQuery.dateRange[1]
+      query.startDate = dataQuery.dateRange[0];
+      query.endDate = dataQuery.dateRange[1];
     }
   }
   delete query.dateRange;
@@ -437,12 +440,12 @@ const getQuery = (dataQuery) => {
     if (query[key] === 'all') {
       delete query[key];
     }
-  })
+  });
 
-  return query
-}
+  return query;
+};
 
-const truncateUrl =  (url, maxLength = 40, separator = '......') => {
+const truncateUrl = (url, maxLength = 40, separator = '......') => {
   // 如果URL本身就不长，直接返回
   if (url.length <= maxLength) return url;
 
@@ -455,7 +458,7 @@ const truncateUrl =  (url, maxLength = 40, separator = '......') => {
 
   // 组合并返回
   return start + separator + end;
-}
+};
 
 export {
   openNewWindow,

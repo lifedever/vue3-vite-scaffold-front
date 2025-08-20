@@ -24,7 +24,7 @@
         :loading="loading"
       >
         <el-icon v-if="showIcon">
-          <circle-check/>
+          <circle-check />
         </el-icon>
 
         <span>{{ submitBtnText }}</span>

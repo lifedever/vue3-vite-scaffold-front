@@ -5,7 +5,7 @@
 </template>
 
 <script setup lang="ts">
-import {onMounted, reactive, watch} from 'vue';
+  import { onMounted, reactive, watch } from 'vue';
 
   const props = defineProps({
     label: {

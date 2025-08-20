@@ -6,8 +6,8 @@
     mdContent: {
       type: String,
       required: true,
-    }
-  })
+    },
+  });
 
   const htmlContent = computed(() => {
     if (props.mdContent) {
@@ -16,13 +16,10 @@
       return '无';
     }
   });
-
 </script>
 
 <template>
   <div class="markdown-body" v-html="htmlContent"></div>
 </template>
 
-<style scoped lang="less">
-
-</style>
+<style scoped lang="less"></style>
