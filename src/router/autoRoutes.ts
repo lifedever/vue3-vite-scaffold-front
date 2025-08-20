@@ -1,6 +1,8 @@
 import type { RouteRecordRaw } from 'vue-router';
 
-const ROUTE_PREFIX = "Route_"
+export const getRoutePrefix = () => {
+  return 'Route_';
+};
 
 // 路由生成配置
 export interface RouteGenerateConfig {
@@ -44,14 +46,18 @@ export class AutoRouteGenerator {
     // 使用Vite的glob导入功能获取Vue组件
     const modules = (import.meta as any).glob('/src/pages/**/Index.vue');
     // 获取index.js配置文件
-    const configModules = (import.meta as any).glob('/src/pages/**/index.js', { eager: true });
+    const configModules = (import.meta as any).glob('/src/pages/**/index.js', {
+      eager: true,
+    });
 
     const routes: RouteRecordRaw[] = [];
     const configRoutes = new Map<string, RouteRecordRaw[]>();
 
     // 处理index.js配置文件
     Object.keys(configModules).forEach(configPath => {
-      const dirPath = configPath.replace('/src/pages/', '').replace('/index.js', '');
+      const dirPath = configPath
+        .replace('/src/pages/', '')
+        .replace('/index.js', '');
       const config = configModules[configPath];
       if (config.default && Array.isArray(config.default)) {
         configRoutes.set(dirPath, config.default);
@@ -61,7 +67,9 @@ export class AutoRouteGenerator {
     Object.keys(modules).forEach(path => {
       const routeInfo = this.parseRoutePath(path);
       if (routeInfo) {
-        const dirPath = path.replace('/src/pages/', '').replace('/Index.vue', '');
+        const dirPath = path
+          .replace('/src/pages/', '')
+          .replace('/Index.vue', '');
 
         // 检查是否有对应的index.js配置
         if (configRoutes.has(dirPath)) {
@@ -97,23 +105,33 @@ export class AutoRouteGenerator {
       .replace('/Index.vue', '');
 
     // 检查是否在排除列表中
-    if (this.config.excludeDirs.some(exclude => cleanPath.startsWith(exclude))) {
+    if (
+      this.config.excludeDirs.some(exclude => cleanPath.startsWith(exclude))
+    ) {
       return null;
     }
 
     // 生成路由路径
     const routePath = cleanPath === '' ? '/' : `/${cleanPath}`;
-    
+
     // 生成路由名称
-    const routeName = cleanPath === '' ? 'Home' :
-      ROUTE_PREFIX + cleanPath.split('/').map(segment =>
-        segment.charAt(0).toUpperCase() + segment.slice(1)
-      ).join('_');
+    const routeName =
+      cleanPath === ''
+        ? 'Home'
+        : getRoutePrefix() +
+          cleanPath
+            .split('/')
+            .map(segment => segment.charAt(0).toUpperCase() + segment.slice(1))
+            .join('_');
 
     // 生成标题
     const lastSegment = cleanPath.split('/').pop();
-    const title = cleanPath === '' ? '首页' :
-      lastSegment ? lastSegment.charAt(0).toUpperCase() + lastSegment.slice(1) : '';
+    const title =
+      cleanPath === ''
+        ? '首页'
+        : lastSegment
+          ? lastSegment.charAt(0).toUpperCase() + lastSegment.slice(1)
+          : '';
 
     return {
       name: routeName,
@@ -122,21 +140,22 @@ export class AutoRouteGenerator {
       meta: {
         title,
         requireAuth: false,
-        order: cleanPath.split('/').length
-      }
+        order: cleanPath.split('/').length,
+      },
     };
   }
 
   // 创建路由记录
-  private createRoute(routeInfo: AutoRouteInfo, component: () => Promise<any>): RouteRecordRaw {
-    const route: RouteRecordRaw = {
+  private createRoute(
+    routeInfo: AutoRouteInfo,
+    component: () => Promise<any>
+  ): RouteRecordRaw {
+    return {
       name: routeInfo.name,
       path: routeInfo.path,
       component,
-      meta: routeInfo.meta
+      meta: routeInfo.meta,
     };
-
-    return route;
   }
 
   // 构建路由树结构
@@ -152,7 +171,7 @@ export class AutoRouteGenerator {
     // 构建父子关系
     routes.forEach(route => {
       const parentPath = this.getParentPath(route.path);
-      
+
       if (parentPath && routeMap.has(parentPath)) {
         const parent = routeMap.get(parentPath)!;
         if (!parent.children) {
@@ -171,7 +190,7 @@ export class AutoRouteGenerator {
   private getParentPath(path: string): string | null {
     const segments = path.split('/').filter(Boolean);
     if (segments.length <= 1) return null;
-    
+
     const parentSegments = segments.slice(0, -1);
     return this.config.routePrefix + '/' + parentSegments.join('/');
   }
@@ -181,18 +200,19 @@ export class AutoRouteGenerator {
 const defaultConfig: RouteGenerateConfig = {
   pagesDir: '/src/pages',
   recursive: true,
-  excludeDirs: ['server-error', 'version', 'micro', 'index', '404'],
+  excludeDirs: ['index'],
   routePrefix: '',
-  defaultLayout: undefined
+  defaultLayout: undefined,
 };
 
 // 生成自动路由
-export const generateAutoRoutes = (config?: Partial<RouteGenerateConfig>): RouteRecordRaw[] => {
+export const generateAutoRoutes = (
+  config?: Partial<RouteGenerateConfig>
+): RouteRecordRaw[] => {
   const finalConfig = { ...defaultConfig, ...config };
   const generator = new AutoRouteGenerator(finalConfig);
   return generator.generateRoutes();
 };
-
 
 export default {
   AutoRouteGenerator,

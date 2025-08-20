@@ -94,7 +94,7 @@ const defaultConfig: AppConfig = {
   router: {
     autoRoutes: true,
     routePrefix: '/pages',
-    excludeDirs: ['login', 'server-error', 'version', 'micro'],
+    excludeDirs: ['login', 'server-error', 'version'],
     guards: true
   },
 

@@ -3,6 +3,11 @@ import { generateAutoRoutes } from './autoRoutes';
 
 const constantRoutes: RouteRecordRaw[] = [
   {
+    name: 'Index',
+    path: '/',
+    component: () => import('@/pages/index/Index.vue')
+  },
+  {
     path: '/:pathMatch(.*)*',
     name: 'NotFound',
     component: () => import('@/pages/404/Index.vue'),

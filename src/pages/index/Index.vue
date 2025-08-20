@@ -3,7 +3,7 @@
   import { computed, onMounted, reactive } from 'vue';
   import { useRoute, useRouter } from 'vue-router';
   import FontAwesomeIcon from '@/components/FontAwesome/vue/FontAwesomeIcon.vue';
-
+  import { getRoutePrefix } from '@/router/autoRoutes.ts';
   const router = useRouter();
   const route = useRoute();
 
@@ -15,7 +15,7 @@
       icon: 'fa-solid fa-grid-2',
     },
     {
-      index: 'Route_Dashboard',
+      index: getRoutePrefix() + 'Dashboard',
       title: '仪表盘',
       icon: 'fa-solid fa-dashboard',
     },
@@ -25,17 +25,17 @@
       icon: 'fa-solid fa-users',
     },
     {
-      index: 'Route_User_Settings',
+      index: getRoutePrefix() + 'User_Settings',
       title: '用户资料',
       icon: 'fa-solid fa-user',
     },
     {
-      index: 'Route_User_Profile',
+      index: getRoutePrefix() + 'User_Profile',
       title: '用户设置',
       icon: 'fa-solid fa-gear',
     },
     {
-      index: 'Route_System',
+      index: getRoutePrefix() + 'System',
       title: '系统管理',
       icon: 'fa-solid fa-sliders',
     },
