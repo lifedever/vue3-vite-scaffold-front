@@ -7,6 +7,14 @@ const constantRoutes: RouteRecordRaw[] = [
     component: () => import('@/pages/index/Index.vue')
   },
   {
+    name: 'MicroApp',
+    path: '/micro',
+    component: () => import('@/pages/micro/MicroApp.vue'),
+    meta: {
+      title: '微前端应用',
+    },
+  },
+  {
     name: 'Login',
     path: '/login',
     component: () => import('@/pages/login/Login.vue'),

@@ -3,6 +3,7 @@ import App from './App.vue';
 import store from './store';
 import router from '@/router';
 import directive from './directive';
+import WujieVue from 'wujie-vue3';
 
 import '@gefangshuai/frontend-utils/less/index.less';
 import 'element-plus/es/components/loading/style/css';
@@ -18,4 +19,4 @@ import '@/assets/less/var.less';
 import '@/assets/less/override.less';
 import '@/assets/less/index.less';
 
-createApp(App).use(store).use(router).use(directive).mount('#app');
+createApp(App).use(store).use(router).use(directive).use(WujieVue).mount('#app');

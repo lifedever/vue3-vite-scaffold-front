@@ -4,7 +4,7 @@ import constantRoutes from './routes';
 const router = createRouter({
   history: createWebHistory(),
   routes: constantRoutes,
-  scrollBehavior(to, from, savedPosition) {
+  scrollBehavior(_to, _from, savedPosition) {
     if (savedPosition) {
       return savedPosition;
     } else {
@@ -14,7 +14,7 @@ const router = createRouter({
 });
 
 // 简化的路由守卫
-router.beforeEach((to, from, next) => {
+router.beforeEach((to, _from, next) => {
   // 如果是匿名路由，直接通过
   if (to.meta?.anonymous) {
     next();

@@ -19,6 +19,11 @@
       icon: 'users',
     },
     {
+      index: 'MicroApp',
+      title: '微前端应用',
+      icon: 'grid',
+    },
+    {
       index: 'settings',
       title: '系统设置',
       icon: 'cog',
@@ -83,7 +88,13 @@
               <li>Vue Router 4</li>
               <li>Pinia 状态管理</li>
               <li>封装的通用组件</li>
+              <li>🆕 集成腾讯wujie微前端框架</li>
             </ul>
+            <el-divider />
+            <h3>快速体验：</h3>
+            <el-button type="primary" @click="router.push('/micro')">
+              体验微前端应用
+            </el-button>
           </el-card>
         </div>
       </el-main>

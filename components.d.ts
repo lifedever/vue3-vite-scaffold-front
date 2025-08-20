@@ -22,11 +22,16 @@ declare module 'vue' {
     ElDropdown: typeof import('element-plus/es')['ElDropdown']
     ElDropdownItem: typeof import('element-plus/es')['ElDropdownItem']
     ElDropdownMenu: typeof import('element-plus/es')['ElDropdownMenu']
+    ElEmpty: typeof import('element-plus/es')['ElEmpty']
     ElIcon: typeof import('element-plus/es')['ElIcon']
     ElLink: typeof import('element-plus/es')['ElLink']
+    ElLoadingDirective: typeof import('element-plus/es')['ElLoadingDirective']
     ElMain: typeof import('element-plus/es')['ElMain']
     ElMenu: typeof import('element-plus/es')['ElMenu']
     ElMenuItem: typeof import('element-plus/es')['ElMenuItem']
+    ElResult: typeof import('element-plus/es')['ElResult']
+    ElSwitch: typeof import('element-plus/es')['ElSwitch']
+    ElTag: typeof import('element-plus/es')['ElTag']
     FontAwesomeButton: typeof import('./src/components/FontAwesome/vue/FontAwesomeButton.vue')['default']
     FontAwesomeCircleButton: typeof import('./src/components/FontAwesome/vue/FontAwesomeCircleButton.vue')['default']
     FontAwesomeIcon: typeof import('./src/components/FontAwesome/vue/FontAwesomeIcon.vue')['default']
@@ -61,6 +66,12 @@ declare module 'vue' {
     KsUpload: typeof import('./src/components/Upload/KsUpload.vue')['default']
     MdEditor: typeof import('./src/components/MD/MdEditor.vue')['default']
     MdRender: typeof import('./src/components/MD/MdRender.vue')['default']
+    MicroHeader: typeof import('./src/components/Layout/MicroHeader.vue')['default']
+    MicroLayout: typeof import('./src/components/Layout/MicroLayout.vue')['default']
+    MicroLogo: typeof import('./src/components/Layout/MicroLogo.vue')['default']
+    MicroMain: typeof import('./src/components/Layout/MicroMain.vue')['default']
+    MicroMainWujie: typeof import('./src/components/Layout/MicroMainWujie.vue')['default']
+    MicroMenu: typeof import('./src/components/Layout/MicroMenu.vue')['default']
     ReplicableTooltip: typeof import('./src/components/Tooltip/ReplicableTooltip.vue')['default']
     RouterLink: typeof import('vue-router')['RouterLink']
     RouterView: typeof import('vue-router')['RouterView']
@@ -76,5 +87,8 @@ declare module 'vue' {
     TreeTableContainer: typeof import('./src/components/Container/TreeContainer/TreeTableContainer.vue')['default']
     UserLayoutHeaderAction: typeof import('./src/components/Layout/UserLayoutHeaderAction.vue')['default']
     VerticalCenterBlock: typeof import('./src/components/Other/VerticalCenterBlock.vue')['default']
+  }
+  export interface ComponentCustomProperties {
+    vLoading: typeof import('element-plus/es')['ElLoadingDirective']
   }
 }
