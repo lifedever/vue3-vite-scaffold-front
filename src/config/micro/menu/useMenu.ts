@@ -1,6 +1,6 @@
-import { ref, computed, watch, readonly } from 'vue';
+import { ref, computed, watch, readonly, onMounted } from 'vue';
 import type { MenuItem, MenuConfig } from './types.ts';
-import { menuConfig, findMenuById } from './config.ts';
+import { getAllMenus, menuConfig, findMenuById, getMenuParams } from './config.ts';
 import MenuUtils from './utils.ts';
 import { microAppStateManager } from '@/utils/microAppState.ts';
 
@@ -8,16 +8,36 @@ import { microAppStateManager } from '@/utils/microAppState.ts';
 const activeMenuId = ref<string>('');
 const menuHistory = ref<string[]>([]);
 const userPermissions = ref<string[]>([]);
+const menuItems = ref<MenuItem[]>([]);
+const menuLoading = ref<boolean>(false);
+
+// 加载菜单数据
+const loadMenus = async () => {
+  try {
+    menuLoading.value = true;
+    const menus = await getAllMenus();
+    menuItems.value = menus;
+
+    // 初始化菜单状态
+    initializeMenuState();
+  } catch (error) {
+    console.error('加载菜单失败:', error);
+    menuItems.value = [];
+  } finally {
+    menuLoading.value = false;
+  }
+};
 
 // 初始化菜单状态
 const initializeMenuState = () => {
   // 尝试从状态管理器恢复上次的激活菜单
   const savedActiveApp = microAppStateManager.getActiveApp();
-  if (savedActiveApp && findMenuById(menuConfig.items, savedActiveApp)) {
+  if (savedActiveApp && findMenuById(menuItems.value, savedActiveApp)) {
     activeMenuId.value = savedActiveApp;
   } else {
     // 使用默认菜单
-    activeMenuId.value = menuConfig.defaultActive || '';
+    const firstMicroApp = menuItems.value.find(item => item.meta?.isMicroApp);
+    activeMenuId.value = firstMicroApp?.id || menuConfig.defaultActive || '';
   }
 };
 
@@ -25,19 +45,19 @@ const initializeMenuState = () => {
 export function useMenu(config?: Partial<MenuConfig>) {
   const currentConfig = { ...menuConfig, ...config };
 
-  // 初始化菜单状态
-  if (!activeMenuId.value) {
-    initializeMenuState();
+  // 初始化菜单数据
+  if (menuItems.value.length === 0 && !menuLoading.value) {
+    loadMenus();
   }
   
   // 当前激活的菜单
   const activeMenu = computed(() => {
-    return findMenuById(currentConfig.items, activeMenuId.value);
+    return findMenuById(menuItems.value, activeMenuId.value);
   });
 
   // 过滤后的菜单列表
   const filteredMenus = computed(() => {
-    return currentConfig.items.filter(menu => {
+    return menuItems.value.filter(menu => {
       // 权限检查
       if (!MenuUtils.checkMenuPermission(menu, userPermissions.value)) {
         return false;
@@ -50,12 +70,12 @@ export function useMenu(config?: Partial<MenuConfig>) {
   // 菜单面包屑
   const breadcrumb = computed(() => {
     if (!activeMenuId.value) return [];
-    return MenuUtils.getMenuBreadcrumb(currentConfig.items, activeMenuId.value);
+    return MenuUtils.getMenuBreadcrumb(menuItems.value, activeMenuId.value);
   });
 
   // 设置激活菜单
   const setActiveMenu = (menuId: string) => {
-    const menu = findMenuById(currentConfig.items, menuId);
+    const menu = findMenuById(menuItems.value, menuId);
     if (!menu) {
       console.warn(`菜单 ${menuId} 不存在`);
       return false;
@@ -128,7 +148,9 @@ export function useMenu(config?: Partial<MenuConfig>) {
     filteredMenus,
     breadcrumb,
     menuHistory: readonly(menuHistory),
-    
+    menuLoading: readonly(menuLoading),
+    menuItems: readonly(menuItems),
+
     // 方法
     setActiveMenu,
     getMenuParams,
@@ -137,7 +159,8 @@ export function useMenu(config?: Partial<MenuConfig>) {
     setUserPermissions,
     getMenuHistory,
     clearMenuHistory,
-    
+    loadMenus, // 暴露加载方法
+
     // 配置
     config: currentConfig
   };

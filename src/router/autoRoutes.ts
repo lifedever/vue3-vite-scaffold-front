@@ -28,6 +28,7 @@ export interface AutoRouteInfo {
     requireAuth?: boolean;
     layout?: string;
     order?: number;
+    dynamicSegments?: string[]; // 动态路由参数段
     [key: string]: any;
   };
   children?: AutoRouteInfo[];
@@ -64,9 +65,12 @@ export class AutoRouteGenerator {
       }
     });
 
+    console.log('📁 发现的Index.vue文件:', Object.keys(modules));
+
     Object.keys(modules).forEach(path => {
       const routeInfo = this.parseRoutePath(path);
       if (routeInfo) {
+        console.log(`✅ 生成路由: ${routeInfo.name} -> ${routeInfo.path} (${path})`);
         const dirPath = path
           .replace('/src/pages/', '')
           .replace('/Index.vue', '');
@@ -81,6 +85,8 @@ export class AutoRouteGenerator {
           const route = this.createRoute(routeInfo, modules[path]);
           routes.push(route);
         }
+      } else {
+        console.log(`❌ 跳过文件: ${path}`);
       }
     });
 
@@ -94,7 +100,13 @@ export class AutoRouteGenerator {
       return a.path.localeCompare(b.path);
     });
 
-    return this.buildRouteTree(routes);
+    const finalRoutes = this.buildRouteTree(routes);
+    console.log('🚀 最终自动路由列表:', finalRoutes.map(r => ({
+      name: r.name,
+      path: r.path,
+      dynamicSegments: r.meta?.dynamicSegments
+    })));
+    return finalRoutes;
   }
 
   // 解析路由路径
@@ -111,18 +123,8 @@ export class AutoRouteGenerator {
       return null;
     }
 
-    // 生成路由路径
-    const routePath = cleanPath === '' ? '/' : `/${cleanPath}`;
-
-    // 生成路由名称
-    const routeName =
-      cleanPath === ''
-        ? 'Home'
-        : getRoutePrefix() +
-          cleanPath
-            .split('/')
-            .map(segment => segment.charAt(0).toUpperCase() + segment.slice(1))
-            .join('_');
+    // 处理动态路由参数和生成路由路径
+    const { routePath, routeName, dynamicSegments } = this.processRouteSegments(cleanPath);
 
     // 生成标题
     const lastSegment = cleanPath.split('/').pop();
@@ -130,7 +132,7 @@ export class AutoRouteGenerator {
       cleanPath === ''
         ? '首页'
         : lastSegment
-          ? lastSegment.charAt(0).toUpperCase() + lastSegment.slice(1)
+          ? this.formatSegmentTitle(lastSegment)
           : '';
 
     return {
@@ -141,8 +143,57 @@ export class AutoRouteGenerator {
         title,
         requireAuth: false,
         order: cleanPath.split('/').length,
+        dynamicSegments, // 记录动态参数段
       },
     };
+  }
+
+  // 处理路由段，支持动态参数
+  private processRouteSegments(cleanPath: string): {
+    routePath: string;
+    routeName: string;
+    dynamicSegments: string[];
+  } {
+    if (cleanPath === '') {
+      return {
+        routePath: '/',
+        routeName: 'Home',
+        dynamicSegments: [],
+      };
+    }
+
+    const segments = cleanPath.split('/');
+    const routeSegments: string[] = [];
+    const nameSegments: string[] = [];
+    const dynamicSegments: string[] = [];
+
+    segments.forEach(segment => {
+      if (segment.startsWith('_')) {
+        // 动态参数段：_id -> :id
+        const paramName = segment.slice(1); // 移除下划线
+        routeSegments.push(`:${paramName}`);
+        nameSegments.push(this.formatSegmentTitle(paramName));
+        dynamicSegments.push(paramName);
+      } else {
+        // 普通段
+        routeSegments.push(segment);
+        nameSegments.push(this.formatSegmentTitle(segment));
+      }
+    });
+
+    const routePath = '/' + routeSegments.join('/');
+    const routeName = getRoutePrefix() + nameSegments.join('_');
+
+    return {
+      routePath,
+      routeName,
+      dynamicSegments,
+    };
+  }
+
+  // 格式化段标题（首字母大写）
+  private formatSegmentTitle(segment: string): string {
+    return segment.charAt(0).toUpperCase() + segment.slice(1);
   }
 
   // 创建路由记录
@@ -158,41 +209,20 @@ export class AutoRouteGenerator {
     };
   }
 
-  // 构建路由树结构
+  // 构建路由树结构（扁平化处理，不构建嵌套）
   private buildRouteTree(routes: RouteRecordRaw[]): RouteRecordRaw[] {
-    const routeMap = new Map<string, RouteRecordRaw>();
-    const rootRoutes: RouteRecordRaw[] = [];
-
-    // 创建路由映射
-    routes.forEach(route => {
-      routeMap.set(route.path, route);
-    });
-
-    // 构建父子关系
-    routes.forEach(route => {
-      const parentPath = this.getParentPath(route.path);
-
-      if (parentPath && routeMap.has(parentPath)) {
-        const parent = routeMap.get(parentPath)!;
-        if (!parent.children) {
-          parent.children = [];
-        }
-        parent.children.push(route);
-      } else {
-        rootRoutes.push(route);
-      }
-    });
-
-    return rootRoutes;
+    // 对于自动路由，我们采用扁平化结构，不构建父子嵌套
+    // 这样可以确保每个Index.vue都能生成独立的路由
+    return routes;
   }
 
-  // 获取父级路径
+  // 获取父级路径（保留方法以备将来使用）
   private getParentPath(path: string): string | null {
     const segments = path.split('/').filter(Boolean);
     if (segments.length <= 1) return null;
 
     const parentSegments = segments.slice(0, -1);
-    return this.config.routePrefix + '/' + parentSegments.join('/');
+    return '/' + parentSegments.join('/');
   }
 
   // 获取所有路由列表

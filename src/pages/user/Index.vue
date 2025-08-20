@@ -1,7 +1,7 @@
 <script setup lang="ts">
-  import { ref, reactive } from 'vue';
+  import { useModal } from '@/components/Modal';
+import { ref, reactive } from 'vue';
   import { useRouter } from 'vue-router';
-  import BaseLayout from '@/components/Layout/BaseLayout.vue';
 
   const router = useRouter();
 
@@ -54,6 +54,17 @@
   const goToSettings = () => {
     router.push('/pages/user/settings');
   };
+
+  const handleAddUser = () => {
+    console.log('新增用户');
+    useModal().open({
+      component: () => import('./comp/addUser.vue'),
+      modal: {
+        title: '新增用户',
+        width: 800,
+      },
+    })
+  };
 </script>
 
 <template>
@@ -68,7 +79,11 @@
           <el-input v-model="searchForm.email" placeholder="请输入邮箱" />
         </el-form-item>
         <el-form-item label="角色">
-          <el-select v-model="searchForm.role" placeholder="请选择角色">
+          <el-select
+            style="width: 150px"
+            v-model="searchForm.role"
+            placeholder="请选择角色"
+          >
             <el-option label="管理员" value="admin" />
             <el-option label="用户" value="user" />
           </el-select>
@@ -82,7 +97,7 @@
 
     <!-- 操作按钮 -->
     <div class="action-bar">
-      <el-button type="primary">新增用户</el-button>
+      <el-button type="primary" @click="handleAddUser">新增用户</el-button>
       <el-button @click="goToProfile">用户资料</el-button>
       <el-button @click="goToSettings">用户设置</el-button>
     </div>

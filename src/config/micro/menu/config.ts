@@ -1,255 +1,72 @@
 import type { MenuItem, MenuConfig } from './types.ts';
+import { getMenuData, defaultMenuManager, createRemoteMenuManager } from './menuManager';
 
 /**
- * 统一菜单配置
- * 通过 isMicroApp 属性区分：
- * - true: 微应用，在 app-container 中展示（相对路径加载组件，绝对路径使用iframe）
- * - false: 本地页面，直接路由跳转
- * 菜单顺序按数组元素顺序展示，无需 order 属性
+ * 获取菜单数据的统一接口
+ * 支持本地数据和远程数据加载
  */
-export const allMenus: MenuItem[] = [
-  {
-    /** 菜单唯一标识符 */
-    id: 'local-user',
-    /** 菜单显示标题 */
-    title: '用户管理',
-    /** FontAwesome图标类名 */
-    icon: 'fa-solid fa-user',
-    /** 本地路由路径（用于路由跳转时的path） */
-    path: '/micro/local-user',
-    /** 微应用URL地址，相对路径会在容器中加载对应组件 */
-    url: '/user',
-    meta: {
-      /** 是否为微应用：true=在app-container中展示，false=直接路由跳转 */
-      isMicroApp: true,
-      /** 菜单描述信息 */
-      description: '用户管理页面（相对路径，容器内加载组件）',
-      /** 是否需要认证 */
-      requireAuth: false,
-      /** 是否隐藏菜单 */
-      hidden: false,
-      /** iframe配置（相对路径无需配置） */
-      iframeConfig: {},
-      /** 传递给微应用的参数 */
-      params: {
-        theme: 'light',
-        lang: 'zh-CN',
-      },
-    },
-  },
-  {
-    /** 菜单唯一标识符 */
-    id: 'local-settings',
-    /** 菜单显示标题 */
-    title: '系统设置',
-    /** FontAwesome图标类名 */
-    icon: 'fa-solid fa-cog',
-    /** 本地路由路径（用于路由跳转时的path） */
-    path: '/micro/local-settings',
-    /** 微应用URL地址，相对路径会在容器中加载对应组件 */
-    url: '/settings',
-    meta: {
-      /** 是否为微应用：true=在app-container中展示，false=直接路由跳转 */
-      isMicroApp: true,
-      /** 菜单描述信息 */
-      description: '系统设置页面（相对路径，容器内加载组件）',
-      /** 是否需要认证 */
-      requireAuth: false,
-      /** 是否隐藏菜单 */
-      hidden: false,
-      /** iframe配置（相对路径无需配置） */
-      iframeConfig: {},
-      /** 传递给微应用的参数 */
-      params: {
-        theme: 'light',
-        lang: 'zh-CN',
-      },
-    },
-  },
-  {
-    /** 菜单唯一标识符 */
-    id: 'dashboard',
-    /** 菜单显示标题 */
-    title: '百度',
-    /** FontAwesome图标类名 */
-    icon: 'fa-solid fa-tachometer-alt',
-    /** 本地路由路径（用于路由跳转时的path） */
-    path: '/micro/dashboard',
-    /** 微应用URL地址，绝对路径会使用iframe加载 */
-    url: 'https://www.baidu.com',
-    meta: {
-      /** 是否为微应用：true=在app-container中展示，false=直接路由跳转 */
-      isMicroApp: true,
-      /** 菜单描述信息 */
-      description: '百度首页（外部网站，iframe加载）',
-      /** 是否需要认证 */
-      requireAuth: false,
-      /** 是否隐藏菜单 */
-      hidden: false,
-      /** iframe配置 */
-      iframeConfig: {
-        sandbox: 'allow-same-origin allow-scripts allow-forms',
-        allowFullscreen: true,
-      },
-      /** 传递给微应用的参数 */
-      params: {
-        theme: 'light',
-        lang: 'zh-CN',
-      },
-    },
-  },
-  {
-    /** 菜单唯一标识符 */
-    id: 'vue-shj',
-    /** 菜单显示标题 */
-    title: '生活家',
-    /** FontAwesome图标类名 */
-    icon: 'fa-solid fa-book',
-    /** 本地路由路径（用于路由跳转时的path） */
-    path: '/micro/vue-docs',
-    /** 微应用URL地址，绝对路径会使用iframe加载 */
-    url: 'https://shj-xbd-fl-svc.mengniu.cn/',
-    meta: {
-      /** 是否为微应用：true=在app-container中展示，false=直接路由跳转 */
-      isMicroApp: true,
-      /** 菜单描述信息 */
-      description: '生活家系统（外部网站，iframe加载）',
-      /** 是否需要认证 */
-      requireAuth: false,
-      /** 是否隐藏菜单 */
-      hidden: false,
-      /** iframe配置 */
-      iframeConfig: {
-        sandbox: 'allow-same-origin allow-scripts allow-forms',
-        allowFullscreen: true,
-      },
-      /** 传递给微应用的参数 */
-      params: {
-        module: 'docs',
-      },
-    },
-  },
-  {
-    /** 菜单唯一标识符 */
-    id: 'github',
-    /** 菜单显示标题 */
-    title: 'GitHub',
-    /** FontAwesome图标类名 */
-    icon: 'fa-brands fa-github',
-    /** 本地路由路径（用于路由跳转时的path） */
-    path: '/micro/github',
-    /** 微应用URL地址，绝对路径会使用iframe加载 */
-    url: 'https://github.com',
-    meta: {
-      /** 是否为微应用：true=在app-container中展示，false=直接路由跳转 */
-      isMicroApp: true,
-      /** 菜单描述信息 */
-      description: 'GitHub代码仓库（外部网站，iframe加载）',
-      /** 是否需要认证 */
-      requireAuth: false,
-      /** 是否隐藏菜单 */
-      hidden: false,
-      /** iframe配置 */
-      iframeConfig: {
-        sandbox: 'allow-same-origin allow-scripts allow-forms allow-popups',
-        allowFullscreen: true,
-      },
-      /** 传递给微应用的参数 */
-      params: {
-        module: 'github',
-      },
-    },
-  },
-  {
-    /** 菜单唯一标识符 */
-    id: 'analytics',
-    /** 菜单显示标题 */
-    title: '数据分析',
-    /** FontAwesome图标类名 */
-    icon: 'fa-solid fa-chart-bar',
-    /** 本地路由路径（用于路由跳转时的path） */
-    path: '/micro/analytics',
-    /** 微应用URL地址，绝对路径会使用iframe加载 */
-    url: 'https://echarts.apache.org/examples/zh/index.html',
-    meta: {
-      /** 是否为微应用：true=在app-container中展示，false=直接路由跳转 */
-      isMicroApp: true,
-      /** 菜单描述信息 */
-      description: 'ECharts数据分析示例（外部网站，iframe加载）',
-      /** 是否需要认证 */
-      requireAuth: false,
-      /** 是否隐藏菜单 */
-      hidden: false,
-      /** iframe配置 */
-      iframeConfig: {
-        sandbox: 'allow-same-origin allow-scripts allow-forms',
-        allowFullscreen: true,
-      },
-      /** 传递给微应用的参数 */
-      params: {
-        module: 'analytics',
-      },
-    },
-  },
+export async function getAllMenus(): Promise<MenuItem[]> {
+  return getMenuData();
+}
 
-  // 本地页面菜单（直接路由跳转）
-  {
-    /** 菜单唯一标识符 */
-    id: 'docs',
-    /** 菜单显示标题 */
-    title: '仪表盘',
-    /** FontAwesome图标类名 */
-    icon: 'fa-solid fa-dashboard',
-    /** 本地路由路径 */
-    path: '/dashboard',
-    /** 本地页面无需url */
-    url: undefined,
-    meta: {
-      /** 是否为微应用：true=在app-container中展示，false=直接路由跳转 */
-      isMicroApp: false,
-      /** 菜单描述信息 */
-      description: '系统仪表盘（本地页面，直接路由跳转）',
-      /** 是否需要认证 */
-      requireAuth: false,
-      /** 是否隐藏菜单 */
-      hidden: false,
-      /** 本地页面无需iframe配置 */
-      iframeConfig: undefined,
-      /** 本地页面无需参数 */
-      params: undefined,
-    },
-  },
-  {
-    /** 菜单唯一标识符 */
-    id: 'settings',
-    /** 菜单显示标题 */
-    title: '个人设置',
-    /** FontAwesome图标类名 */
-    icon: 'fa-solid fa-cog',
-    /** 本地路由路径 */
-    path: '/user/profile',
-    /** 本地页面无需url */
-    url: undefined,
-    meta: {
-      /** 是否为微应用：true=在app-container中展示，false=直接路由跳转 */
-      isMicroApp: false,
-      /** 菜单描述信息 */
-      description: '个人偏好设置（本地页面，直接路由跳转）',
-      /** 是否需要认证 */
-      requireAuth: false,
-      /** 是否隐藏菜单 */
-      hidden: false,
-      /** 本地页面无需iframe配置 */
-      iframeConfig: undefined,
-      /** 本地页面无需参数 */
-      params: undefined,
-    },
-  },
-];
+/**
+ * 设置远程菜单配置
+ * @param url 远程菜单API地址
+ * @param options 其他配置选项
+ */
+export function setupRemoteMenus(url: string, options?: {
+  method?: 'GET' | 'POST';
+  headers?: Record<string, string>;
+  timeout?: number;
+  cacheTime?: number;
+}) {
+  const remoteManager = createRemoteMenuManager({
+    url,
+    method: options?.method || 'GET',
+    headers: options?.headers || {},
+    timeout: options?.timeout || 5000,
+    cacheTime: options?.cacheTime || 5 * 60 * 1000, // 默认缓存5分钟
+  });
 
-// 完整菜单配置（按数组顺序展示，无需排序）
+  // 更新默认管理器配置
+  defaultMenuManager.updateConfig({
+    dataSource: 'remote',
+    remoteConfig: remoteManager.getConfig().remoteConfig,
+  });
+}
+
+/**
+ * 重置为本地菜单数据
+ */
+export function resetToLocalMenus() {
+  defaultMenuManager.updateConfig({
+    dataSource: 'local',
+  });
+}
+
+/**
+ * 刷新菜单数据
+ */
+export async function refreshMenus(): Promise<MenuItem[]> {
+  return defaultMenuManager.refreshMenus();
+}
+
+/**
+ * 清除菜单缓存
+ */
+export function clearMenuCache() {
+  defaultMenuManager.clearCache();
+}
+
+/**
+ * 兼容性：保留原有的allMenus导出（已废弃，建议使用getAllMenus）
+ * @deprecated 请使用 getAllMenus() 方法
+ */
+export const allMenus: MenuItem[] = [];
+
+// 完整菜单配置（使用异步加载）
 export const menuConfig: MenuConfig = {
-  items: allMenus, // 直接使用allMenus，按数组顺序展示
+  items: [], // 将通过getAllMenus()异步加载
   defaultActive: 'local-user', // 默认激活第一个微应用
   mode: 'vertical',
   collapse: false,
@@ -272,49 +89,31 @@ export const filterMenusByAuth = (
 export const findMenuById = (
   menus: MenuItem[],
   id: string
-): MenuItem | null => {
-  for (const menu of menus) {
-    if (menu.id === id) {
-      return menu;
-    }
-    if (menu.children) {
-      const found = findMenuById(menu.children, id);
-      if (found) return found;
-    }
-  }
-  return null;
+): MenuItem | undefined => {
+  return menus.find(menu => menu.id === id);
 };
 
-// 获取菜单的完整路径
-export const getMenuPath = (menus: MenuItem[], id: string): MenuItem[] => {
-  const path: MenuItem[] = [];
-
-  const findPath = (
-    items: MenuItem[],
-    targetId: string,
-    currentPath: MenuItem[]
-  ): boolean => {
-    for (const item of items) {
-      const newPath = [...currentPath, item];
-      if (item.id === targetId) {
-        path.push(...newPath);
-        return true;
-      }
-      if (item.children && findPath(item.children, targetId, newPath)) {
-        return true;
-      }
-    }
-    return false;
+// 获取菜单参数
+export const getMenuParams = (id: string): Record<string, any> => {
+  // 这里可以根据菜单ID返回特定的参数
+  const paramMap: Record<string, Record<string, any>> = {
+    'local-user': { theme: 'light', lang: 'zh-CN' },
+    'local-settings': { theme: 'light', lang: 'zh-CN' },
+    dashboard: { theme: 'light', lang: 'zh-CN' },
   };
 
-  findPath(menus, id, []);
-  return path;
+  return paramMap[id] || {};
 };
 
 export default {
+  getAllMenus,
+  setupRemoteMenus,
+  resetToLocalMenus,
+  refreshMenus,
+  clearMenuCache,
   allMenus,
   menuConfig,
   filterMenusByAuth,
   findMenuById,
-  getMenuPath,
+  getMenuParams,
 };
