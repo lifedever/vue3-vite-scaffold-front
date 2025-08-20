@@ -1,0 +1,74 @@
+/* 导入变量文件 */
+@import './var.less';
+
+html, body {
+  padding: 0;
+  margin: 0;
+  box-sizing: border-box;
+  line-height: 1.5;
+  font-family: Inter, Helvetica Neue, Helvetica, PingFang SC, Hiragino Sans GB, Microsoft YaHei, \5fae\8f6f\96c5\9ed1, Arial, sans-serif;
+  color: var(--el-text-color-regular);
+  font-size: var(--el-font-size-base);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+.text-grey {
+  color: var(--text-color-grey) !important;
+}
+
+.text-warning {
+  color: var(--el-color-warning) !important;
+}
+
+.im-card {
+
+}
+
+#app, .ks-modal {
+  .text-grey {
+    color: var(--text-color-grey) !important;
+  }
+
+  .text-normal {
+    color: var(--el-text-color-regular) !important;
+  }
+
+  .text-danger {
+    color: var(--el-color-error) !important;
+  }
+
+  .text-primary {
+    color: var(--el-color-primary) !important;
+  }
+
+  .text-success {
+    color: var(--el-color-success) !important;
+  }
+
+  .text-sm {
+    font-size: 12px;
+  }
+
+  .text-bold {
+    font-weight: bold;
+  }
+}
+
+.tag {
+  border-radius: var(--border-radius-lg);
+
+  &.tag-warning {
+    background: var(--el-color-warning-light-9);
+    padding: var(--spacing-xs) var(--spacing-md);
+  }
+}
+
+.border-bottom {
+  border-bottom: 1px solid var(--el-border-color);
+  &.dotted {
+    border-bottom-style: dotted;
+  }
+}

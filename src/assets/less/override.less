@@ -1,0 +1,330 @@
+/**
+ * Element Plus 组件样式覆盖
+ * 专门用于覆盖Element Plus组件的默认样式
+ */
+
+body {
+  /* ========== 表格组件 ========== */
+  .el-table {
+    --el-table-header-text-color: var(--el-text-color);
+
+    thead th {
+      font-weight: 500;
+    }
+  }
+
+  /* ========== 卡片组件 ========== */
+  .el-card {
+    border: none;
+  }
+
+  /* ========== 表单组件 ========== */
+  .el-checkbox {
+    --el-checkbox-font-weight: 400;
+  }
+
+  .el-radio {
+    --el-radio-font-weight: 400;
+  }
+
+  .el-form-item__label {
+    font-weight: normal;
+  }
+
+  /* ========== 链接组件 ========== */
+  .el-link {
+    --el-link-font-weight: 400;
+  }
+
+  /* ========== 按钮组件 ========== */
+  .el-button {
+    height: var(--el-component-size);
+    --el-button-font-weight: 400;
+
+    &:hover {
+      transition: background-color 0.15s ease-in-out;
+    }
+
+    &.el-button--small {
+      height: var(--component-size-sm);
+    }
+
+    &.is-disabled, 
+    &.is-disabled:hover {
+      border: none;
+    }
+
+    &.el-button--primary.is-plain {
+      border-color: var(--el-color-primary-light-5);
+      background: var(--el-color-primary-light-9);
+
+      &:hover {
+        color: var(--el-color-primary);
+      }
+    }
+
+    /* ========== 按钮图标对齐优化 ========== */
+    /* 自动检测并优化包含图标的按钮 */
+    &:has(i[class*="fa-"]) {
+      .el-button__text-wrapper {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: var(--spacing-xs);
+      }
+    }
+
+    /* 通用图标按钮样式优化 */
+    i[class*="fa-"] {
+      font-size: 0.9em;
+      line-height: 1;
+      flex-shrink: 0;
+      
+      /* 确保图标不会因为父容器的字体大小变化而变形 */
+      &:only-child {
+        margin: 0;
+      }
+
+      /* 当图标和文字共存时的间距 */
+      + span,
+      + .el-button__text-wrapper {
+        margin-left: var(--spacing-xs);
+      }
+    }
+
+    /* 针对手动包装的button-content样式 */
+    .button-content {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--spacing-xs);
+      width: 100%;
+
+      i[class*="fa-"] {
+        font-size: 0.9em;
+        line-height: 1;
+        flex-shrink: 0;
+
+        + span {
+          margin-left: 0; /* 重置margin，使用gap控制间距 */
+        }
+      }
+    }
+
+    /* 不同尺寸按钮的图标适配 */
+    &.el-button--large {
+      i[class*="fa-"] {
+        font-size: 1em;
+      }
+    }
+
+    &.el-button--small {
+      i[class*="fa-"] {
+        font-size: 0.8em;
+      }
+      
+      .button-content {
+        gap: calc(var(--spacing-xs) * 0.75);
+      }
+    }
+
+    &.el-button--mini {
+      i[class*="fa-"] {
+        font-size: 0.75em;
+      }
+      
+      .button-content {
+        gap: calc(var(--spacing-xs) * 0.5);
+      }
+    }
+  }
+
+  /* ========== 选择器组件 ========== */
+  .el-select__wrapper {
+    min-height: var(--el-component-size);
+  }
+
+  /* ========== 抽屉组件 ========== */
+  .el-drawer__header {
+    color: var(--el-text-color);
+    margin-bottom: var(--spacing-xl);
+  }
+
+  /* ========== 弹出层组件 ========== */
+  .el-popper {
+    max-width: 1200px;
+  }
+
+  /* ========== 对话框组件 ========== */
+  .el-dialog.dialog-hide-header {
+    .el-dialog__header {
+      display: none;
+    }
+  }
+}
+
+/* ========== Markdown 内容样式 ========== */
+.markdown-body {
+  min-height: unset;
+  color: var(--el-text-color-regular);
+  font-size: 14px;
+  line-height: 1.8;
+  overflow: auto;
+
+  h1, h2, h3, h4, h5, h6 {
+    border-bottom: none;
+    line-height: 1.8;
+  }
+
+  ol, ul {
+    padding-left: var(--spacing-lg);
+
+    li {
+      p {
+        margin-top: 0;
+      }
+    }
+  }
+
+  p {
+    margin-bottom: 0.5em;
+    line-height: 1.8;
+
+    &:last-child {
+      margin-bottom: 0;
+    }
+  }
+
+  pre code.hljs {
+    overflow: visible;
+    font-size: 14px;
+
+    * {
+      font-size: 14px;
+    }
+  }
+
+  sup {
+    font-weight: bold;
+    color: var(--el-color-primary);
+    margin-left: var(--spacing-xs);
+  }
+}
+
+/* ========== 自定义加载样式 ========== */
+.el-loading-mask {
+  background-color: rgba(255, 255, 255, 0.85);
+  backdrop-filter: blur(3px);
+  transition: opacity 0.3s ease;
+}
+
+.el-loading-spinner {
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: auto;
+  height: auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+
+  .el-loading-text {
+    color: #333;
+    margin-top: var(--spacing-lg);
+    font-weight: 500;
+    font-size: 14px;
+    /* 优化文字显示，去掉视觉干扰 */
+    letter-spacing: 0.5px;
+  }
+
+  /* 隐藏默认的SVG图标 */
+  svg.circular {
+    display: none;
+  }
+
+  /* 使用纯CSS实现的spinner动画 - 改用flex居中 */  
+  &::before {
+    content: '';
+    width: 20px;
+    height: 20px;
+    border: 3px solid rgba(0, 0, 0, 0.1);
+    border-top: 3px solid rgba(0, 0, 0, 0.6);
+    border-radius: 50%;
+    animation: el-loading-spin 1s linear infinite;
+    /* 作为flex item自动居中 */
+    flex-shrink: 0;
+  }
+}
+
+/* Loading旋转动画 */
+@keyframes el-loading-spin {
+  0% {
+    transform: rotate(0deg);
+  }
+  100% {
+    transform: rotate(360deg);
+  }
+}
+
+/* ========== 轻量Loading Message (Google风格) ========== */
+.ks-loading-message {
+  background: rgba(60, 64, 67, 0.95) !important;
+  border: none !important;
+  box-shadow: 0 2px 12px rgba(0, 0, 0, 0.15) !important;
+  border-radius: var(--border-radius-base) !important;
+  padding: var(--spacing-md) var(--spacing-lg) !important;
+  
+  /* 文字样式 */
+  .el-message__content {
+    color: rgba(255, 255, 255, 0.95) !important;
+    font-weight: 400;
+    font-size: 13px;
+    display: flex;
+    align-items: center;
+    gap: var(--spacing-xs);
+  }
+
+  /* 自定义loading图标 */
+  .el-message__icon {
+    position: relative;
+    margin-right: var(--spacing-xs) !important;
+    width: 14px !important;
+    height: 14px !important;
+    flex-shrink: 0;
+    
+    &::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 14px;
+      height: 14px;
+      border: 1.5px solid rgba(255, 255, 255, 0.25);
+      border-top: 1.5px solid rgba(255, 255, 255, 0.85);
+      border-radius: 50%;
+      animation: el-loading-spin 1.2s linear infinite;
+    }
+    
+    /* 隐藏默认图标 */
+    svg {
+      display: none !important;
+    }
+  }
+
+  /* 简化入场动画 */
+  animation: ks-loading-fade-in 0.2s ease-out;
+}
+
+/* Loading消息入场动画 */
+@keyframes ks-loading-fade-in {
+  0% {
+    opacity: 0;
+    transform: scale(0.95);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
