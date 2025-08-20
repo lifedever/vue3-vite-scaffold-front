@@ -194,6 +194,11 @@ export class AutoRouteGenerator {
     const parentSegments = segments.slice(0, -1);
     return this.config.routePrefix + '/' + parentSegments.join('/');
   }
+
+  // 获取所有路由列表
+  public getAllRoutes(): RouteRecordRaw[] {
+    return this.generateRoutes();
+  }
 }
 
 // 默认配置
@@ -214,7 +219,17 @@ export const generateAutoRoutes = (
   return generator.generateRoutes();
 };
 
+// 获取所有路由列表
+export const getAllRoutes = (
+  config?: Partial<RouteGenerateConfig>
+): RouteRecordRaw[] => {
+  const finalConfig = { ...defaultConfig, ...config };
+  const generator = new AutoRouteGenerator(finalConfig);
+  return generator.getAllRoutes();
+};
+
 export default {
   AutoRouteGenerator,
   generateAutoRoutes,
+  getAllRoutes,
 };

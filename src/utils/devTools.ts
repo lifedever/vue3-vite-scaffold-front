@@ -1,5 +1,6 @@
 // 开发工具集
 import { getConfig } from '@/config';
+import routes from '@/router/routes.ts';
 
 // 日志工具
 export class Logger {
@@ -275,6 +276,7 @@ export const ${resourceName}API = {
       Logger.info('Version:', appVersion);
       Logger.info('Description:', appDescription);
       Logger.info('Build Time:', new Date().toISOString());
+      Logger.info('All Routes:', routes);
     });
   }
 }
