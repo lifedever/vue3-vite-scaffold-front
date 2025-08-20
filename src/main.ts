@@ -3,7 +3,6 @@ import App from './App.vue';
 import store from './store';
 import router from '@/router';
 import directive from './directive';
-import WujieVue from 'wujie-vue3';
 
 // FontAwesome 组件
 import FontAwesomeIcon from '@/components/FontAwesome/vue/FontAwesomeIcon.vue';
@@ -30,7 +29,7 @@ const app = createApp(App);
 // 注册FontAwesome组件
 app.component('FontAwesomeIcon', FontAwesomeIcon);
 
-app.use(store).use(router).use(directive).use(WujieVue).mount('#app');
+app.use(store).use(router).use(directive).mount('#app');
 
 // 初始化开发工具
 initDevTools();

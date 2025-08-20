@@ -1,10 +1,9 @@
 <script setup lang="ts">
-  import { ref, computed, onMounted } from 'vue';
+  import { computed, onMounted } from 'vue';
   import { useRouter } from 'vue-router';
   import MicroLogo from './MicroLogo.vue';
   import MicroMenu from './MicroMenu.vue';
   import MicroHeader from './MicroHeader.vue';
-  import MicroMain from './MicroMain.vue';
   import MicroMainIframe from './MicroMainIframe.vue';
   import { useMenu } from '@/config/micro/menu';
   import type { MenuItem } from '@/config/micro/menu/types.ts';
@@ -32,7 +31,6 @@
       url: menu.url || '',
       path: menu.path || '',
       params: getMenuParams(menu.id) || {},
-      wujieConfig: menu.meta?.wujieConfig,
     };
   });
 

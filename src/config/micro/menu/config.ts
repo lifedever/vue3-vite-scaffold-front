@@ -1,146 +1,256 @@
 import type { MenuItem, MenuConfig } from './types.ts';
 
 /**
- * 微应用菜单配置
- * 注意：某些网站可能不允许被iframe嵌入，会导致加载失败
- * 建议使用支持嵌入的网站或自己的微应用
+ * 统一菜单配置
+ * 通过 isMicroApp 属性区分：
+ * - true: 微应用，在 app-container 中展示（相对路径加载组件，绝对路径使用iframe）
+ * - false: 本地页面，直接路由跳转
+ * 菜单顺序按数组元素顺序展示，无需 order 属性
  */
-export const microAppMenus: MenuItem[] = [
+export const allMenus: MenuItem[] = [
   {
+    /** 菜单唯一标识符 */
     id: 'local-user',
+    /** 菜单显示标题 */
     title: '用户管理',
+    /** FontAwesome图标类名 */
     icon: 'fa-solid fa-user',
+    /** 本地路由路径（用于路由跳转时的path） */
     path: '/micro/local-user',
-    url: '/user', // 相对路径，在容器中加载组件
+    /** 微应用URL地址，相对路径会在容器中加载对应组件 */
+    url: '/user',
     meta: {
+      /** 是否为微应用：true=在app-container中展示，false=直接路由跳转 */
       isMicroApp: true,
-      order: 1,
-      description: '用户管理页面（相对路径，容器内加载）',
-      // iframe配置（无需特殊配置）
-      params: {
-        theme: 'light',
-        lang: 'zh-CN',
-      },
-    },
-  },
-  {
-    id: 'local-settings',
-    title: '系统设置',
-    icon: 'fa-solid fa-cog',
-    path: '/micro/local-settings',
-    url: '/settings', // 相对路径，在容器中加载组件
-    meta: {
-      isMicroApp: true,
-      order: 2,
-      description: '系统设置页面（相对路径，容器内加载）',
-      // iframe配置（无需特殊配置）
-      params: {
-        theme: 'light',
-        lang: 'zh-CN',
-      },
-    },
-  },
-  {
-    id: 'dashboard',
-    title: '百度',
-    icon: 'fa-solid fa-tachometer-alt',
-    path: '/micro/dashboard',
-    url: 'https://www.baidu.com', 
-    meta: {
-      isMicroApp: true,
-      order: 3,
-      description: '百度首页（外部网站示例）',
-      // iframe配置（无需特殊配置）
-      // 传递给子应用的参数
-      params: {
-        theme: 'light',
-        lang: 'zh-CN',
-      },
-    },
-  },
-  {
-    id: 'vue-shj',
-    title: '生活家',
-    icon: 'fa-solid fa-book',
-    path: '/micro/vue-docs',
-    url: 'https://shj-xbd-fl-svc.mengniu.cn/', // Vue.js官方文档，支持嵌入
-    meta: {
-      isMicroApp: true,
-      order: 2,
+      /** 菜单描述信息 */
+      description: '用户管理页面（相对路径，容器内加载组件）',
+      /** 是否需要认证 */
       requireAuth: false,
-      description: 'Vue.js官方文档',
-      // iframe配置（无需特殊配置）
+      /** 是否隐藏菜单 */
+      hidden: false,
+      /** iframe配置（相对路径无需配置） */
+      iframeConfig: {},
+      /** 传递给微应用的参数 */
+      params: {
+        theme: 'light',
+        lang: 'zh-CN',
+      },
+    },
+  },
+  {
+    /** 菜单唯一标识符 */
+    id: 'local-settings',
+    /** 菜单显示标题 */
+    title: '系统设置',
+    /** FontAwesome图标类名 */
+    icon: 'fa-solid fa-cog',
+    /** 本地路由路径（用于路由跳转时的path） */
+    path: '/micro/local-settings',
+    /** 微应用URL地址，相对路径会在容器中加载对应组件 */
+    url: '/settings',
+    meta: {
+      /** 是否为微应用：true=在app-container中展示，false=直接路由跳转 */
+      isMicroApp: true,
+      /** 菜单描述信息 */
+      description: '系统设置页面（相对路径，容器内加载组件）',
+      /** 是否需要认证 */
+      requireAuth: false,
+      /** 是否隐藏菜单 */
+      hidden: false,
+      /** iframe配置（相对路径无需配置） */
+      iframeConfig: {},
+      /** 传递给微应用的参数 */
+      params: {
+        theme: 'light',
+        lang: 'zh-CN',
+      },
+    },
+  },
+  {
+    /** 菜单唯一标识符 */
+    id: 'dashboard',
+    /** 菜单显示标题 */
+    title: '百度',
+    /** FontAwesome图标类名 */
+    icon: 'fa-solid fa-tachometer-alt',
+    /** 本地路由路径（用于路由跳转时的path） */
+    path: '/micro/dashboard',
+    /** 微应用URL地址，绝对路径会使用iframe加载 */
+    url: 'https://www.baidu.com',
+    meta: {
+      /** 是否为微应用：true=在app-container中展示，false=直接路由跳转 */
+      isMicroApp: true,
+      /** 菜单描述信息 */
+      description: '百度首页（外部网站，iframe加载）',
+      /** 是否需要认证 */
+      requireAuth: false,
+      /** 是否隐藏菜单 */
+      hidden: false,
+      /** iframe配置 */
+      iframeConfig: {
+        sandbox: 'allow-same-origin allow-scripts allow-forms',
+        allowFullscreen: true,
+      },
+      /** 传递给微应用的参数 */
+      params: {
+        theme: 'light',
+        lang: 'zh-CN',
+      },
+    },
+  },
+  {
+    /** 菜单唯一标识符 */
+    id: 'vue-shj',
+    /** 菜单显示标题 */
+    title: '生活家',
+    /** FontAwesome图标类名 */
+    icon: 'fa-solid fa-book',
+    /** 本地路由路径（用于路由跳转时的path） */
+    path: '/micro/vue-docs',
+    /** 微应用URL地址，绝对路径会使用iframe加载 */
+    url: 'https://shj-xbd-fl-svc.mengniu.cn/',
+    meta: {
+      /** 是否为微应用：true=在app-container中展示，false=直接路由跳转 */
+      isMicroApp: true,
+      /** 菜单描述信息 */
+      description: '生活家系统（外部网站，iframe加载）',
+      /** 是否需要认证 */
+      requireAuth: false,
+      /** 是否隐藏菜单 */
+      hidden: false,
+      /** iframe配置 */
+      iframeConfig: {
+        sandbox: 'allow-same-origin allow-scripts allow-forms',
+        allowFullscreen: true,
+      },
+      /** 传递给微应用的参数 */
       params: {
         module: 'docs',
       },
     },
   },
   {
+    /** 菜单唯一标识符 */
     id: 'github',
+    /** 菜单显示标题 */
     title: 'GitHub',
+    /** FontAwesome图标类名 */
     icon: 'fa-brands fa-github',
+    /** 本地路由路径（用于路由跳转时的path） */
     path: '/micro/github',
-    url: 'https://github.com', // GitHub，可能会有跨域限制
+    /** 微应用URL地址，绝对路径会使用iframe加载 */
+    url: 'https://github.com',
     meta: {
+      /** 是否为微应用：true=在app-container中展示，false=直接路由跳转 */
       isMicroApp: true,
-      order: 3,
-      description: 'GitHub代码仓库',
-      // iframe配置（无需特殊配置）
+      /** 菜单描述信息 */
+      description: 'GitHub代码仓库（外部网站，iframe加载）',
+      /** 是否需要认证 */
+      requireAuth: false,
+      /** 是否隐藏菜单 */
+      hidden: false,
+      /** iframe配置 */
+      iframeConfig: {
+        sandbox: 'allow-same-origin allow-scripts allow-forms allow-popups',
+        allowFullscreen: true,
+      },
+      /** 传递给微应用的参数 */
       params: {
         module: 'github',
       },
     },
   },
   {
+    /** 菜单唯一标识符 */
     id: 'analytics',
+    /** 菜单显示标题 */
     title: '数据分析',
+    /** FontAwesome图标类名 */
     icon: 'fa-solid fa-chart-bar',
+    /** 本地路由路径（用于路由跳转时的path） */
     path: '/micro/analytics',
-    url: 'https://echarts.apache.org/examples/zh/index.html', // ECharts示例页面
+    /** 微应用URL地址，绝对路径会使用iframe加载 */
+    url: 'https://echarts.apache.org/examples/zh/index.html',
     meta: {
+      /** 是否为微应用：true=在app-container中展示，false=直接路由跳转 */
       isMicroApp: true,
-      order: 4,
-      description: '数据统计和分析',
-      // iframe配置（无需特殊配置）
+      /** 菜单描述信息 */
+      description: 'ECharts数据分析示例（外部网站，iframe加载）',
+      /** 是否需要认证 */
+      requireAuth: false,
+      /** 是否隐藏菜单 */
+      hidden: false,
+      /** iframe配置 */
+      iframeConfig: {
+        sandbox: 'allow-same-origin allow-scripts allow-forms',
+        allowFullscreen: true,
+      },
+      /** 传递给微应用的参数 */
       params: {
         module: 'analytics',
       },
     },
   },
-];
 
-// 本地页面菜单配置
-export const localPageMenus: MenuItem[] = [
+  // 本地页面菜单（直接路由跳转）
   {
+    /** 菜单唯一标识符 */
     id: 'docs',
+    /** 菜单显示标题 */
     title: '仪表盘',
+    /** FontAwesome图标类名 */
     icon: 'fa-solid fa-dashboard',
+    /** 本地路由路径 */
     path: '/dashboard',
+    /** 本地页面无需url */
+    url: undefined,
     meta: {
+      /** 是否为微应用：true=在app-container中展示，false=直接路由跳转 */
       isMicroApp: false,
-      order: 10,
-      description: '系统文档和帮助',
+      /** 菜单描述信息 */
+      description: '系统仪表盘（本地页面，直接路由跳转）',
+      /** 是否需要认证 */
+      requireAuth: false,
+      /** 是否隐藏菜单 */
+      hidden: false,
+      /** 本地页面无需iframe配置 */
+      iframeConfig: undefined,
+      /** 本地页面无需参数 */
+      params: undefined,
     },
   },
   {
+    /** 菜单唯一标识符 */
     id: 'settings',
+    /** 菜单显示标题 */
     title: '个人设置',
+    /** FontAwesome图标类名 */
     icon: 'fa-solid fa-cog',
+    /** 本地路由路径 */
     path: '/user/profile',
+    /** 本地页面无需url */
+    url: undefined,
     meta: {
+      /** 是否为微应用：true=在app-container中展示，false=直接路由跳转 */
       isMicroApp: false,
-      order: 11,
-      description: '个人偏好设置',
+      /** 菜单描述信息 */
+      description: '个人偏好设置（本地页面，直接路由跳转）',
+      /** 是否需要认证 */
+      requireAuth: false,
+      /** 是否隐藏菜单 */
+      hidden: false,
+      /** 本地页面无需iframe配置 */
+      iframeConfig: undefined,
+      /** 本地页面无需参数 */
+      params: undefined,
     },
   },
 ];
 
-// 完整菜单配置
+// 完整菜单配置（按数组顺序展示，无需排序）
 export const menuConfig: MenuConfig = {
-  items: [...microAppMenus, ...localPageMenus].sort(
-    (a, b) => (a.meta?.order || 0) - (b.meta?.order || 0)
-  ),
-  defaultActive: 'dashboard',
+  items: allMenus, // 直接使用allMenus，按数组顺序展示
+  defaultActive: 'local-user', // 默认激活第一个微应用
   mode: 'vertical',
   collapse: false,
 };
@@ -202,8 +312,7 @@ export const getMenuPath = (menus: MenuItem[], id: string): MenuItem[] => {
 };
 
 export default {
-  microAppMenus,
-  localPageMenus,
+  allMenus,
   menuConfig,
   filterMenusByAuth,
   findMenuById,

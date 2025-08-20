@@ -5,8 +5,8 @@
 ## 🚀 核心特性
 
 ### 微前端能力
-- 🏗️ 基于腾讯 wujie 微前端框架
-- 🔄 支持简单模式（iframe）和高级模式（wujie）切换
+- 🏗️ 基于原生 iframe 微前端框架
+- 🔄 支持相对路径组件加载和外部URL iframe加载
 - 📡 主子应用参数传递和状态共享
 - 💾 页面刷新状态保持
 - 🎯 开箱即用的示例应用
@@ -63,42 +63,46 @@
 - `MicroMenu.vue` - 菜单组件
 - `MicroHeader.vue` - 头部组件
 - `MicroMain.vue` - 简单模式主内容组件（iframe）
-- `MicroMainWujie.vue` - 高级模式主内容组件（wujie）
+- `MicroMainIframe.vue` - 微应用主内容组件（iframe）
 
 ### 配置文件
 
-- `src/utils/wujie.ts` - wujie 配置和工具函数
+- `src/config/micro/menu/` - 微应用菜单配置
 - `src/router/routes.ts` - 路由配置
 
 ### 依赖包
 
-- `wujie-vue3` - 腾讯 wujie 微前端框架
+- 原生 iframe - 浏览器原生微前端支持
 - `@element-plus/icons-vue` - Element Plus 图标库
 
 ## 自定义配置
 
 ### 添加新的子应用
 
-1. 在 `src/utils/wujie.ts` 中的 `microApps` 数组添加新应用：
-
-```typescript
-{
-  name: 'new-app',
-  url: 'https://your-app-url.com',
-  title: '新应用',
-  icon: 'el-icon-document'
-}
-```
-
-2. 在 `MicroLayout.vue` 中的 `menuItems` 添加对应菜单项：
+在 `src/config/micro/menu/config.ts` 中的 `allMenus` 数组添加新应用：
 
 ```typescript
 {
   id: 'new-app',
-  icon: 'el-icon-document',
   title: '新应用',
+  icon: 'fa-solid fa-document',
   path: '/micro/new-app',
-  url: 'https://your-app-url.com'
+  url: 'https://your-app-url.com', // 外部URL使用iframe
+  // url: '/local-component', // 相对路径加载本地组件
+  meta: {
+    isMicroApp: true,
+    description: '新的微应用',
+    requireAuth: false,
+    hidden: false,
+    iframeConfig: {
+      sandbox: 'allow-same-origin allow-scripts allow-forms',
+      allowFullscreen: true,
+    },
+    params: {
+      theme: 'light',
+      lang: 'zh-CN',
+    },
+  },
 }
 ```
 
@@ -110,18 +114,15 @@
 - 主题色彩：修改相关 CSS 变量
 - 布局间距：调整 `padding` 和 `margin` 值
 
-### Wujie 配置
+### iframe 配置
 
-在 `src/utils/wujie.ts` 中可以自定义 wujie 的配置：
+在菜单配置中可以自定义 iframe 的配置：
 
 ```typescript
-const commonConfig = {
-  exec: true,
-  fetch: (url: string, options: any) => window.fetch(url, { ...options, credentials: 'omit' }),
-  degrade: false,
-  sync: true,
-  alive: true,
-};
+iframeConfig: {
+  sandbox: 'allow-same-origin allow-scripts allow-forms allow-popups',
+  allowFullscreen: true,
+}
 ```
 
 ## 示例应用

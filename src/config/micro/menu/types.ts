@@ -36,8 +36,6 @@ export interface MenuItem {
     params?: Record<string, any>;
     /** 是否需要认证 */
     requireAuth?: boolean;
-    /** 菜单排序权重 */
-    order?: number;
     /** 是否隐藏菜单 */
     hidden?: boolean;
     /** 菜单描述信息 */

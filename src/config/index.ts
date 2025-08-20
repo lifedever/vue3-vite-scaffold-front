@@ -79,7 +79,7 @@ const defaultConfig: AppConfig = {
   app: {
     name: 'Vue3 微前端框架',
     version: '1.0.0',
-    description: '基于Vue3 + TypeScript + Vite + wujie的微前端框架脚手架',
+    description: '基于Vue3 + TypeScript + Vite的微前端框架脚手架',
     author: 'Vue3 Team',
     homepage: 'https://github.com/vue3-micro-frontend'
   },
