@@ -48,19 +48,38 @@
 
   // 获取相对路径对应的组件
   const getRelativePathComponent = (url: string) => {
-    // 根据相对路径返回对应的组件
+    // 完整的路由映射表（包含所有支持的相对路径）
     const routeMap: Record<string, any> = {
+      // 预定义路由
       '/dashboard': () => import('@/pages/dashboard/Index.vue'),
       '/user': () => import('@/pages/user/Index.vue'),
       '/settings': () => import('@/pages/settings/Index.vue'),
-      // 可以根据需要添加更多路由映射
+
+      // 新增的路由映射
+      '/example': () => import('@/pages/example/Index.vue'),
+
+      // 演示路由
+      '/demo/auto-routes': () => import('@/pages/demo/auto-routes/Index.vue'),
+      '/demo/micro-frontend': () => import('@/pages/demo/micro-frontend/Index.vue'),
+
+      // 可以根据需要继续添加更多路由映射
+      // '/admin': () => import('@/pages/admin/Index.vue'),
+      // '/profile': () => import('@/pages/profile/Index.vue'),
     };
 
-    return routeMap[url] || null;
+    const componentLoader = routeMap[url];
+    if (componentLoader) {
+      console.log(`✅ 找到相对路径组件映射: ${url}`);
+      return componentLoader;
+    } else {
+      console.warn(`❌ 未找到相对路径组件映射: ${url}`);
+      console.log('📋 支持的相对路径:', Object.keys(routeMap));
+      return null;
+    }
   };
 
   // 当前相对路径组件
-  const currentRelativeComponent = ref(null);
+  const currentRelativeComponent = ref<any>(null);
 
   // 监听应用切换，重置状态
   watch(() => props.currentApp, async (newApp) => {

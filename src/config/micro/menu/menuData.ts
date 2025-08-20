@@ -8,20 +8,19 @@ export const localMenuData: MenuItem[] = [
   // 相对路径微应用（容器内加载组件）
   {
     /** 菜单唯一标识符 */
-    id: 'local-user',
+    id: 'local-example',
     /** 菜单显示标题 */
-    title: '用户管理',
+    title: '示例页面',
     /** FontAwesome图标类名 */
-    icon: 'fa-solid fa-user',
-    /** 本地路由路径（用于路由跳转时的path） */
-    path: '/micro/local-user',
+    icon: 'fa-solid fa-grid',
+    path: '/micro/local-example',
     /** 微应用URL地址，相对路径会在容器中加载对应组件 */
-    url: '/user',
+    url: '/example',
     meta: {
       /** 是否为微应用：true=在app-container中展示，false=直接路由跳转 */
       isMicroApp: true,
       /** 菜单描述信息 */
-      description: '用户管理页面（相对路径，容器内加载组件）',
+      description: '示例页面（相对路径，容器内加载组件）',
       /** 是否需要认证 */
       requireAuth: false,
       /** 是否隐藏菜单 */
@@ -126,37 +125,6 @@ export const localMenuData: MenuItem[] = [
       /** 传递给微应用的参数 */
       params: {
         module: 'docs',
-      },
-    },
-  },
-  {
-    /** 菜单唯一标识符 */
-    id: 'github',
-    /** 菜单显示标题 */
-    title: 'GitHub',
-    /** FontAwesome图标类名 */
-    icon: 'fa-brands fa-github',
-    /** 本地路由路径（用于路由跳转时的path） */
-    path: '/micro/github',
-    /** 微应用URL地址，绝对路径会使用iframe加载 */
-    url: 'https://github.com',
-    meta: {
-      /** 是否为微应用：true=在app-container中展示，false=直接路由跳转 */
-      isMicroApp: true,
-      /** 菜单描述信息 */
-      description: 'GitHub代码仓库（外部网站，iframe加载）',
-      /** 是否需要认证 */
-      requireAuth: false,
-      /** 是否隐藏菜单 */
-      hidden: false,
-      /** iframe配置 */
-      iframeConfig: {
-        sandbox: 'allow-same-origin allow-scripts allow-forms allow-popups',
-        allowFullscreen: true,
-      },
-      /** 传递给微应用的参数 */
-      params: {
-        module: 'github',
       },
     },
   },
