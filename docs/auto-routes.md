@@ -20,9 +20,9 @@ src/pages/
 
 ### 路由命名规则
 
-- **自动生成的路由名**: 添加 `route_` 前缀
-  - `src/pages/dashboard/Index.vue` → 路由名: `route_Dashboard`
-  - `src/pages/user/profile/Index.vue` → 路由名: `route_User_Profile`
+- **自动生成的路由名**: 添加 `Route_` 前缀
+  - `src/pages/dashboard/Index.vue` → 路由名: `Route_Dashboard`
+  - `src/pages/user/profile/Index.vue` → 路由名: `Route_User_Profile`
 
 - **自定义配置的路由名**: 使用配置文件中指定的名称
   - `src/pages/login/index.js` → 路由名: `Login`

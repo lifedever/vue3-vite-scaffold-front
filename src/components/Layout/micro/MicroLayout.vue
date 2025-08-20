@@ -15,7 +15,6 @@
     activeMenu,
     setActiveMenu,
     getMenuParams,
-    isMicroApp
   } = useMenu();
 
   // 是否使用高级wujie模式
