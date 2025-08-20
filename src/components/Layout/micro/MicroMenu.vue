@@ -1,6 +1,6 @@
 <script setup lang="ts">
   import { computed } from 'vue';
-  import type { MenuItem } from '@/menu/types.ts';
+  import type { MenuItem } from '@/config/micro/menu/types.ts';
   import FontAwesomeIcon from '@/components/FontAwesome/vue/FontAwesomeIcon.vue';
 
   interface Props {

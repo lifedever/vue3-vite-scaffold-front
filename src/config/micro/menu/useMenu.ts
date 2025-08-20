@@ -1,8 +1,8 @@
 import { ref, computed, watch, readonly } from 'vue';
-import type { MenuItem, MenuConfig } from './types';
-import { menuConfig, findMenuById } from './config';
-import MenuUtils from './utils';
-import { microAppStateManager } from '@/utils/microAppState';
+import type { MenuItem, MenuConfig } from './types.ts';
+import { menuConfig, findMenuById } from './config.ts';
+import MenuUtils from './utils.ts';
+import { microAppStateManager } from '@/utils/microAppState.ts';
 
 // 菜单状态管理
 const activeMenuId = ref<string>('');

@@ -1,4 +1,4 @@
-import type { MenuItem } from './types';
+import type { MenuItem } from './types.ts';
 
 // 菜单工具函数
 export class MenuUtils {

@@ -1,5 +1,5 @@
 import { get, post } from '@/core/request';
-import type { ApiResponse, PaginationData } from '@/types/global';
+import type { PaginationData } from '@/types/global';
 
 // 用户相关API
 export const userApi = {

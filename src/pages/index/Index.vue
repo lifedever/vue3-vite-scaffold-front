@@ -10,14 +10,14 @@
   // 示例菜单数据，实际项目中可以从API获取
   const menus = reactive([
     {
+      index: 'MicroApp',
+      title: '微前端应用',
+      icon: 'fa-solid fa-grid-2',
+    },
+    {
       index: 'Route_Dashboard',
       title: '仪表盘',
       icon: 'fa-solid fa-dashboard',
-    },
-    {
-      index: 'MicroApp',
-      title: '微前端应用',
-      icon: 'fa-solid fa-grid',
     },
     {
       index: 'User',

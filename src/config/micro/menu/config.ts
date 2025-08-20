@@ -1,4 +1,4 @@
-import type { MenuItem, MenuConfig } from './types';
+import type { MenuItem, MenuConfig } from './types.ts';
 
 // 微应用菜单配置
 export const microAppMenus: MenuItem[] = [

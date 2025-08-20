@@ -58,10 +58,8 @@
   import { useRoute, useRouter } from 'vue-router';
   import TextBlock from '@/components/Other/TextBlock.vue';
   import FontAwesomeIcon from '@/components/FontAwesome/vue/FontAwesomeIcon.vue';
-  import { useUserStore } from '@/store/modules/user';
-  import { computed, onMounted, reactive, ref, watch } from 'vue';
+  import { computed, onMounted, reactive } from 'vue';
 
-  const userStore = useUserStore();
   const route = useRoute();
   const router = useRouter();
 

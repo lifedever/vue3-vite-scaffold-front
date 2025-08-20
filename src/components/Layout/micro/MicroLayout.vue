@@ -5,8 +5,8 @@
   import MicroHeader from './MicroHeader.vue';
   import MicroMain from './MicroMain.vue';
   import MicroMainWujie from './MicroMainWujie.vue';
-  import { useMenu } from '@/menu';
-  import type { MenuItem } from '@/menu/types.ts';
+  import { useMenu } from '@/config/micro/menu';
+  import type { MenuItem } from '@/config/micro/menu/types.ts';
 
   // 使用菜单系统
   const {
