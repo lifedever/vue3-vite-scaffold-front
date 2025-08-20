@@ -24,7 +24,7 @@
       await new Promise(resolve => setTimeout(resolve, 1000));
 
       ElMessage.success('登录成功');
-      router.push('/admin');
+      router.push('/');
     } catch (error) {
       ElMessage.error('登录失败');
     } finally {

@@ -4,7 +4,7 @@ const constantRoutes: RouteRecordRaw[] = [
   {
     name: 'Index',
     path: '/',
-    redirect: '/admin',
+    component: () => import('@/pages/index/Index.vue')
   },
   {
     name: 'Login',
@@ -13,14 +13,6 @@ const constantRoutes: RouteRecordRaw[] = [
     meta: {
       title: '登录',
       anonymous: true,
-    },
-  },
-  {
-    name: 'Admin',
-    path: '/admin',
-    component: () => import('@/pages/admin/Index.vue'),
-    meta: {
-      title: '管理后台',
     },
   },
   {
@@ -44,7 +36,7 @@ const constantRoutes: RouteRecordRaw[] = [
   {
     path: '/:pathMatch(.*)*',
     name: 'NotFound',
-    redirect: '/admin',
+    redirect: '/',
   },
 ];
 
