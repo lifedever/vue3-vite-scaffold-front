@@ -1,5 +1,6 @@
 <script setup lang="ts">
   import { computed, ref, watch, onMounted } from 'vue';
+  import { useRouter } from 'vue-router';
   import { buildMicroAppUrl, getAppParams } from '@/utils/microAppParams.ts';
 
   interface Props {
@@ -13,10 +14,17 @@
   }
 
   const props = defineProps<Props>();
+  const router = useRouter();
 
   // iframe加载状态
   const iframeLoading = ref(true);
   const iframeError = ref(false);
+
+  // 判断是否为相对路径
+  const isRelativePath = computed(() => {
+    if (!props.currentApp?.url) return false;
+    return props.currentApp.url.startsWith('/');
+  });
 
   // 计算当前应用的URL和参数
   const currentAppUrl = computed(() => {
@@ -38,14 +46,50 @@
     iframeError.value = true;
   };
 
+  // 获取相对路径对应的组件
+  const getRelativePathComponent = (url: string) => {
+    // 根据相对路径返回对应的组件
+    const routeMap: Record<string, any> = {
+      '/dashboard': () => import('@/pages/dashboard/Index.vue'),
+      '/user': () => import('@/pages/user/Index.vue'),
+      '/settings': () => import('@/pages/settings/Index.vue'),
+      // 可以根据需要添加更多路由映射
+    };
+
+    return routeMap[url] || null;
+  };
+
+  // 当前相对路径组件
+  const currentRelativeComponent = ref(null);
+
   // 监听应用切换，重置状态
-  watch(() => props.currentApp, (newApp) => {
+  watch(() => props.currentApp, async (newApp) => {
     if (newApp) {
+      if (newApp.url.startsWith('/')) {
+        // 相对路径，加载对应组件
+        console.log(`相对路径微应用，在容器中加载: ${newApp.url}`);
+        const componentLoader = getRelativePathComponent(newApp.url);
+        if (componentLoader) {
+          try {
+            currentRelativeComponent.value = await componentLoader();
+          } catch (error) {
+            console.error(`加载相对路径组件失败: ${newApp.url}`, error);
+            currentRelativeComponent.value = null;
+          }
+        } else {
+          console.warn(`未找到相对路径对应的组件: ${newApp.url}`);
+          currentRelativeComponent.value = null;
+        }
+        return;
+      }
+
+      // 否则使用iframe加载
+      currentRelativeComponent.value = null;
       iframeLoading.value = true;
       iframeError.value = false;
       console.log(`切换到微应用: ${newApp.title} (${newApp.url})`);
     }
-  });
+  }, { immediate: true });
 
   onMounted(() => {
     console.log('MicroIframe 组件已挂载');
@@ -56,9 +100,25 @@
   <div class="micro-main">
     <!-- 微应用容器 -->
     <div class="app-container">
-      <!-- iframe微应用 -->
+      <!-- 相对路径组件（在容器中渲染） -->
+      <div v-if="currentApp && isRelativePath" class="relative-path-container">
+        <component
+          v-if="currentRelativeComponent"
+          :is="currentRelativeComponent.default || currentRelativeComponent"
+          class="relative-path-component"
+        />
+        <div v-else class="relative-path-error">
+          <div class="error-content">
+            <i class="fa-solid fa-exclamation-triangle error-icon"></i>
+            <p>无法加载 {{ currentApp.title }}</p>
+            <p class="error-detail">相对路径 {{ currentApp.url }} 对应的组件未找到</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- iframe微应用（仅用于外部URL） -->
       <iframe
-        v-if="currentApp && currentApp.id && currentAppUrl"
+        v-if="currentApp && currentApp.id && currentAppUrl && !isRelativePath"
         :key="currentApp.id"
         :src="currentAppUrl"
         :title="currentApp.title"
@@ -70,16 +130,16 @@
         @error="handleIframeError"
       />
 
-      <!-- 加载状态 -->
-      <div v-if="iframeLoading && currentApp" class="loading-state">
+      <!-- 加载状态（仅iframe） -->
+      <div v-if="iframeLoading && currentApp && !isRelativePath" class="loading-state">
         <div class="loading-content">
           <i class="fa-solid fa-spinner loading-icon"></i>
           <p>正在加载 {{ currentApp.title }}...</p>
         </div>
       </div>
 
-      <!-- 错误状态 -->
-      <div v-if="iframeError && currentApp" class="error-state">
+      <!-- 错误状态（仅iframe） -->
+      <div v-if="iframeError && currentApp && !isRelativePath" class="error-state">
         <div class="error-content">
           <i class="fa-solid fa-exclamation-triangle error-icon"></i>
           <p>{{ currentApp.title }} 加载失败</p>
@@ -125,8 +185,35 @@
     border: none;
     background: white;
   }
+
+  .relative-path-container {
+    width: 100%;
+    height: 100%;
+    overflow: auto;
+    background: white;
+
+    .relative-path-component {
+      width: 100%;
+      height: 100%;
+      min-height: 100%;
+    }
+  }
+
+  .relative-path-error {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: white;
+    z-index: 2;
+  }
 }
 
+.relative-path-info,
 .loading-state,
 .error-state,
 .empty-state {
@@ -142,11 +229,18 @@
   z-index: 2;
 }
 
+.info-content,
 .loading-content,
 .error-content,
 .empty-content {
   text-align: center;
   color: #666;
+
+  .info-icon {
+    font-size: 32px;
+    color: #67C23A;
+    margin-bottom: 16px;
+  }
 
   .loading-icon {
     font-size: 32px;
@@ -172,6 +266,7 @@
     font-size: 16px;
   }
 
+  .info-detail,
   .error-detail {
     font-size: 14px;
     color: #999;

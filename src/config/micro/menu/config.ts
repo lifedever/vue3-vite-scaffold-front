@@ -8,14 +8,31 @@ import type { MenuItem, MenuConfig } from './types.ts';
 export const microAppMenus: MenuItem[] = [
   {
     id: 'local-user',
-    title: '本地用户页面',
+    title: '用户管理',
     icon: 'fa-solid fa-user',
     path: '/micro/local-user',
-    url: '/dashboard', // 相对路径，会自动添加当前域名
+    url: '/user', // 相对路径，在容器中加载组件
     meta: {
       isMicroApp: true,
       order: 1,
-      description: '本地用户管理页面（相对路径示例）',
+      description: '用户管理页面（相对路径，容器内加载）',
+      // iframe配置（无需特殊配置）
+      params: {
+        theme: 'light',
+        lang: 'zh-CN',
+      },
+    },
+  },
+  {
+    id: 'local-settings',
+    title: '系统设置',
+    icon: 'fa-solid fa-cog',
+    path: '/micro/local-settings',
+    url: '/settings', // 相对路径，在容器中加载组件
+    meta: {
+      isMicroApp: true,
+      order: 2,
+      description: '系统设置页面（相对路径，容器内加载）',
       // iframe配置（无需特殊配置）
       params: {
         theme: 'light',
@@ -31,8 +48,8 @@ export const microAppMenus: MenuItem[] = [
     url: 'https://www.baidu.com', 
     meta: {
       isMicroApp: true,
-      order: 2,
-      description: '本地Vue3项目（6060端口）',
+      order: 3,
+      description: '百度首页（外部网站示例）',
       // iframe配置（无需特殊配置）
       // 传递给子应用的参数
       params: {

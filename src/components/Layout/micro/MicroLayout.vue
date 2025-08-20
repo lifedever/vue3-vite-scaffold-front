@@ -36,12 +36,27 @@
     };
   });
 
+  // 缓存当前激活的微应用
+  const cacheActiveApp = (appId: string) => {
+    localStorage.setItem('micro-app-active', appId);
+    sessionStorage.setItem('micro-app-active', appId);
+  };
+
+  // 获取缓存的激活应用
+  const getCachedActiveApp = (): string | null => {
+    // 优先使用sessionStorage（浏览器会话期间有效）
+    return sessionStorage.getItem('micro-app-active') ||
+           localStorage.getItem('micro-app-active');
+  };
+
   // 切换菜单
   const handleMenuChange = (menuItem: MenuItem) => {
     // 检查是否为微应用
     if (menuItem.meta?.isMicroApp) {
       // 微应用菜单，设置激活状态并更新浏览器地址栏
       setActiveMenu(menuItem.id);
+      cacheActiveApp(menuItem.id); // 缓存状态
+
       // 更新浏览器地址栏，显示当前微应用路径
       const newPath = `/micro-app?app=${menuItem.id}`;
       if (router.currentRoute.value.fullPath !== newPath) {
@@ -56,23 +71,44 @@
   };
 
   onMounted(() => {
-    // 检查URL参数中是否指定了应用
+    console.log('MicroLayout 组件已挂载，开始恢复状态...');
+
+    // 1. 优先检查URL参数中是否指定了应用
     const urlParams = new URLSearchParams(window.location.search);
     const appParam = urlParams.get('app');
 
     if (appParam) {
-      // 如果URL中指定了应用，尝试激活该应用
+      console.log(`从URL参数恢复应用: ${appParam}`);
       const targetMenu = filteredMenus.value.find(menu => menu.id === appParam);
       if (targetMenu && targetMenu.meta?.isMicroApp) {
         setActiveMenu(appParam);
+        cacheActiveApp(appParam); // 更新缓存
         return;
       }
     }
 
-    // 初始化默认菜单（只对微应用菜单）
+    // 2. 尝试从缓存恢复状态
+    const cachedAppId = getCachedActiveApp();
+    if (cachedAppId) {
+      console.log(`从缓存恢复应用: ${cachedAppId}`);
+      const cachedMenu = filteredMenus.value.find(menu => menu.id === cachedAppId);
+      if (cachedMenu && cachedMenu.meta?.isMicroApp) {
+        setActiveMenu(cachedAppId);
+        // 更新浏览器地址栏以匹配缓存状态
+        const newPath = `/micro-app?app=${cachedAppId}`;
+        if (router.currentRoute.value.fullPath !== newPath) {
+          router.replace(newPath);
+        }
+        return;
+      }
+    }
+
+    // 3. 最后才使用默认菜单
+    console.log('使用默认微应用');
     const defaultMicroApp = filteredMenus.value.find(menu => menu.meta?.isMicroApp);
     if (defaultMicroApp && !activeMenuId.value) {
       setActiveMenu(defaultMicroApp.id);
+      cacheActiveApp(defaultMicroApp.id); // 缓存默认选择
       // 更新浏览器地址栏
       const newPath = `/micro-app?app=${defaultMicroApp.id}`;
       if (router.currentRoute.value.fullPath !== newPath) {
