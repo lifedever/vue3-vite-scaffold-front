@@ -163,8 +163,29 @@ export const getAppParams = (appId: string) => {
   return microAppParamsManager.getAppParams(appId);
 };
 
+/**
+ * 构建微应用完整URL
+ * @param baseUrl 基础URL，支持相对路径（如 /user）和绝对路径（如 https://example.com）
+ * @param appId 应用ID
+ * @param additionalParams 额外参数
+ * @returns 完整的URL
+ */
 export const buildMicroAppUrl = (baseUrl: string, appId: string, additionalParams?: Record<string, any>) => {
-  return microAppParamsManager.buildFullUrl(baseUrl, appId, additionalParams);
+  // 处理相对路径，自动添加当前域名
+  let fullUrl = baseUrl;
+
+  if (baseUrl.startsWith('/')) {
+    // 相对路径，添加当前域名
+    const currentOrigin = window.location.origin;
+    fullUrl = `${currentOrigin}${baseUrl}`;
+    console.log(`微应用 ${appId} 使用相对路径，转换为: ${fullUrl}`);
+  } else if (!baseUrl.startsWith('http://') && !baseUrl.startsWith('https://')) {
+    // 既不是相对路径也不是完整URL，可能是域名，添加协议
+    fullUrl = `https://${baseUrl}`;
+    console.log(`微应用 ${appId} 自动添加协议: ${fullUrl}`);
+  }
+
+  return microAppParamsManager.buildFullUrl(fullUrl, appId, additionalParams);
 };
 
 export const setAuthInfo = (token: string, userId?: string, userInfo?: Record<string, any>) => {

@@ -5,12 +5,13 @@
   import FontAwesomeIcon from '@/components/FontAwesome/vue/FontAwesomeIcon.vue';
 
   interface Props {
-    currentApp: {
+    currentApp?: {
       id: string;
       title: string;
       url: string;
+      path?: string;
       params?: Record<string, any>;
-    };
+    } | null;
   }
 
   const props = defineProps<Props>();
@@ -20,7 +21,11 @@
   const currentIframeSrc = ref('');
 
   // 启动应用
-  const startMicroApp = async (appId: string, url: string, params?: Record<string, any>) => {
+  const startMicroApp = async (
+    appId: string,
+    url: string,
+    params?: Record<string, any>
+  ) => {
     try {
       loading.value = true;
       error.value = '';
@@ -53,13 +58,19 @@
         loading.value = false;
 
         // 恢复滚动位置
-        const savedScrollPosition = microAppStateManager.getScrollPosition(appId);
+        const savedScrollPosition =
+          microAppStateManager.getScrollPosition(appId);
         if (savedScrollPosition) {
           setTimeout(() => {
-            const iframe = document.querySelector(`iframe[src="${finalUrl}"]`) as HTMLIFrameElement;
+            const iframe = document.querySelector(
+              `iframe[src="${finalUrl}"]`
+            ) as HTMLIFrameElement;
             if (iframe && iframe.contentWindow) {
               try {
-                iframe.contentWindow.scrollTo(savedScrollPosition.x, savedScrollPosition.y);
+                iframe.contentWindow.scrollTo(
+                  savedScrollPosition.x,
+                  savedScrollPosition.y
+                );
               } catch (e) {
                 console.warn('无法恢复滚动位置，可能是跨域限制:', e);
               }
@@ -67,7 +78,6 @@
           }, 500);
         }
       }, 1000);
-
     } catch (err) {
       console.error('Failed to start micro app:', err);
       error.value = '加载子应用失败，请稍后重试';
@@ -77,7 +87,9 @@
 
   // 监听iframe滚动事件（如果可能的话）
   const setupScrollListener = (appId: string) => {
-    const iframe = document.querySelector(`iframe[src*="${appId}"]`) as HTMLIFrameElement;
+    const iframe = document.querySelector(
+      `iframe[src*="${appId}"]`
+    ) as HTMLIFrameElement;
     if (iframe && iframe.contentWindow) {
       try {
         iframe.contentWindow.addEventListener('scroll', () => {
@@ -94,7 +106,7 @@
   // 监听应用切换
   watch(
     () => props.currentApp,
-    (newApp) => {
+    newApp => {
       if (newApp && newApp.id && newApp.url) {
         startMicroApp(newApp.id, newApp.url, newApp.params);
       }
@@ -105,7 +117,11 @@
   onMounted(() => {
     // 初始化
     if (props.currentApp) {
-      startMicroApp(props.currentApp.id, props.currentApp.url, props.currentApp.params);
+      startMicroApp(
+        props.currentApp.id,
+        props.currentApp.url,
+        props.currentApp.params
+      );
       // 设置滚动监听
       setTimeout(() => {
         setupScrollListener(props.currentApp.id);
@@ -116,7 +132,10 @@
   onUnmounted(() => {
     // 保存当前状态
     if (props.currentApp) {
-      microAppStateManager.setAppUrl(props.currentApp.id, currentIframeSrc.value);
+      microAppStateManager.setAppUrl(
+        props.currentApp.id,
+        currentIframeSrc.value
+      );
     }
   });
 </script>
@@ -126,23 +145,19 @@
     <!-- 加载状态 -->
     <div v-if="loading" class="loading-container">
       <div class="loading-content">
-        <FontAwesomeIcon
-          icon="fa-solid fa-spinner"
-          class="loading-icon"
-        />
+        <FontAwesomeIcon icon="fa-solid fa-spinner" class="loading-icon" />
         <p>正在加载子应用...</p>
       </div>
     </div>
 
     <!-- 错误状态 -->
     <div v-else-if="error" class="error-container">
-      <el-result
-        icon="error"
-        title="加载失败"
-        :sub-title="error"
-      >
+      <el-result icon="error" title="加载失败" :sub-title="error">
         <template #extra>
-          <el-button type="primary" @click="startMicroApp(currentApp.id, currentApp.url)">
+          <el-button
+            type="primary"
+            @click="startMicroApp(currentApp.id, currentApp.url)"
+          >
             重新加载
           </el-button>
         </template>
@@ -167,71 +182,71 @@
 </template>
 
 <style scoped lang="less">
-.micro-main {
-  position: relative;
-  width: 100%;
-  height: 100%;
-  overflow: hidden;
-
-  .loading-container {
-    width: 100%;
-    height: 100%;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-
-    .loading-content {
-      text-align: center;
-      color: #666;
-
-      .loading-icon {
-        font-size: 32px;
-        color: #409EFF;
-        animation: rotate 2s linear infinite;
-        margin-bottom: 16px;
-      }
-
-      p {
-        margin: 0;
-        font-size: 14px;
-      }
-    }
-  }
-
-  @keyframes rotate {
-    from {
-      transform: rotate(0deg);
-    }
-    to {
-      transform: rotate(360deg);
-    }
-  }
-
-  .error-container {
-    width: 100%;
-    height: 100%;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-  }
-
-  .app-containers {
-    width: 100%;
-    height: 100%;
+  .micro-main {
     position: relative;
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
 
-    .micro-iframe {
-      border: none;
+    .loading-container {
       width: 100%;
       height: 100%;
-    }
-
-    .empty-state {
       display: flex;
       align-items: center;
       justify-content: center;
+
+      .loading-content {
+        text-align: center;
+        color: #666;
+
+        .loading-icon {
+          font-size: 32px;
+          color: #409eff;
+          animation: rotate 2s linear infinite;
+          margin-bottom: 16px;
+        }
+
+        p {
+          margin: 0;
+          font-size: 14px;
+        }
+      }
+    }
+
+    @keyframes rotate {
+      from {
+        transform: rotate(0deg);
+      }
+      to {
+        transform: rotate(360deg);
+      }
+    }
+
+    .error-container {
+      width: 100%;
       height: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .app-containers {
+      width: 100%;
+      height: 100%;
+      position: relative;
+
+      .micro-iframe {
+        border: none;
+        width: 100%;
+        height: 100%;
+      }
+
+      .empty-state {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        height: 100%;
+      }
     }
   }
-}
 </style>

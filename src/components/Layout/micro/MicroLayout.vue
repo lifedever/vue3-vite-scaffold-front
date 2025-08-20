@@ -1,10 +1,11 @@
 <script setup lang="ts">
   import { ref, computed, onMounted } from 'vue';
+  import { useRouter } from 'vue-router';
   import MicroLogo from './MicroLogo.vue';
   import MicroMenu from './MicroMenu.vue';
   import MicroHeader from './MicroHeader.vue';
   import MicroMain from './MicroMain.vue';
-  import MicroMainWujie from './MicroMainWujie.vue';
+  import MicroMainIframe from './MicroMainIframe.vue';
   import { useMenu } from '@/config/micro/menu';
   import type { MenuItem } from '@/config/micro/menu/types.ts';
 
@@ -17,8 +18,8 @@
     getMenuParams,
   } = useMenu();
 
-  // 是否使用高级wujie模式
-  const useAdvancedMode = ref(false);
+  // 路由实例
+  const router = useRouter();
 
   // 当前应用信息
   const currentApp = computed(() => {
@@ -30,19 +31,53 @@
       title: menu.title,
       url: menu.url || '',
       path: menu.path || '',
-      params: getMenuParams(menu.id)
+      params: getMenuParams(menu.id) || {},
+      wujieConfig: menu.meta?.wujieConfig,
     };
   });
 
   // 切换菜单
   const handleMenuChange = (menuItem: MenuItem) => {
-    setActiveMenu(menuItem.id);
+    // 检查是否为微应用
+    if (menuItem.meta?.isMicroApp) {
+      // 微应用菜单，设置激活状态并更新浏览器地址栏
+      setActiveMenu(menuItem.id);
+      // 更新浏览器地址栏，显示当前微应用路径
+      const newPath = `/micro-app?app=${menuItem.id}`;
+      if (router.currentRoute.value.fullPath !== newPath) {
+        router.replace(newPath);
+      }
+    } else {
+      // 本地页面菜单，直接跳转到对应路由
+      if (menuItem.path) {
+        router.push(menuItem.path);
+      }
+    }
   };
 
   onMounted(() => {
-    // 初始化默认菜单
-    if (filteredMenus.value.length > 0 && !activeMenuId.value) {
-      setActiveMenu(filteredMenus.value[0].id);
+    // 检查URL参数中是否指定了应用
+    const urlParams = new URLSearchParams(window.location.search);
+    const appParam = urlParams.get('app');
+
+    if (appParam) {
+      // 如果URL中指定了应用，尝试激活该应用
+      const targetMenu = filteredMenus.value.find(menu => menu.id === appParam);
+      if (targetMenu && targetMenu.meta?.isMicroApp) {
+        setActiveMenu(appParam);
+        return;
+      }
+    }
+
+    // 初始化默认菜单（只对微应用菜单）
+    const defaultMicroApp = filteredMenus.value.find(menu => menu.meta?.isMicroApp);
+    if (defaultMicroApp && !activeMenuId.value) {
+      setActiveMenu(defaultMicroApp.id);
+      // 更新浏览器地址栏
+      const newPath = `/micro-app?app=${defaultMicroApp.id}`;
+      if (router.currentRoute.value.fullPath !== newPath) {
+        router.replace(newPath);
+      }
     }
   });
 </script>
@@ -72,14 +107,12 @@
       <div class="micro-header-section">
         <micro-header
           :current-app="currentApp"
-          v-model:advanced-mode="useAdvancedMode"
         />
       </div>
 
       <!-- 主内容区域 -->
       <div class="micro-main-section">
-        <micro-main-wujie v-if="useAdvancedMode" :current-app="currentApp" />
-        <micro-main v-else :current-app="currentApp" />
+        <micro-main-iframe :current-app="currentApp" />
       </div>
     </div>
   </div>
@@ -135,6 +168,8 @@
         flex: 1;
         overflow: hidden;
         background: white;
+        position: relative;
+        z-index: 1; // 确保微应用内容不被左侧菜单覆盖
       }
     }
   }

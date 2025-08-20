@@ -1,111 +1,138 @@
 import type { MenuItem, MenuConfig } from './types.ts';
 
-// 微应用菜单配置
+/**
+ * 微应用菜单配置
+ * 注意：某些网站可能不允许被iframe嵌入，会导致加载失败
+ * 建议使用支持嵌入的网站或自己的微应用
+ */
 export const microAppMenus: MenuItem[] = [
   {
-    id: 'dashboard',
-    title: '仪表盘',
-    icon: 'fa-solid fa-tachometer-alt',
-    path: '/micro/dashboard',
-    url: 'https://www.baidu.com',
+    id: 'local-user',
+    title: '本地用户页面',
+    icon: 'fa-solid fa-user',
+    path: '/micro/local-user',
+    url: '/dashboard', // 相对路径，会自动添加当前域名
     meta: {
       isMicroApp: true,
       order: 1,
-      description: '系统概览和数据统计',
+      description: '本地用户管理页面（相对路径示例）',
+      // iframe配置（无需特殊配置）
       params: {
         theme: 'light',
-        lang: 'zh-CN'
-      }
-    }
+        lang: 'zh-CN',
+      },
+    },
   },
   {
-    id: 'system',
-    title: '系统管理',
-    icon: 'fa-solid fa-cog',
-    path: '/micro/system',
-    url: 'https://element-plus.org',
+    id: 'dashboard',
+    title: '百度',
+    icon: 'fa-solid fa-tachometer-alt',
+    path: '/micro/dashboard',
+    url: 'https://www.baidu.com', 
     meta: {
       isMicroApp: true,
       order: 2,
-      requireAuth: true,
-      description: '系统配置和管理',
+      description: '本地Vue3项目（6060端口）',
+      // iframe配置（无需特殊配置）
+      // 传递给子应用的参数
       params: {
-        module: 'system'
-      }
-    }
+        theme: 'light',
+        lang: 'zh-CN',
+      },
+    },
   },
   {
-    id: 'user',
-    title: '用户管理',
-    icon: 'fa-solid fa-users',
-    path: '/micro/user',
-    url: 'https://cn.vuejs.org',
+    id: 'vue-shj',
+    title: '生活家',
+    icon: 'fa-solid fa-book',
+    path: '/micro/vue-docs',
+    url: 'https://shj-xbd-fl-svc.mengniu.cn/', // Vue.js官方文档，支持嵌入
+    meta: {
+      isMicroApp: true,
+      order: 2,
+      requireAuth: false,
+      description: 'Vue.js官方文档',
+      // iframe配置（无需特殊配置）
+      params: {
+        module: 'docs',
+      },
+    },
+  },
+  {
+    id: 'github',
+    title: 'GitHub',
+    icon: 'fa-brands fa-github',
+    path: '/micro/github',
+    url: 'https://github.com', // GitHub，可能会有跨域限制
     meta: {
       isMicroApp: true,
       order: 3,
-      requireAuth: true,
-      description: '用户信息管理',
+      description: 'GitHub代码仓库',
+      // iframe配置（无需特殊配置）
       params: {
-        module: 'user'
-      }
-    }
+        module: 'github',
+      },
+    },
   },
   {
     id: 'analytics',
     title: '数据分析',
     icon: 'fa-solid fa-chart-bar',
     path: '/micro/analytics',
-    url: 'https://echarts.apache.org/zh/index.html',
+    url: 'https://echarts.apache.org/examples/zh/index.html', // ECharts示例页面
     meta: {
       isMicroApp: true,
       order: 4,
       description: '数据统计和分析',
+      // iframe配置（无需特殊配置）
       params: {
-        module: 'analytics'
-      }
-    }
-  }
+        module: 'analytics',
+      },
+    },
+  },
 ];
 
 // 本地页面菜单配置
 export const localPageMenus: MenuItem[] = [
   {
     id: 'docs',
-    title: '文档中心',
-    icon: 'fa-solid fa-file-alt',
-    path: '/docs',
+    title: '仪表盘',
+    icon: 'fa-solid fa-dashboard',
+    path: '/dashboard',
     meta: {
       isMicroApp: false,
       order: 10,
-      description: '系统文档和帮助'
-    }
+      description: '系统文档和帮助',
+    },
   },
   {
     id: 'settings',
     title: '个人设置',
     icon: 'fa-solid fa-cog',
-    path: '/settings',
+    path: '/user/profile',
     meta: {
       isMicroApp: false,
       order: 11,
-      description: '个人偏好设置'
-    }
-  }
+      description: '个人偏好设置',
+    },
+  },
 ];
 
 // 完整菜单配置
 export const menuConfig: MenuConfig = {
-  items: [
-    ...microAppMenus,
-    ...localPageMenus
-  ].sort((a, b) => (a.meta?.order || 0) - (b.meta?.order || 0)),
+  items: [...microAppMenus, ...localPageMenus].sort(
+    (a, b) => (a.meta?.order || 0) - (b.meta?.order || 0)
+  ),
   defaultActive: 'dashboard',
   mode: 'vertical',
-  collapse: false
+  collapse: false,
 };
 
 // 根据权限过滤菜单
-export const filterMenusByAuth = (menus: MenuItem[], userPermissions: string[] = []): MenuItem[] => {
+export const filterMenusByAuth = (
+  menus: MenuItem[],
+  userPermissions: string[] = []
+): MenuItem[] => {
   return menus.filter(menu => {
     if (menu.meta?.requireAuth && userPermissions.length === 0) {
       return false;
@@ -115,7 +142,10 @@ export const filterMenusByAuth = (menus: MenuItem[], userPermissions: string[] =
 };
 
 // 根据ID查找菜单项
-export const findMenuById = (menus: MenuItem[], id: string): MenuItem | null => {
+export const findMenuById = (
+  menus: MenuItem[],
+  id: string
+): MenuItem | null => {
   for (const menu of menus) {
     if (menu.id === id) {
       return menu;
@@ -131,8 +161,12 @@ export const findMenuById = (menus: MenuItem[], id: string): MenuItem | null => 
 // 获取菜单的完整路径
 export const getMenuPath = (menus: MenuItem[], id: string): MenuItem[] => {
   const path: MenuItem[] = [];
-  
-  const findPath = (items: MenuItem[], targetId: string, currentPath: MenuItem[]): boolean => {
+
+  const findPath = (
+    items: MenuItem[],
+    targetId: string,
+    currentPath: MenuItem[]
+  ): boolean => {
     for (const item of items) {
       const newPath = [...currentPath, item];
       if (item.id === targetId) {
@@ -145,7 +179,7 @@ export const getMenuPath = (menus: MenuItem[], id: string): MenuItem[] => {
     }
     return false;
   };
-  
+
   findPath(menus, id, []);
   return path;
 };

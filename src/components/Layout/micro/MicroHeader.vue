@@ -1,25 +1,20 @@
 <script setup lang="ts">
-  import { ref } from 'vue';
-  import { User, Setting, SwitchButton, ArrowDown } from '@element-plus/icons-vue';
+  import { Setting, SwitchButton, User } from '@element-plus/icons-vue';
   import { ElMessage } from 'element-plus';
   import { useAuth } from '@/utils/auth.ts';
   import { useRouter } from 'vue-router';
 
   interface Props {
-    currentApp: {
+    currentApp?: {
       id: string;
       title: string;
       url: string;
-    };
-    advancedMode?: boolean;
+      path?: string;
+      params?: Record<string, any>;
+    } | null;
   }
 
-  interface Emits {
-    (e: 'update:advancedMode', value: boolean): void;
-  }
-
-  const props = defineProps<Props>();
-  const emit = defineEmits<Emits>();
+  defineProps<Props>();
 
   const router = useRouter();
   const { currentUser, logout } = useAuth();
@@ -46,21 +41,21 @@
   <div class="micro-header">
     <!-- 左侧：当前应用标题 -->
     <div class="header-left">
-      <div class="app-title">
+      <div class="app-title" v-if="currentApp">
         <span class="title-text">{{ currentApp.title }}</span>
         <el-tag size="small" type="info" class="app-tag">微应用</el-tag>
+        <el-tag size="small" type="warning" class="app-path-tag">{{ currentApp.path || currentApp.id }}</el-tag>
+      </div>
+      <div v-else class="app-title">
+        <span class="title-text">微前端应用</span>
       </div>
     </div>
 
-    <!-- 中间：模式切换 -->
+    <!-- 中间：应用信息 -->
     <div class="header-center">
-      <el-switch
-        :model-value="advancedMode"
-        @update:model-value="emit('update:advancedMode', $event)"
-        active-text="高级模式"
-        inactive-text="简单模式"
-        size="small"
-      />
+      <el-tag size="small" type="success">
+        Wujie微前端
+      </el-tag>
     </div>
 
     <!-- 右侧：用户操作区域 -->
@@ -68,7 +63,10 @@
       <el-dropdown @command="handleUserMenuClick" trigger="click">
         <div class="user-info">
           <el-avatar
-            :src="currentUser?.avatar || 'https://cube.elemecdn.com/0/88/03b0d39583f48206768a7534e55bcpng.png'"
+            :src="
+              currentUser?.avatar ||
+              'https://cube.elemecdn.com/0/88/03b0d39583f48206768a7534e55bcpng.png'
+            "
             :size="32"
             class="user-avatar"
           />
@@ -99,73 +97,78 @@
 </template>
 
 <style scoped lang="less">
-.micro-header {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  height: 100%;
-  padding: 0 24px;
-  background: white;
-
-  .header-left {
-    .app-title {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-
-      .title-text {
-        font-size: 16px;
-        font-weight: 500;
-        color: #333;
-      }
-
-      .app-tag {
-        font-size: 11px;
-      }
-    }
-  }
-
-  .header-center {
-    flex: 1;
+  .micro-header {
     display: flex;
-    justify-content: center;
     align-items: center;
-  }
+    justify-content: space-between;
+    height: 100%;
+    padding: 0 24px;
+    background: white;
 
-  .header-right {
-    .user-info {
+    .header-left {
+      .app-title {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+
+        .title-text {
+          font-size: 16px;
+          font-weight: 500;
+          color: #333;
+        }
+
+        .app-tag {
+          font-size: 11px;
+        }
+
+        .app-path-tag {
+          font-size: 11px;
+          font-family: monospace;
+        }
+      }
+    }
+
+    .header-center {
+      flex: 1;
       display: flex;
+      justify-content: center;
       align-items: center;
-      gap: 8px;
-      padding: 8px 12px;
-      border-radius: 6px;
-      cursor: pointer;
-      transition: all 0.3s;
+    }
 
-      &:hover {
-        background: #f5f5f5;
-      }
+    .header-right {
+      .user-info {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        padding: 8px 12px;
+        border-radius: 6px;
+        cursor: pointer;
+        transition: all 0.3s;
 
-      .user-avatar {
-        border: 2px solid #e8e8e8;
-      }
+        &:hover {
+          background: #f5f5f5;
+        }
 
-      .user-name {
-        font-size: 14px;
-        color: #333;
-        font-weight: 500;
-      }
+        .user-avatar {
+          border: 2px solid #e8e8e8;
+        }
 
-      .dropdown-icon {
-        font-size: 12px;
-        color: #999;
-        transition: transform 0.3s;
-      }
+        .user-name {
+          font-size: 14px;
+          color: #333;
+          font-weight: 500;
+        }
 
-      &:hover .dropdown-icon {
-        transform: rotate(180deg);
+        .dropdown-icon {
+          font-size: 12px;
+          color: #999;
+          transition: transform 0.3s;
+        }
+
+        &:hover .dropdown-icon {
+          transform: rotate(180deg);
+        }
       }
     }
   }
-}
 </style>

@@ -84,6 +84,7 @@ declare module 'vue' {
     MicroLayout: typeof import('./src/components/Layout/micro/MicroLayout.vue')['default']
     MicroLogo: typeof import('./src/components/Layout/micro/MicroLogo.vue')['default']
     MicroMain: typeof import('./src/components/Layout/micro/MicroMain.vue')['default']
+    MicroMainIframe: typeof import('./src/components/Layout/micro/MicroMainIframe.vue')['default']
     MicroMainWujie: typeof import('./src/components/Layout/micro/MicroMainWujie.vue')['default']
     MicroMenu: typeof import('./src/components/Layout/micro/MicroMenu.vue')['default']
     ReplicableTooltip: typeof import('./src/components/Tooltip/ReplicableTooltip.vue')['default']
