@@ -1,5 +1,5 @@
 <script setup lang="ts">
-  import MicroLayout from '@/components/Layout/MicroLayout.vue';
+  import MicroLayout from '@/components/Layout/micro/MicroLayout.vue';
 </script>
 
 <template>

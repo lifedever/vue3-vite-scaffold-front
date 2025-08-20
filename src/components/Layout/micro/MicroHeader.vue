@@ -2,7 +2,7 @@
   import { ref } from 'vue';
   import { User, Setting, SwitchButton, ArrowDown } from '@element-plus/icons-vue';
   import { ElMessage } from 'element-plus';
-  import { useAuth } from '@/utils/auth';
+  import { useAuth } from '@/utils/auth.ts';
   import { useRouter } from 'vue-router';
 
   interface Props {

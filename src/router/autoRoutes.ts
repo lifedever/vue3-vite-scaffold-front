@@ -1,5 +1,7 @@
 import type { RouteRecordRaw } from 'vue-router';
 
+const ROUTE_PREFIX = "Route_"
+
 // 路由生成配置
 export interface RouteGenerateConfig {
   // 页面目录路径
@@ -104,7 +106,7 @@ export class AutoRouteGenerator {
     
     // 生成路由名称
     const routeName = cleanPath === '' ? 'Home' :
-      'route_' + cleanPath.split('/').map(segment =>
+      ROUTE_PREFIX + cleanPath.split('/').map(segment =>
         segment.charAt(0).toUpperCase() + segment.slice(1)
       ).join('_');
 

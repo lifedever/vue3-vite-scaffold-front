@@ -6,6 +6,7 @@ declare module '*.vue' {
 
 // 环境变量类型定义
 interface ImportMetaEnv {
+  readonly MODE: string;
   readonly VITE_APP_NAME: string;
   readonly VITE_APP_BASE_API: string;
   readonly VITE_APP_SERVER_URL: string;

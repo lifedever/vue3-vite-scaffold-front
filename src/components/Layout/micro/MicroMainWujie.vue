@@ -1,7 +1,7 @@
 <script setup lang="ts">
   import { ref, watch, nextTick, onMounted, onUnmounted } from 'vue';
-  import { initMicroApps, startMicroApp, destroyMicroApp, microApps } from '@/utils/wujie';
-  import { buildMicroAppUrl } from '@/utils/microAppParams';
+  import { initMicroApps, startMicroApp, destroyMicroApp, microApps } from '@/utils/wujie.ts';
+  import { buildMicroAppUrl } from '@/utils/microAppParams.ts';
   import FontAwesomeIcon from '@/components/FontAwesome/vue/FontAwesomeIcon.vue';
 
   interface Props {

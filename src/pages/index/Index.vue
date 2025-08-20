@@ -2,6 +2,7 @@
   import BaseLayout from '@/components/Layout/BaseLayout.vue';
   import { computed, onMounted, reactive } from 'vue';
   import { useRoute, useRouter } from 'vue-router';
+  import FontAwesomeIcon from '@/components/FontAwesome/vue/FontAwesomeIcon.vue';
 
   const router = useRouter();
   const route = useRoute();
@@ -9,39 +10,34 @@
   // 示例菜单数据，实际项目中可以从API获取
   const menus = reactive([
     {
-      index: 'dashboard',
+      index: 'Route_Dashboard',
       title: '仪表盘',
-      icon: 'dashboard',
-    },
-    {
-      index: 'users',
-      title: '用户管理',
-      icon: 'users',
+      icon: 'fa-solid fa-dashboard',
     },
     {
       index: 'MicroApp',
       title: '微前端应用',
-      icon: 'grid',
+      icon: 'fa-solid fa-grid',
     },
     {
-      index: 'Pages_Dashboard',
-      title: '仪表盘页面',
-      icon: 'dashboard',
-    },
-    {
-      index: 'Pages_User',
+      index: 'User',
       title: '用户管理',
-      icon: 'users',
+      icon: 'fa-solid fa-users',
     },
     {
-      index: 'Pages_System',
+      index: 'Route_User_Settings',
+      title: '用户资料',
+      icon: 'fa-solid fa-user',
+    },
+    {
+      index: 'Route_User_Profile',
+      title: '用户设置',
+      icon: 'fa-solid fa-gear',
+    },
+    {
+      index: 'Route_System',
       title: '系统管理',
-      icon: 'cog',
-    },
-    {
-      index: 'settings',
-      title: '系统设置',
-      icon: 'cog',
+      icon: 'fa-solid fa-sliders',
     },
   ]);
 
@@ -80,7 +76,7 @@
           >
             <template #title>
               <span style="width: 20px; line-height: 1">
-                <el-icon><component :is="menu.icon" /></el-icon>
+                <font-awesome-icon :icon="menu.icon"></font-awesome-icon>
               </span>
               <span>{{ menu.title }}</span>
             </template>
@@ -111,13 +107,13 @@
               <el-button type="primary" @click="router.push('/micro')">
                 体验微前端应用
               </el-button>
-              <el-button type="success" @click="router.push('/pages/dashboard')">
+              <el-button type="success" @click="router.push('/dashboard')">
                 查看仪表盘
               </el-button>
-              <el-button type="info" @click="router.push('/pages/user')">
+              <el-button type="info" @click="router.push('/users')">
                 用户管理
               </el-button>
-              <el-button type="warning" @click="router.push('/pages/system')">
+              <el-button type="warning" @click="router.push('/system')">
                 系统管理
               </el-button>
             </div>

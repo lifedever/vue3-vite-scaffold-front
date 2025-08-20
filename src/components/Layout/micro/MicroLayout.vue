@@ -6,7 +6,7 @@
   import MicroMain from './MicroMain.vue';
   import MicroMainWujie from './MicroMainWujie.vue';
   import { useMenu } from '@/menu';
-  import type { MenuItem } from '@/menu/types';
+  import type { MenuItem } from '@/menu/types.ts';
 
   // 使用菜单系统
   const {
