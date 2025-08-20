@@ -152,15 +152,19 @@
 
 <script setup lang="ts">
   import { useRouter } from 'vue-router';
+  import { useMicroAppRouter } from '@/composables/useMicroAppRouter';
+
+  const { currentRoute, isInMicroApp, push, back } = useMicroAppRouter();
 
   const router = useRouter();
 
   const goToDemo = (type: string) => {
-    router.push(`/demo/${type}`);
+    const url = `/demo/${type}`;
+    push(url);
   };
 
   const goToMicroApp = () => {
-    router.push('/micro-app/system');
+    router.push('/micro-app');
   };
 
   const goToRoute = (path: string) => {
@@ -175,6 +179,7 @@
 <style scoped lang="less">
   .micro-app-page {
     min-height: 100vh;
+    overflow: auto;
     background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
 
     .demo-header {

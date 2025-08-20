@@ -1,7 +1,8 @@
 <script setup lang="ts">
-  import { computed, ref, watch, onMounted } from 'vue';
+  import { computed, ref, watch, onMounted, provide } from 'vue';
   import { useRouter } from 'vue-router';
   import { buildMicroAppUrl, getAppParams } from '@/utils/microAppParams.ts';
+  import { microAppRouter } from '@/utils/microAppRouter';
 
   interface Props {
     currentApp?: {
@@ -46,34 +47,19 @@
     iframeError.value = true;
   };
 
-  // 获取相对路径对应的组件
+  // 获取相对路径对应的组件（使用微应用路由管理器）
   const getRelativePathComponent = (url: string) => {
-    // 完整的路由映射表（包含所有支持的相对路径）
-    const routeMap: Record<string, any> = {
-      // 预定义路由
-      '/dashboard': () => import('@/pages/dashboard/Index.vue'),
-      '/user': () => import('@/pages/user/Index.vue'),
-      '/settings': () => import('@/pages/settings/Index.vue'),
+    console.log(`🔍 查找相对路径组件: ${url}`);
 
-      // 新增的路由映射
-      '/example': () => import('@/pages/example/Index.vue'),
+    // 使用微应用路由管理器获取组件
+    const componentLoader = microAppRouter.getRouteComponent(url);
 
-      // 演示路由
-      '/demo/auto-routes': () => import('@/pages/demo/auto-routes/Index.vue'),
-      '/demo/micro-frontend': () => import('@/pages/demo/micro-frontend/Index.vue'),
-
-      // 可以根据需要继续添加更多路由映射
-      // '/admin': () => import('@/pages/admin/Index.vue'),
-      // '/profile': () => import('@/pages/profile/Index.vue'),
-    };
-
-    const componentLoader = routeMap[url];
     if (componentLoader) {
       console.log(`✅ 找到相对路径组件映射: ${url}`);
       return componentLoader;
     } else {
       console.warn(`❌ 未找到相对路径组件映射: ${url}`);
-      console.log('📋 支持的相对路径:', Object.keys(routeMap));
+      console.log('📋 支持的相对路径:', microAppRouter.getSupportedRoutes());
       return null;
     }
   };
@@ -81,12 +67,22 @@
   // 当前相对路径组件
   const currentRelativeComponent = ref<any>(null);
 
+  // 微应用路由状态
+  const microAppRoute = microAppRouter.currentRoute;
+
+  // 为子组件提供微应用路由器
+  provide('microAppRouter', microAppRouter);
+
   // 监听应用切换，重置状态
   watch(() => props.currentApp, async (newApp) => {
     if (newApp) {
       if (newApp.url.startsWith('/')) {
         // 相对路径，加载对应组件
         console.log(`相对路径微应用，在容器中加载: ${newApp.url}`);
+
+        // 初始化微应用路由
+        microAppRouter.replace(newApp.url);
+
         const componentLoader = getRelativePathComponent(newApp.url);
         if (componentLoader) {
           try {
@@ -109,6 +105,22 @@
       console.log(`切换到微应用: ${newApp.title} (${newApp.url})`);
     }
   }, { immediate: true });
+
+  // 监听微应用内部路由变化
+  watch(microAppRoute, async (newRoute) => {
+    if (newRoute && isRelativePath.value) {
+      console.log(`🧭 微应用路由变化: ${newRoute.currentPath}`);
+
+      const componentLoader = getRelativePathComponent(newRoute.currentPath);
+      if (componentLoader) {
+        try {
+          currentRelativeComponent.value = await componentLoader();
+        } catch (error) {
+          console.error(`加载微应用路由组件失败: ${newRoute.currentPath}`, error);
+        }
+      }
+    }
+  }, { deep: true });
 
   onMounted(() => {
     console.log('MicroIframe 组件已挂载');

@@ -89,6 +89,7 @@ declare module 'vue' {
     KsUpload: typeof import('./src/components/Upload/KsUpload.vue')['default']
     MdEditor: typeof import('./src/components/MD/MdEditor.vue')['default']
     MdRender: typeof import('./src/components/MD/MdRender.vue')['default']
+    MicroAppLink: typeof import('./src/components/MicroApp/MicroAppLink.vue')['default']
     MicroHeader: typeof import('./src/components/Layout/micro/MicroHeader.vue')['default']
     MicroLayout: typeof import('./src/components/Layout/micro/MicroLayout.vue')['default']
     MicroLogo: typeof import('./src/components/Layout/micro/MicroLogo.vue')['default']
