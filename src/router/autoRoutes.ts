@@ -39,15 +39,38 @@ export class AutoRouteGenerator {
 
   // 生成路由
   generateRoutes(): RouteRecordRaw[] {
-    // 使用Vite的glob导入功能
-    const modules = import.meta.glob('/src/pages/**/Index.vue');
+    // 使用Vite的glob导入功能获取Vue组件
+    const modules = (import.meta as any).glob('/src/pages/**/Index.vue');
+    // 获取index.js配置文件
+    const configModules = (import.meta as any).glob('/src/pages/**/index.js', { eager: true });
+
     const routes: RouteRecordRaw[] = [];
+    const configRoutes = new Map<string, RouteRecordRaw[]>();
+
+    // 处理index.js配置文件
+    Object.keys(configModules).forEach(configPath => {
+      const dirPath = configPath.replace('/src/pages/', '').replace('/index.js', '');
+      const config = configModules[configPath];
+      if (config.default && Array.isArray(config.default)) {
+        configRoutes.set(dirPath, config.default);
+      }
+    });
 
     Object.keys(modules).forEach(path => {
       const routeInfo = this.parseRoutePath(path);
       if (routeInfo) {
-        const route = this.createRoute(routeInfo, modules[path]);
-        routes.push(route);
+        const dirPath = path.replace('/src/pages/', '').replace('/Index.vue', '');
+
+        // 检查是否有对应的index.js配置
+        if (configRoutes.has(dirPath)) {
+          // 使用index.js配置
+          const customRoutes = configRoutes.get(dirPath)!;
+          routes.push(...customRoutes);
+        } else {
+          // 使用约定生成的路由
+          const route = this.createRoute(routeInfo, modules[path]);
+          routes.push(route);
+        }
       }
     });
 
@@ -80,19 +103,19 @@ export class AutoRouteGenerator {
     const routePath = cleanPath === '' ? '/' : `/${cleanPath}`;
     
     // 生成路由名称
-    const routeName = cleanPath === '' ? 'Home' : 
-      cleanPath.split('/').map(segment => 
+    const routeName = cleanPath === '' ? 'Home' :
+      'route_' + cleanPath.split('/').map(segment =>
         segment.charAt(0).toUpperCase() + segment.slice(1)
       ).join('_');
 
     // 生成标题
-    const title = cleanPath === '' ? '首页' : 
-      cleanPath.split('/').pop()?.charAt(0).toUpperCase() + 
-      cleanPath.split('/').pop()?.slice(1) || '';
+    const lastSegment = cleanPath.split('/').pop();
+    const title = cleanPath === '' ? '首页' :
+      lastSegment ? lastSegment.charAt(0).toUpperCase() + lastSegment.slice(1) : '';
 
     return {
       name: routeName,
-      path: this.config.routePrefix + routePath,
+      path: routePath,
       component: () => import(/* @vite-ignore */ filePath),
       meta: {
         title,
@@ -156,8 +179,8 @@ export class AutoRouteGenerator {
 const defaultConfig: RouteGenerateConfig = {
   pagesDir: '/src/pages',
   recursive: true,
-  excludeDirs: ['login', 'server-error', 'version', 'micro'],
-  routePrefix: '/pages',
+  excludeDirs: ['server-error', 'version', 'micro', 'index', '404'],
+  routePrefix: '',
   defaultLayout: undefined
 };
 
@@ -168,66 +191,8 @@ export const generateAutoRoutes = (config?: Partial<RouteGenerateConfig>): Route
   return generator.generateRoutes();
 };
 
-// 创建示例页面的路由信息
-export const createExampleRoutes = (): RouteRecordRaw[] => {
-  return [
-    {
-      name: 'Pages_Dashboard',
-      path: '/pages/dashboard',
-      component: () => import('@/pages/dashboard/Index.vue'),
-      meta: {
-        title: '仪表盘',
-        requireAuth: true,
-        order: 1
-      }
-    },
-    {
-      name: 'Pages_User',
-      path: '/pages/user',
-      component: () => import('@/pages/user/Index.vue'),
-      meta: {
-        title: '用户管理',
-        requireAuth: true,
-        order: 2
-      },
-      children: [
-        {
-          name: 'Pages_User_Profile',
-          path: '/pages/user/profile',
-          component: () => import('@/pages/user/profile/Index.vue'),
-          meta: {
-            title: '用户资料',
-            requireAuth: true,
-            order: 1
-          }
-        },
-        {
-          name: 'Pages_User_Settings',
-          path: '/pages/user/settings',
-          component: () => import('@/pages/user/settings/Index.vue'),
-          meta: {
-            title: '用户设置',
-            requireAuth: true,
-            order: 2
-          }
-        }
-      ]
-    },
-    {
-      name: 'Pages_System',
-      path: '/pages/system',
-      component: () => import('@/pages/system/Index.vue'),
-      meta: {
-        title: '系统管理',
-        requireAuth: true,
-        order: 3
-      }
-    }
-  ];
-};
 
 export default {
   AutoRouteGenerator,
   generateAutoRoutes,
-  createExampleRoutes
 };

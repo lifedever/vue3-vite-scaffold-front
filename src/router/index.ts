@@ -14,8 +14,11 @@ const router = createRouter({
 });
 
 // 简化的路由守卫
-router.beforeEach((to, _from, next) => {
+router.beforeEach((to, from, next) => {
   // 如果是匿名路由，直接通过
+  console.log('➡️ route from', from);
+  console.log('➡️ route to', to);
+  
   if (to.meta?.anonymous) {
     next();
   } else {

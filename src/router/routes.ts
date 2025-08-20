@@ -18,7 +18,11 @@ const constantRoutes: RouteRecordRaw[] = [
   {
     path: '/:pathMatch(.*)*',
     name: 'NotFound',
-    redirect: '/',
+    component: () => import('@/pages/404/Index.vue'),
+    meta: {
+      title: '页面未找到',
+      anonymous: true,
+    },
   },
 ];
 
