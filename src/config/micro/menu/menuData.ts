@@ -8,6 +8,34 @@ export const localMenuData: MenuItem[] = [
   // 相对路径微应用（容器内加载组件）
   {
     /** 菜单唯一标识符 */
+    id: 'usage-guide',
+    /** 菜单显示标题 */
+    title: '使用指南',
+    /** FontAwesome图标类名 */
+    icon: 'fa-solid fa-book',
+    path: '/micro/usage-guide',
+    /** 微应用URL地址，绝对路径会在容器中加载对应组件 */
+    url: '/micro-app/guide',
+    meta: {
+      /** 是否为微应用：true=在app-container中展示，false=直接路由跳转 */
+      isMicroApp: true,
+      /** 菜单描述信息 */
+      description: '微应用脚手架使用指南（页面集成、菜单配置、动态路由）',
+      /** 是否需要认证 */
+      requireAuth: false,
+      /** 是否隐藏菜单 */
+      hidden: false,
+      /** iframe配置（相对路径无需配置） */
+      iframeConfig: {},
+      /** 传递给微应用的参数 */
+      params: {
+        theme: 'light',
+        lang: 'zh-CN',
+      },
+    },
+  },
+  {
+    /** 菜单唯一标识符 */
     id: 'local-example',
     /** 菜单显示标题 */
     title: '示例页面',
