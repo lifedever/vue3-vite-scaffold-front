@@ -1,14 +1,12 @@
 <script setup lang="ts">
   import { getAppName } from '@/utils/common.ts';
   import FontAwesomeIcon from '@/components/FontAwesome/vue/FontAwesomeIcon.vue';
-  import { useRouter } from 'vue-router';
-  const router = useRouter();
 
   /**
    * 回首页
    */
   const handleRouteHome = () => {
-    router.push('/')
+    location.href = '/';
   };
 </script>
 

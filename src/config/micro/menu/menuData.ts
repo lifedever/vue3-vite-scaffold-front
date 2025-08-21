@@ -93,13 +93,13 @@ export const localMenuData: MenuItem[] = [
     /** 菜单唯一标识符 */
     id: 'micro-baidu',
     /** 菜单显示标题 */
-    title: '百度',
+    title: 'ElePlus',
     /** FontAwesome图标类名 */
     icon: 'fa-solid fa-tachometer-alt',
     /** 本地路由路径（用于路由跳转时的path） */
     path: '/micro/dashboard',
     /** 微应用URL地址，绝对路径会使用iframe加载 */
-    url: 'https://www.baidu.com',
+    url: 'https://element-plus.org/',
     meta: {
       /** 是否为微应用：true=在app-container中展示，false=直接路由跳转 */
       isMicroApp: true,

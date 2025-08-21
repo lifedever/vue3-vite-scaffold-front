@@ -5,7 +5,8 @@ const constantRoutes: RouteRecordRaw[] = [
   {
     name: 'Index',
     path: '/',
-    component: () => import('@/pages/index/Index.vue')
+    redirect: '/micro-app'
+    // component: () => import('@/pages/index/Index.vue')
   },
   // 临时手动添加微应用路由进行测试
   {
