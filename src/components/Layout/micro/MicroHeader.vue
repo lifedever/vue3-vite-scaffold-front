@@ -44,7 +44,6 @@
       <div class="app-title" v-if="currentApp">
         <span class="title-text">{{ currentApp.title }}</span>
         <el-tag size="small" type="info" class="app-tag">微应用</el-tag>
-        <el-tag size="small" type="warning" class="app-path-tag">{{ currentApp.path || currentApp.id }}</el-tag>
       </div>
       <div v-else class="app-title">
         <span class="title-text">微前端应用</span>
