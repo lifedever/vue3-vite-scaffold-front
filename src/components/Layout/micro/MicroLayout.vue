@@ -41,11 +41,7 @@
     return currentApp.value?.url?.startsWith('/') || false;
   });
 
-  // 缓存当前激活的微应用
-  const cacheActiveApp = (appId: string) => {
-    localStorage.setItem('micro-app-active', appId);
-    sessionStorage.setItem('micro-app-active', appId);
-  };
+
 
   // 切换菜单
   const handleMenuChange = (menuItem: MenuItem) => {
@@ -53,12 +49,14 @@
     if (menuItem.meta?.isMicroApp) {
       // 微应用菜单，设置激活状态
       setActiveMenu(menuItem.id);
-      cacheActiveApp(menuItem.id); // 缓存状态
 
       // 如果是绝对路径微应用，直接跳转
       if (menuItem.url?.startsWith('/')) {
         console.log(`🔗 跳转到绝对路径微应用: ${menuItem.url}`);
-        router.push(menuItem.url);
+        router.push(menuItem.url).then(() => {
+          // 跳转完成后，确保滚动到顶部
+          scrollToTop();
+        });
       } else {
         // 外部URL微应用，更新浏览器地址栏
         const helper = createMicroAppRouteHelper(router, route);
@@ -66,7 +64,10 @@
         if (rootPath) {
           const newPath = `${rootPath}?app=${menuItem.id}`;
           if (router.currentRoute.value.fullPath !== newPath) {
-            router.replace(newPath);
+            router.replace(newPath).then(() => {
+              // 跳转完成后，确保滚动到顶部
+              scrollToTop();
+            });
           }
         }
       }
@@ -78,6 +79,19 @@
     }
   };
 
+  // 滚动到顶部的辅助函数
+  const scrollToTop = () => {
+    // 滚动主内容区域到顶部
+    const mainSection = document.querySelector('.relative-app-container');
+    if (mainSection) {
+      mainSection.scrollTo({ top: 0, behavior: 'smooth' });
+      console.log('🔝 微应用内容区域滚动到顶部');
+    }
+
+    // 同时滚动整个页面到顶部
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  };
+
   // 初始化激活菜单
   onMounted(() => {
     console.log('MicroLayout 组件已挂载，开始恢复状态...');
@@ -86,25 +100,17 @@
     const appParam = route.query.app as string;
     if (appParam) {
       setActiveMenu(appParam);
-      cacheActiveApp(appParam);
       console.log(`🎯 从URL参数设置菜单: ${appParam}`);
     } else {
       // 如果是嵌套路由，尝试从路径推断菜单
       const menuFromPath = findMenuByPath(route.path);
       if (menuFromPath) {
         setActiveMenu(menuFromPath.id);
-        cacheActiveApp(menuFromPath.id);
         console.log(
           `🎯 从路径推断菜单: ${route.path} -> ${menuFromPath.title}`
         );
       } else {
-        // 尝试从缓存恢复
-        console.warn(`🔄 未找到菜单: ${route.query.app}`);
-        // const cachedApp = getCachedActiveApp();
-        // if (cachedApp) {
-        //   setActiveMenu(cachedApp);
-        //   console.log(`🔄 从缓存恢复菜单: ${cachedApp}`);
-        // }
+        console.warn(`🔄 未找到对应菜单`);
       }
     }
   });
@@ -132,6 +138,17 @@
       }
     }
   );
+
+  // 监听URL参数变化（处理外部URL微应用）
+  watch(() => route.query.app, (newAppId) => {
+    if (newAppId && typeof newAppId === 'string') {
+      console.log(`🔄 URL参数变化: app=${newAppId}`);
+      if (newAppId !== activeMenuId.value) {
+        setActiveMenu(newAppId);
+        console.log(`🎯 参数变化自动更新菜单: ${newAppId}`);
+      }
+    }
+  });
 </script>
 
 <template>

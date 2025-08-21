@@ -14,14 +14,19 @@
   const router = useRouter();
 
   onMounted(async () => {
-    // 尝试自动跳转到第一个菜单（通用逻辑）
-    const redirected = await handleMicroAppAutoRedirect(router, route);
-    if (!redirected) {
-      // 如果没有跳转，设置页面标题
-      const appParam = route.query.app as string;
-      if (appParam) {
-        document.title = `微前端 - ${appParam}`;
-      } else {
+    // 检查是否有app参数（外部URL微应用）
+    const appParam = route.query.app as string;
+
+    if (appParam) {
+      // 有app参数，说明是外部URL微应用，不需要自动跳转
+      console.log(`🌐 外部URL微应用: ${appParam}`);
+      document.title = `微前端 - ${appParam}`;
+    } else {
+      // 没有app参数，尝试自动跳转到第一个菜单（相对路径微应用）
+      const redirected = await handleMicroAppAutoRedirect(router, route);
+
+      if (!redirected) {
+        // 如果没有跳转，设置默认标题
         document.title = '微前端应用';
       }
     }

@@ -63,33 +63,6 @@ export const localMenuData: MenuItem[] = [
   },
   {
     /** 菜单唯一标识符 */
-    id: 'demo-nested-routes',
-    /** 菜单显示标题 */
-    title: '嵌套路由演示',
-    /** FontAwesome图标类名 */
-    icon: 'fa-solid fa-sitemap',
-    path: '/micro/demo-nested-routes',
-    /** 微应用URL地址，绝对路径会在容器中加载对应组件 */
-    url: '/micro-app/demo/nested-routes',
-    meta: {
-      /** 是否为微应用：true=在app-container中展示，false=直接路由跳转 */
-      isMicroApp: true,
-      /** 菜单描述信息 */
-      description: '嵌套路由功能演示（绝对路径，容器内加载组件）',
-      /** 是否需要认证 */
-      requireAuth: false,
-      /** 是否隐藏菜单 */
-      hidden: false,
-      /** iframe配置（相对路径无需配置） */
-      iframeConfig: {},
-      /** 传递给微应用的参数 */
-      params: {
-        demo: 'nested-routes',
-      },
-    },
-  },
-  {
-    /** 菜单唯一标识符 */
     id: 'debug-routes',
     /** 菜单显示标题 */
     title: '路由调试',

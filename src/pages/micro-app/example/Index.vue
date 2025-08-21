@@ -136,7 +136,7 @@
               开始演示
             </el-button>
             <el-button
-              @click="goToRoute('/debug/routes')"
+              @click="goToRoute('/micro-app/debug/routes')"
               size="large"
               type="info"
             >
