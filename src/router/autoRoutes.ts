@@ -290,15 +290,6 @@ export class AutoRouteGenerator {
     return rootRoutes;
   }
 
-  // 获取父级路径
-  private getParentPath(path: string): string | null {
-    const segments = path.split('/').filter(Boolean);
-    if (segments.length <= 1) return null;
-
-    const parentSegments = segments.slice(0, -1);
-    return '/' + parentSegments.join('/');
-  }
-
   // 检测是否为微应用框架页面
   private detectMicroAppFrame(componentContent: string): boolean {
     // 检查组件内容是否包含 <micro-layout> 标签

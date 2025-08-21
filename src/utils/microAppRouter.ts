@@ -122,16 +122,6 @@ export class MicroAppRouter {
   get currentRoute() {
     return computed(() => this.state.value);
   }
-
-  /**
-   * 检查路由是否存在（简化版本）
-   */
-  hasRoute(path: string): boolean {
-    if (!this.router) return false;
-
-    // 简单检查，实际应用中可以根据需要扩展
-    return true;
-  }
 }
 
 /**
