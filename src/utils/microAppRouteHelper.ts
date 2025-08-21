@@ -30,16 +30,16 @@ export class MicroAppRouteHelper {
    */
   getMicroAppRootPath(): string | null {
     const path = this.currentRoute.path;
-    
+
     // 查找所有路由，找到包含当前路径的微应用框架路由
     const routes = this.router.getRoutes();
-    
+
     for (const route of routes) {
       if (route.meta?.isMicroAppFrame && path.startsWith(route.path)) {
         return route.path;
       }
     }
-    
+
     return null;
   }
 
@@ -48,7 +48,9 @@ export class MicroAppRouteHelper {
    */
   isAtMicroAppRoot(): boolean {
     const rootPath = this.getMicroAppRootPath();
-    console.log(`🔍 检查是否为微应用根路径: 当前路径=${this.currentRoute.path}, 根路径=${rootPath}`);
+    console.log(
+      `🔍 检查是否为微应用根路径: 当前路径=${this.currentRoute.path}, 根路径=${rootPath}`
+    );
 
     if (!rootPath) {
       console.log('❌ 未找到微应用根路径');
@@ -65,7 +67,7 @@ export class MicroAppRouteHelper {
    */
   findFirstAccessibleMenu(menuData?: MenuItem[]): MenuItem | null {
     const menus = menuData || getMenuData();
-    
+
     const searchInMenus = (menus: MenuItem[]): MenuItem | null => {
       for (const menu of menus) {
         // 检查菜单是否可访问
@@ -75,7 +77,7 @@ export class MicroAppRouteHelper {
             const firstChild = searchInMenus(menu.children);
             if (firstChild) return firstChild;
           }
-          
+
           // 如果菜单本身有URL，返回该菜单
           if (menu.url) {
             return menu;
@@ -98,9 +100,11 @@ export class MicroAppRouteHelper {
 
       // 查找第一个可访问的菜单项
       const firstMenu = this.findFirstAccessibleMenu(menuData);
-      
+
       if (firstMenu) {
-        console.log(`🎯 自动跳转到第一个菜单: ${firstMenu.title} (${firstMenu.url})`);
+        console.log(
+          `🎯 自动跳转到第一个菜单: ${firstMenu.title} (${firstMenu.url})`
+        );
 
         const rootPath = this.getMicroAppRootPath();
         if (!rootPath) {
@@ -110,7 +114,7 @@ export class MicroAppRouteHelper {
 
         // 设置微应用实例到 store
         const microAppStore = useMicroAppStore();
-        microAppStore.setCurrentInstance(firstMenu, this.currentRoute.path);
+        microAppStore.setCurrentInstance(firstMenu);
 
         if (firstMenu.url?.startsWith('/')) {
           // 绝对路径微应用，直接跳转
@@ -140,9 +144,9 @@ export class MicroAppRouteHelper {
   findMenuByPath(path: string, menuData?: MenuItem[]): MenuItem | null {
     const menus = menuData || getMenuData();
     const rootPath = this.getMicroAppRootPath();
-    
+
     if (!rootPath) return null;
-    
+
     const searchInMenus = (menus: MenuItem[]): MenuItem | null => {
       for (const menu of menus) {
         // 检查当前菜单的URL是否匹配（支持绝对路径）
@@ -158,7 +162,7 @@ export class MicroAppRouteHelper {
       }
       return null;
     };
-    
+
     return searchInMenus(menus);
   }
 
@@ -175,7 +179,7 @@ export class MicroAppRouteHelper {
  * 创建微应用路由助手实例
  */
 export function createMicroAppRouteHelper(
-  router: Router, 
+  router: Router,
   currentRoute: RouteLocationNormalizedLoaded
 ): MicroAppRouteHelper {
   return new MicroAppRouteHelper(router, currentRoute);
