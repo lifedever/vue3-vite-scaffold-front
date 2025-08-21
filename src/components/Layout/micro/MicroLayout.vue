@@ -6,7 +6,7 @@
   import MicroHeader from './MicroHeader.vue';
   import MicroMainIframe from './MicroMainIframe.vue';
   import { useMenu } from '@/config/micro/menu';
-  import { createMicroAppRouteHelper } from '@/utils/microAppRouteHelper';
+  import { createMicroAppRouteHelper } from '@/utils/micro/helper';
   import { useMicroAppStore } from '@/store/modules/microApp';
   import type { MenuItem } from '@/config/micro/menu';
 

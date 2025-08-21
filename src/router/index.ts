@@ -1,6 +1,6 @@
 import { createRouter, createWebHistory } from 'vue-router';
 import constantRoutes from './routes';
-import { microAppRouter } from '@/utils/microAppRouter';
+import { microAppRouter } from '@/utils/micro/router';
 
 const router = createRouter({
   history: createWebHistory(),

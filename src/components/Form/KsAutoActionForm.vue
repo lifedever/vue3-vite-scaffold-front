@@ -23,8 +23,8 @@
 
 <script setup lang="ts">
   import { post } from '@/core/request';
-  import toFormData from '@gefangshuai/frontend-utils/js/object/toFormData.js';
-  import { useMessage } from '@/util/ksMsg.js';
+  import { toFormData } from '@/utils/common/object';
+  import { useMessage } from '@/utils/browser/ui';
   import { useModal } from '@/components/Modal/index';
   import { onMounted, ref, watch } from 'vue';
 

@@ -1,10 +1,9 @@
 <script setup lang="ts">
   import { post } from '@/core/request';
-  import toFormData from '@gefangshuai/frontend-utils/js/object/toFormData.js';
-  import { useMessage } from '@/utils/ksMsg';
+  import { toFormData, clearObj } from '@/utils/common/object';
+  import { useMessage } from '@/utils/browser/ui';
   import { useModal } from '@/components/Modal/index';
   import { onMounted, reactive, ref, toRaw, watch } from 'vue';
-  import clearObj from '@gefangshuai/frontend-utils/js/object/clearObj.js';
   import { CircleCheck } from '@element-plus/icons-vue';
 
   interface Props {

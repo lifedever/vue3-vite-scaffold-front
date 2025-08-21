@@ -15,7 +15,7 @@ import '@/assets/less/override.less';
 import '@/assets/less/index.less';
 
 // 初始化开发工具
-import { initDevTools } from '@/utils/devTools';
+import { initDevTools } from '@/utils/dev/tools';
 
 const app = createApp(App);
 

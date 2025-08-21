@@ -27,10 +27,10 @@
 </template>
 
 <script setup lang="ts">
-  import { checkMail, checkMobile } from '@/util/validator.js';
+  import { checkMail, checkMobile } from '@/utils/common/validator';
   import { get, post } from '@/core/request';
-  import { useMessage } from '@/util/ksMsg.js';
-  import toFormData from '@gefangshuai/frontend-utils/js/object/toFormData.js';
+  import { useMessage } from '@/utils/browser/ui';
+  import { toFormData } from '@/utils/common/object';
   import { computed, onMounted, watch } from 'vue';
 
   const props = defineProps({

@@ -2,7 +2,7 @@
   import { computed, onMounted, watch } from 'vue';
   import { useRoute, useRouter } from 'vue-router';
   import MicroLayout from './MicroLayout.vue';
-  import { handleMicroAppAutoRedirect } from '@/utils/microAppRouteHelper';
+  import { handleMicroAppAutoRedirect } from '@/utils/micro/helper';
   import { useMicroAppStore } from '@/store/modules/microApp.ts';
   import type { MenuItem } from '@/config/micro/menu';
 

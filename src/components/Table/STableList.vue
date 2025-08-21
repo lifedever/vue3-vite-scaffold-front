@@ -54,7 +54,7 @@
   import { get } from '@/core/request';
   import _isArray from 'lodash/isArray';
   import { useRoute } from 'vue-router';
-  import clearObj from '@gefangshuai/frontend-utils/js/object/clearObj.js';
+  import { clearObj } from '@/utils/common/object';
   import { computed, onMounted, reactive, ref, watch } from 'vue';
 
   const props = defineProps({

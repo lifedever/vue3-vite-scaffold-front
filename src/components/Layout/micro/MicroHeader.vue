@@ -1,7 +1,7 @@
 <script setup lang="ts">
   import { Setting, SwitchButton, User } from '@element-plus/icons-vue';
   import { ElMessage } from 'element-plus';
-  import { useAuth } from '@/utils/auth.ts';
+  import { useAuth } from '@/utils/app/auth';
   import { useRouter } from 'vue-router';
 
   interface Props {

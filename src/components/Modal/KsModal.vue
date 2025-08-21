@@ -1,6 +1,6 @@
 <script setup lang="ts">
   import _assign from 'lodash/merge';
-  import emitter from '@/utils/emitter';
+  import emitter from '@/utils/browser/emitter';
   import { ref, reactive, onMounted, onBeforeUnmount, watch, type ComponentPublicInstance } from 'vue';
   import { useRoute } from 'vue-router';
   import { ModalView } from './types';

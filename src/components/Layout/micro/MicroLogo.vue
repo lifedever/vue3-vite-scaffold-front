@@ -1,5 +1,5 @@
 <script setup lang="ts">
-  import { getAppName } from '@/utils/common.ts';
+  import { getAppName } from '@/utils/app/config';
   import FontAwesomeIcon from '@/components/FontAwesome/vue/FontAwesomeIcon.vue';
 
   /**

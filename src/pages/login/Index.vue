@@ -2,7 +2,7 @@
   import { reactive, ref } from 'vue';
   import { useRouter } from 'vue-router';
   import { ElMessage } from 'element-plus';
-  import { useAuth } from '@/utils/auth';
+  import { useAuth } from '@/utils/app/auth';
 
   const router = useRouter();
   const { login } = useAuth();

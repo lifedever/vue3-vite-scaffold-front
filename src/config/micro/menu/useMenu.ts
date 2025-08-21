@@ -2,7 +2,7 @@ import { computed, readonly, ref, watch } from 'vue';
 import type { MenuConfig, MenuItem } from './types.ts';
 import { menuConfig } from './config.ts';
 import MenuUtils from './utils.ts';
-import { microAppStateManager } from '@/utils/microAppState.ts';
+import { microAppStateManager } from '@/utils/micro/state';
 
 // 菜单状态管理
 const activeMenuId = ref<string>('');

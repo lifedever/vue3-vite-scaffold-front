@@ -17,7 +17,7 @@
 </template>
 
 <script setup lang="ts">
-  import { checkMail, checkMobile } from '@/utils/validator';
+  import { checkMail, checkMobile } from '@/utils/common/validator';
   import { computed, onMounted, reactive, watch } from 'vue';
 
   const props = defineProps({

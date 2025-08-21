@@ -1,5 +1,5 @@
 import { ref, computed } from 'vue';
-import { setAuthInfo, getAuthInfo, microAppParamsManager } from './microAppParams';
+import { setAuthInfo, getAuthInfo, microAppParamsManager } from '../micro/params';
 
 // 用户信息接口
 export interface UserInfo {

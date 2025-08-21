@@ -1,5 +1,5 @@
 import { http } from './http';
-import { useMessage } from '@/utils/ksMsg';
+import { useMessage } from '@/utils/browser/ui';
 import { ElLoading } from 'element-plus';
 import router from '@/router/index';
 import type { AxiosRequestConfig, AxiosResponse } from 'axios';

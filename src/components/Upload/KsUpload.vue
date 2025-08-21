@@ -22,7 +22,7 @@
 </template>
 
 <script setup lang="ts">
-  import { useMessage } from '@/utils/ksMsg';
+  import { useMessage } from '@/utils/browser/ui';
   import { computed, ref } from 'vue';
 
   const props = defineProps({

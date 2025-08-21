@@ -77,7 +77,7 @@
   import { UploadFilled } from '@element-plus/icons-vue';
   import KsUpload from '@/components/Upload/KsUpload.vue';
   import { computed, reactive, toRaw, watch } from 'vue';
-  import { viewImages } from '@/utils/common';
+  import { viewImages } from '@/utils/browser/dom';
 
   const props = defineProps({
     label: {

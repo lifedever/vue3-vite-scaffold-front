@@ -1,7 +1,7 @@
 <script setup lang="ts">
   import { computed, onMounted, ref, watch } from 'vue';
   import { useRouter } from 'vue-router';
-  import { buildMicroAppUrl } from '@/utils/microAppParams.ts';
+  import { buildMicroAppUrl } from '@/utils/micro/params';
 
   interface Props {
     currentApp?: {

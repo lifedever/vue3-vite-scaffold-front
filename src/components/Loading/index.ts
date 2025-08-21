@@ -1,4 +1,4 @@
-import emitter from '@/utils/emitter';
+import emitter from '@/utils/browser/emitter';
 
 export const useLoading = () => {
   return {

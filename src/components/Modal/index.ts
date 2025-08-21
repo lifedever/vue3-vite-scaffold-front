@@ -1,4 +1,4 @@
-import emitter from '@/utils/emitter';
+import emitter from '@/utils/browser/emitter';
 import { defineAsyncComponent, shallowRef, Component } from 'vue';
 import { ModalView } from './types';
 
