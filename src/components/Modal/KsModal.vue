@@ -1,25 +1,30 @@
 <script setup lang="ts">
   import _assign from 'lodash/merge';
   import emitter from '@/utils/emitter';
-  import { ref, reactive, onMounted, onBeforeUnmount, watch } from 'vue';
+  import { ref, reactive, onMounted, onBeforeUnmount, watch, type ComponentPublicInstance } from 'vue';
   import { useRoute } from 'vue-router';
   import { ModalView } from './types';
 
-  const comRef = ref(null);
-  const visible = ref(false);
+  const comRef = ref<ComponentPublicInstance | null>(null);
+  const visible = ref<boolean>(false);
   const route = useRoute();
-  const state = reactive({
+  
+  interface State {
+    view: Partial<ModalView<any>>;
+  }
+  
+  const state = reactive<State>({
     view: {
-      modal: {},
+      modal: undefined,
       component: undefined,
       props: undefined,
       ok: undefined,
       cancel: undefined,
       footer: false,
-    } as Partial<ModalView<any>>,
+    },
   });
 
-  const init = () => {
+  const init = (): void => {
     state.view = {
       modal: {
         width: '500px',
@@ -32,32 +37,32 @@
     };
   };
 
-  const openModal = (view: ModalView<any>) => {
+  const openModal = (view: ModalView<any>): void => {
     init();
     state.view = _assign({}, state.view, view);
     visible.value = view.visible !== false;
   };
 
-  const updateModal = (viewOpt: Partial<ModalView<any>>) => {
+  const updateModal = (viewOpt: Partial<ModalView<any>>): void => {
     visible.value = viewOpt.visible !== false;
     state.view = _assign({}, state.view, viewOpt);
   };
 
-  const closeModal = () => {
+  const closeModal = (): void => {
     visible.value = false;
   };
 
-  const handleOk = async () => {
+  const handleOk = async (): Promise<void> => {
     if (state.view.ok) {
       try {
-        await state.view.ok(comRef.value || undefined);
+        await state.view.ok(comRef.value ?? undefined);
       } catch (error) {
         console.error('Modal ok handler error:', error);
       }
     }
   };
 
-  const handleCancel = async () => {
+  const handleCancel = async (): Promise<void> => {
     if (state.view.cancel) {
       try {
         await state.view.cancel();
@@ -68,20 +73,20 @@
     closeModal();
   };
 
-  const handleClose = () => {
+  const handleClose = (): void => {
     handleCancel();
   };
 
   onMounted(() => {
-    emitter.on('bus_openModal', openModal as any);
-    emitter.on('bus_updateModal', updateModal as any);
-    emitter.on('bus_closeModal', closeModal as any);
+    emitter.on('bus_openModal', openModal as (event: unknown) => void);
+    emitter.on('bus_updateModal', updateModal as (event: unknown) => void);
+    emitter.on('bus_closeModal', closeModal as (event: unknown) => void);
   });
 
   onBeforeUnmount(() => {
-    emitter.off('bus_openModal', openModal as any);
-    emitter.off('bus_updateModal', updateModal as any);
-    emitter.off('bus_closeModal', closeModal as any);
+    emitter.off('bus_openModal', openModal as (event: unknown) => void);
+    emitter.off('bus_updateModal', updateModal as (event: unknown) => void);
+    emitter.off('bus_closeModal', closeModal as (event: unknown) => void);
   });
 
   // 路由变化时关闭模态框

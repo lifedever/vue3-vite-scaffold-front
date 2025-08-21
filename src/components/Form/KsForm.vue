@@ -1,38 +1,3 @@
-<template>
-  <el-form
-    ref="formRef"
-    :model="model"
-    label-width="auto"
-    v-bind="config"
-    :label-position="labelPosition"
-    @submit.native.prevent="handleSubmit"
-  >
-    <slot></slot>
-
-    <div class="text-center mar-top-lg" v-if="!hideButton">
-      <el-button
-        v-if="showCancel"
-        style="width: 80px"
-        @click="() => useModal().close()"
-      >
-        取消
-      </el-button>
-      <el-button
-        type="primary"
-        native-type="submit"
-        @click="handleSubmit"
-        :loading="loading"
-      >
-        <el-icon v-if="showIcon">
-          <circle-check />
-        </el-icon>
-
-        <span>{{ submitBtnText }}</span>
-      </el-button>
-    </div>
-  </el-form>
-</template>
-
 <script setup lang="ts">
   import { post } from '@/core/request';
   import toFormData from '@gefangshuai/frontend-utils/js/object/toFormData.js';
@@ -145,5 +110,40 @@
     setOldModal();
   });
 </script>
+
+<template>
+  <el-form
+    ref="formRef"
+    :model="model"
+    label-width="auto"
+    v-bind="config"
+    :label-position="labelPosition"
+    @submit.native.prevent="handleSubmit"
+  >
+    <slot></slot>
+
+    <div class="text-center mar-top-lg" v-if="!hideButton">
+      <el-button
+        v-if="showCancel"
+        style="width: 80px"
+        @click="() => useModal().close()"
+      >
+        取消
+      </el-button>
+      <el-button
+        type="primary"
+        native-type="submit"
+        @click="handleSubmit"
+        :loading="loading"
+      >
+        <el-icon v-if="showIcon">
+          <circle-check />
+        </el-icon>
+
+        <span>{{ submitBtnText }}</span>
+      </el-button>
+    </div>
+  </el-form>
+</template>
 
 <style scoped lang="less"></style>

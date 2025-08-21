@@ -27,7 +27,6 @@
       props: {
         title: '添加大学'
       },
-      footer: true
     });
   };
 </script>
