@@ -7,6 +7,7 @@
   import MicroMainIframe from './MicroMainIframe.vue';
   import { useMenu } from '@/config/micro/menu';
   import { createMicroAppRouteHelper } from '@/utils/microAppRouteHelper';
+  import { useMicroAppStore } from '@/store/modules/microApp';
   import type { MenuItem } from '@/config/micro/menu/types.ts';
 
   // 使用菜单系统
@@ -17,6 +18,12 @@
     setActiveMenu,
     getMenuParams,
   } = useMenu();
+
+  // 使用微应用状态管理
+  const {
+    setCurrentInstance,
+    clearCurrentInstance,
+  } = useMicroAppStore();
 
   // 路由实例
   const router = useRouter();
@@ -49,6 +56,7 @@
     if (menuItem.meta?.isMicroApp) {
       // 微应用菜单，设置激活状态
       setActiveMenu(menuItem.id);
+      setCurrentInstance(menuItem);
 
       // 如果是绝对路径微应用，直接跳转
       if (menuItem.url?.startsWith('/')) {
@@ -72,7 +80,11 @@
         }
       }
     } else {
-      // 本地页面菜单，直接跳转到对应路由
+      // 本地页面菜单，跳出微应用框架，清空实例
+      console.log('🚪 跳出微应用框架，清空实例');
+      clearCurrentInstance();
+
+      // 直接跳转到对应路由
       if (menuItem.path) {
         router.push(menuItem.path);
       }
@@ -100,12 +112,20 @@
     const appParam = route.query.app as string;
     if (appParam) {
       setActiveMenu(appParam);
+
+      // 查找对应的菜单项并设置到 store
+      const menuItem = filteredMenus.value.find(menu => menu.id === appParam);
+      if (menuItem) {
+        setCurrentInstance(menuItem);
+      }
+
       console.log(`🎯 从URL参数设置菜单: ${appParam}`);
     } else {
       // 如果是嵌套路由，尝试从路径推断菜单
       const menuFromPath = findMenuByPath(route.path);
       if (menuFromPath) {
         setActiveMenu(menuFromPath.id);
+        setCurrentInstance(menuFromPath);
         console.log(
           `🎯 从路径推断菜单: ${route.path} -> ${menuFromPath.title}`
         );
@@ -145,6 +165,13 @@
       console.log(`🔄 URL参数变化: app=${newAppId}`);
       if (newAppId !== activeMenuId.value) {
         setActiveMenu(newAppId);
+
+        // 查找对应的菜单项并设置到 store
+        const menuItem = filteredMenus.value.find(menu => menu.id === newAppId);
+        if (menuItem) {
+          setCurrentInstance(menuItem);
+        }
+
         console.log(`🎯 参数变化自动更新菜单: ${newAppId}`);
       }
     }

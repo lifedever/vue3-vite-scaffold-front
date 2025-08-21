@@ -1,17 +1,31 @@
 <script setup lang="ts">
-  import { onMounted } from 'vue';
+  import { computed, onMounted, watch } from 'vue';
   import { useRoute, useRouter } from 'vue-router';
   import MicroLayout from './MicroLayout.vue';
   import { handleMicroAppAutoRedirect } from '@/utils/microAppRouteHelper';
-
+  import { useMicroAppStore } from '@/store/modules/microApp.ts';
   /**
    * 通用的微应用页面组件
    * 任何需要微应用框架的页面都可以使用这个组件
    * 自动处理默认路由跳转逻辑
    */
 
+  const microAppStore = useMicroAppStore();
   const route = useRoute();
   const router = useRouter();
+  const currentApp = computed(() => microAppStore.getCurrentMicroApp);
+
+  watch(
+    () => currentApp.value?.id,
+    app => {
+      if (app && currentApp.value) {
+        document.title = `${currentApp.value.title} | ${import.meta.env.VITE_APP_NAME}`;
+      }
+    },
+    {
+      immediate: true,
+    }
+  );
 
   onMounted(async () => {
     // 检查是否有app参数（外部URL微应用）
@@ -23,12 +37,7 @@
       document.title = `微前端 - ${appParam}`;
     } else {
       // 没有app参数，尝试自动跳转到第一个菜单（相对路径微应用）
-      const redirected = await handleMicroAppAutoRedirect(router, route);
-
-      if (!redirected) {
-        // 如果没有跳转，设置默认标题
-        document.title = '微前端应用';
-      }
+      await handleMicroAppAutoRedirect(router, route);
     }
   });
 </script>
@@ -40,6 +49,8 @@
       <router-view />
     </slot>
   </micro-layout>
+
+  <!-- 微应用状态显示（调试用） -->
 </template>
 
 <style scoped>

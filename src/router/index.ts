@@ -19,12 +19,10 @@ const router = createRouter({
 // 设置微应用路由管理器的Vue Router实例
 microAppRouter.setRouter(router);
 
-// 简化的路由守卫
+// 路由守卫（包含微应用状态管理）
 router.beforeEach((to, from, next) => {
+  console.log(`🧭 路由跳转: ${from.path} -> ${to.path}`);
   // 如果是匿名路由，直接通过
-  console.log('➡️ route from', from);
-  console.log('➡️ route to', to);
-
   if (to.meta?.anonymous) {
     next();
   } else {

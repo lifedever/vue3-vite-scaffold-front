@@ -93,6 +93,7 @@ declare module 'vue' {
     MdRender: typeof import('./src/components/MD/MdRender.vue')['default']
     MicroAppLink: typeof import('./src/components/MicroApp/MicroAppLink.vue')['default']
     MicroAppPage: typeof import('./src/components/Layout/micro/MicroAppPage.vue')['default']
+    MicroAppStatus: typeof import('./src/components/Debug/MicroAppStatus.vue')['default']
     MicroHeader: typeof import('./src/components/Layout/micro/MicroHeader.vue')['default']
     MicroLayout: typeof import('./src/components/Layout/micro/MicroLayout.vue')['default']
     MicroLogo: typeof import('./src/components/Layout/micro/MicroLogo.vue')['default']

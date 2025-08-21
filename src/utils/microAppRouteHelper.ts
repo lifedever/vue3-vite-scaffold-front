@@ -1,5 +1,6 @@
 import type { Router, RouteLocationNormalizedLoaded } from 'vue-router';
 import { getMenuData } from '@/config/micro/menu/menuData';
+import { useMicroAppStore } from '@/store/modules/microApp.ts';
 import type { MenuItem } from '@/config/micro/menu/types';
 
 /**
@@ -100,12 +101,16 @@ export class MicroAppRouteHelper {
       
       if (firstMenu) {
         console.log(`🎯 自动跳转到第一个菜单: ${firstMenu.title} (${firstMenu.url})`);
-        
+
         const rootPath = this.getMicroAppRootPath();
         if (!rootPath) {
           console.error('❌ 无法获取微应用根路径');
           return false;
         }
+
+        // 设置微应用实例到 store
+        const microAppStore = useMicroAppStore();
+        microAppStore.setCurrentInstance(firstMenu, this.currentRoute.path);
 
         if (firstMenu.url?.startsWith('/')) {
           // 绝对路径微应用，直接跳转
@@ -117,7 +122,7 @@ export class MicroAppRouteHelper {
           console.log(`🌐 跳转到外部微应用: ${targetPath}`);
           await this.router.replace(targetPath);
         }
-        
+
         return true;
       } else {
         console.warn('⚠️ 未找到可访问的菜单项');

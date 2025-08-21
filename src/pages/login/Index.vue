@@ -26,7 +26,7 @@
 
       if (success) {
         ElMessage.success('登录成功');
-        router.push('/micro');
+        router.push('/');
       } else {
         ElMessage.error('用户名或密码错误');
       }

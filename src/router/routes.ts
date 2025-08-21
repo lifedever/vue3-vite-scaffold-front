@@ -8,22 +8,6 @@ const constantRoutes: RouteRecordRaw[] = [
     redirect: '/micro-app'
     // component: () => import('@/pages/index/Index.vue')
   },
-  // 临时手动添加微应用路由进行测试
-  {
-    name: 'MicroApp',
-    path: '/micro-app',
-    component: () => import('@/pages/micro-app/Index.vue'),
-    meta: {
-      isMicroAppFrame: true, // 标记为微应用框架页面
-    },
-    children: [
-      {
-        name: 'MicroApp_Example',
-        path: 'example',
-        component: () => import('@/pages/micro-app/example/Index.vue')
-      }
-    ]
-  },
   {
     path: '/:pathMatch(.*)*',
     name: 'NotFound',
