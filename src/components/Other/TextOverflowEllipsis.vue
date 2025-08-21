@@ -1,11 +1,11 @@
 <script setup lang="ts">
-  const props = defineProps({
-    text: String,
-  });
+  interface Props {
+    text: string;
+  }
+  defineProps<Props>();
 </script>
 
 <template>
-
   <div class="text-overflow-ellipsis">
     <el-tooltip :content="text" placement="top">
       {{ text }}
@@ -14,7 +14,6 @@
 </template>
 
 <style>
-
   .text-overflow-ellipsis {
     overflow: hidden;
     text-overflow: ellipsis;

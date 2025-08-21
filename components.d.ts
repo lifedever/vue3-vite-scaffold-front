@@ -7,10 +7,12 @@ export {}
 
 declare module 'vue' {
   export interface GlobalComponents {
+    AlertDialog: typeof import('./src/components/Modal/components/AlertDialog.vue')['default']
     BaseContainer: typeof import('./src/components/Container/BaseContainer/BaseContainer.vue')['default']
     BaseLayout: typeof import('./src/components/Layout/BaseLayout.vue')['default']
     BaseMenu: typeof import('./src/components/Layout/BaseMenu.vue')['default']
     ChangePasswordModal: typeof import('./src/components/Layout/ChangePasswordModal.vue')['default']
+    ConfirmDialog: typeof import('./src/components/Modal/components/ConfirmDialog.vue')['default']
     ElAlert: typeof import('element-plus/es')['ElAlert']
     ElAvatar: typeof import('element-plus/es')['ElAvatar']
     ElBadge: typeof import('element-plus/es')['ElBadge']

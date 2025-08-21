@@ -1,15 +1,14 @@
 <script setup lang="ts">
   import { computed } from 'vue';
 
-  const props = defineProps({
-    offsetTop: {
-      type: [Number, String],
-      default: 0,
-    },
-    inner: {
-      type: Boolean,
-      default: false,
-    },
+  interface Props {
+    offsetTop?: number | string;
+    inner?: boolean;
+  }
+
+  const props = withDefaults(defineProps<Props>(), {
+    offsetTop: 0,
+    inner: false,
   });
 
   const style = computed(() => {

@@ -1,22 +1,28 @@
 <script setup lang="ts">
-  export default {
+  interface Props {
+    spaceBetween?: boolean;
+    inline?: boolean;
+    alignTop?: boolean;
+  }
+
+  const props = withDefaults(defineProps<Props>(), {
+    spaceBetween: false,
+    inline: false,
+    alignTop: false,
+  });
+
+  defineOptions({
     name: 'TextBlock',
-    props: {
-      spaceBetween: Boolean,
-      inline: Boolean,
-      alignTop: Boolean,
-    },
-  };
+  });
 </script>
 
 <template>
-
   <div
     :class="[
       'text-block',
-      spaceBetween ? 'text-block-spacebetween' : '',
-      inline ? 'text-block-inline' : '',
-      alignTop ? 'text-block-align-top' : '',
+      props.spaceBetween ? 'text-block-spacebetween' : '',
+      props.inline ? 'text-block-inline' : '',
+      props.alignTop ? 'text-block-align-top' : '',
     ]"
   >
     <slot></slot>
@@ -24,7 +30,6 @@
 </template>
 
 <style scoped lang="less">
-
   .text-block {
     display: flex;
     flex-direction: row;

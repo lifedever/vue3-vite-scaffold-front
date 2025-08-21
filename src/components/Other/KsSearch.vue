@@ -1,15 +1,13 @@
 <script setup lang="ts">
-  import { reactive } from 'vue';
-  import TextBlock from '@/components/Other/TextBlock.vue';
-  import { Search } from '@element-plus/icons-vue';
+  // @ts-ignore
+  import TextBlock from './TextBlock.vue';
 
-  const data = reactive({
-    query: {},
-  });
+  const emits = defineEmits<{
+    search: [];
+  }>();
 
-  const emitter = defineEmits(['search']);
   const handleSearch = () => {
-    emitter('search');
+    emits('search');
   };
 </script>
 

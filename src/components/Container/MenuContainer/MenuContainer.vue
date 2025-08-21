@@ -15,7 +15,7 @@
   // Props
   const props = withDefaults(defineProps<MenuContainerProps>(), {
     menuData: () => [],
-    menuWidth: 240,
+    menuWidth: 200,
     collapsible: false,
     defaultCollapsed: false,
     mode: 'vertical',
@@ -51,7 +51,9 @@
     if (data.collapsed) {
       return '64px';
     }
-    return typeof props.menuWidth === 'number' ? `${props.menuWidth}px` : props.menuWidth;
+    return typeof props.menuWidth === 'number'
+      ? `${props.menuWidth}px`
+      : props.menuWidth;
   });
 
   // Methods
@@ -96,7 +98,9 @@
   };
 
   const handleMenuClose = (_index: string, indexPath: string[]) => {
-    data.openKeys = data.openKeys.filter(key => !indexPath.includes(key.toString()));
+    data.openKeys = data.openKeys.filter(
+      key => !indexPath.includes(key.toString())
+    );
     emit('openChange', data.openKeys);
   };
 
@@ -117,7 +121,7 @@
   // Watch
   watch(
     () => props.activeKey,
-    (newVal) => {
+    newVal => {
       if (newVal !== undefined) {
         data.activeKey = newVal;
       }
@@ -127,7 +131,7 @@
 
   watch(
     () => props.defaultCollapsed,
-    (newVal) => {
+    newVal => {
       data.collapsed = newVal;
     }
   );
@@ -159,10 +163,7 @@
       :style="{ width: menuWidthComputed }"
     >
       <!-- 菜单头部 -->
-      <div
-        v-if="showMenuHeader"
-        class="menu-container__sidebar-header"
-      >
+      <div v-if="showMenuHeader" class="menu-container__sidebar-header">
         <div class="menu-container__sidebar-header-content">
           <font-awesome-icon
             v-if="menuIcon"
@@ -184,7 +185,11 @@
           @click="toggleCollapse"
         >
           <font-awesome-icon
-            :icon="data.collapsed ? 'fa-solid fa-chevron-right' : 'fa-solid fa-chevron-left'"
+            :icon="
+              data.collapsed
+                ? 'fa-solid fa-chevron-right'
+                : 'fa-solid fa-chevron-left'
+            "
           />
         </el-button>
       </div>

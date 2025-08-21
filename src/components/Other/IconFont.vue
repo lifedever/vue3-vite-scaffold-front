@@ -1,10 +1,12 @@
 <script setup lang="ts">
-  const props = defineProps({
-    size: [Number, String],
-    baseClass: {
-      type: String,
-      default: 'icon-im',
-    },
+  interface Props {
+    size?: number | string;
+    baseClass?: string;
+  }
+
+  withDefaults(defineProps<Props>(), {
+    size: 16,
+    baseClass: 'icon-im',
   });
 </script>
 
