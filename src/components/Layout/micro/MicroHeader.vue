@@ -68,7 +68,7 @@
             :size="32"
             class="user-avatar"
           />
-          <span class="user-name">{{ currentUser?.name || '用户' }}</span>
+          <span class="user-name">{{ currentUser?.name || '用户姓名' }}</span>
           <el-icon class="dropdown-icon">
             <component is="ArrowDown" />
           </el-icon>
