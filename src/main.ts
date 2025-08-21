@@ -4,9 +4,6 @@ import store from './store';
 import router from '@/router';
 import directive from './directive';
 
-// FontAwesome 组件
-import FontAwesomeIcon from '@/components/FontAwesome/vue/FontAwesomeIcon.vue';
-
 import '@gefangshuai/frontend-utils/less/index.less';
 import 'element-plus/es/components/loading/style/css';
 import 'element-plus/es/components/message/style/css';
@@ -21,9 +18,6 @@ import '@/assets/less/index.less';
 import { initDevTools } from '@/utils/devTools';
 
 const app = createApp(App);
-
-// 注册FontAwesome组件
-app.component('FontAwesomeIcon', FontAwesomeIcon);
 
 app.use(store).use(router).use(directive).mount('#app');
 

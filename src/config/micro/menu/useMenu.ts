@@ -1,6 +1,10 @@
-import { ref, computed, watch, readonly, onMounted } from 'vue';
-import type { MenuItem, MenuConfig } from './types.ts';
-import { getAllMenus, menuConfig, findMenuById, getMenuParams } from './config.ts';
+import { computed, readonly, ref, watch } from 'vue';
+import type { MenuConfig, MenuItem } from './types.ts';
+import {
+  findMenuById,
+  getAllMenus,
+  menuConfig,
+} from './config.ts';
 import MenuUtils from './utils.ts';
 import { microAppStateManager } from '@/utils/microAppState.ts';
 
@@ -49,7 +53,7 @@ export function useMenu(config?: Partial<MenuConfig>) {
   if (menuItems.value.length === 0 && !menuLoading.value) {
     loadMenus();
   }
-  
+
   // 当前激活的菜单
   const activeMenu = computed(() => {
     return findMenuById(menuItems.value, activeMenuId.value);
@@ -106,13 +110,19 @@ export function useMenu(config?: Partial<MenuConfig>) {
 
   // 获取菜单参数
   const getMenuParams = (menuId?: string) => {
-    const menu = findMenuById(currentConfig.items, menuId || activeMenuId.value);
+    const menu = findMenuById(
+      currentConfig.items,
+      menuId || activeMenuId.value
+    );
     return menu?.meta?.params || {};
   };
 
   // 检查是否为微应用
   const isMicroApp = (menuId?: string) => {
-    const menu = findMenuById(currentConfig.items, menuId || activeMenuId.value);
+    const menu = findMenuById(
+      currentConfig.items,
+      menuId || activeMenuId.value
+    );
     return menu?.meta?.isMicroApp || false;
   };
 
@@ -162,7 +172,7 @@ export function useMenu(config?: Partial<MenuConfig>) {
     loadMenus, // 暴露加载方法
 
     // 配置
-    config: currentConfig
+    config: currentConfig,
   };
 }
 

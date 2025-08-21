@@ -71,12 +71,9 @@ export class AutoRouteGenerator {
       }
     });
 
-    console.log('📁 发现的Index.vue文件:', Object.keys(modules));
-
     Object.keys(modules).forEach(path => {
       const routeInfo = this.parseRoutePath(path);
       if (routeInfo) {
-        console.log(`✅ 生成路由: ${routeInfo.name} -> ${routeInfo.path} (${path})`);
         const dirPath = path
           .replace('/src/pages/', '')
           .replace('/Index.vue', '');
