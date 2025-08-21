@@ -1,58 +1,3 @@
-<template>
-  <div class="server-error-page">
-    <!-- 全屏错误页面 -->
-    <div class="error-page-container error-theme-502">
-      <div class="error-content">
-        <!-- 错误代码图标 -->
-        <div class="error-icon">
-          <div class="error-number">{{ errorCode.charAt(0) }}</div>
-          <div class="error-number">{{ errorCode.charAt(1) }}</div>
-          <div class="error-number">{{ errorCode.charAt(2) }}</div>
-        </div>
-
-        <!-- 错误信息 -->
-        <div class="error-message">
-          <h2>{{ errorInfo.title }}</h2>
-          <p>{{ errorInfo.description }}</p>
-          <p>{{ errorInfo.suggestion }}</p>
-        </div>
-
-        <!-- 操作按钮 -->
-        <div class="error-actions">
-          <button
-            class="btn btn-primary"
-            @click="retryConnection"
-            :disabled="isRetrying"
-          >
-            <span v-if="isRetrying">检测中...</span>
-            <span v-else>重试连接</span>
-          </button>
-          <button class="btn btn-default" @click="goHome">返回首页</button>
-        </div>
-
-        <!-- 重试状态提示 -->
-        <div
-          v-if="retryMessage"
-          class="retry-message"
-          :class="{ success: retrySuccess, error: !retrySuccess }"
-        >
-          {{ retryMessage }}
-        </div>
-
-        <!-- 装饰性元素 -->
-        <div class="floating-elements">
-          <div
-            class="float-item"
-            v-for="i in 4"
-            :key="i"
-            :class="`item-${i}`"
-          ></div>
-        </div>
-      </div>
-    </div>
-  </div>
-</template>
-
 <script setup lang="ts">
   import { ref, computed, onMounted } from 'vue';
 
@@ -167,7 +112,64 @@
   });
 </script>
 
+<template>
+
+  <div class="server-error-page">
+    <!-- 全屏错误页面 -->
+    <div class="error-page-container error-theme-502">
+      <div class="error-content">
+        <!-- 错误代码图标 -->
+        <div class="error-icon">
+          <div class="error-number">{{ errorCode.charAt(0) }}</div>
+          <div class="error-number">{{ errorCode.charAt(1) }}</div>
+          <div class="error-number">{{ errorCode.charAt(2) }}</div>
+        </div>
+
+        <!-- 错误信息 -->
+        <div class="error-message">
+          <h2>{{ errorInfo.title }}</h2>
+          <p>{{ errorInfo.description }}</p>
+          <p>{{ errorInfo.suggestion }}</p>
+        </div>
+
+        <!-- 操作按钮 -->
+        <div class="error-actions">
+          <button
+            class="btn btn-primary"
+            @click="retryConnection"
+            :disabled="isRetrying"
+          >
+            <span v-if="isRetrying">检测中...</span>
+            <span v-else>重试连接</span>
+          </button>
+          <button class="btn btn-default" @click="goHome">返回首页</button>
+        </div>
+
+        <!-- 重试状态提示 -->
+        <div
+          v-if="retryMessage"
+          class="retry-message"
+          :class="{ success: retrySuccess, error: !retrySuccess }"
+        >
+          {{ retryMessage }}
+        </div>
+
+        <!-- 装饰性元素 -->
+        <div class="floating-elements">
+          <div
+            class="float-item"
+            v-for="i in 4"
+            :key="i"
+            :class="`item-${i}`"
+          ></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</template>
+
 <style lang="less" scoped>
+
   @import '@/assets/less/error-page.less';
 
   // 全屏页面样式，不依赖任何框架

@@ -1,3 +1,37 @@
+<script setup lang="ts">
+  import { useRoute, useRouter } from 'vue-router';
+  import TextBlock from '@/components/Other/TextBlock.vue';
+  import FontAwesomeIcon from '@/components/FontAwesome/vue/FontAwesomeIcon.vue';
+  import { computed, onMounted, reactive } from 'vue';
+
+  const route = useRoute();
+  const router = useRouter();
+
+  const props = defineProps({
+    loading: Boolean,
+    noPad: Boolean,
+    hideHead: Boolean,
+    back: Boolean,
+    transparent: Boolean,
+    title: String,
+    flex: String,
+    clazz: String,
+  });
+
+  const data = reactive({
+    mounted: false,
+    breadcrumbItems: [],
+  });
+
+  const getTitle = computed(() => {
+    return props.title || route.meta.title;
+  });
+
+  onMounted(() => {
+    data.mounted = true;
+  });
+</script>
+
 <template>
   <el-card
     :class="[
@@ -54,40 +88,6 @@
   </teleport>
 </template>
 
-<script setup lang="ts">
-  import { useRoute, useRouter } from 'vue-router';
-  import TextBlock from '@/components/Other/TextBlock.vue';
-  import FontAwesomeIcon from '@/components/FontAwesome/vue/FontAwesomeIcon.vue';
-  import { computed, onMounted, reactive } from 'vue';
-
-  const route = useRoute();
-  const router = useRouter();
-
-  const props = defineProps({
-    loading: Boolean,
-    noPad: Boolean,
-    hideHead: Boolean,
-    back: Boolean,
-    transparent: Boolean,
-    title: String,
-    flex: String,
-    clazz: String,
-  });
-
-  const data = reactive({
-    mounted: false,
-    breadcrumbItems: [],
-  });
-
-  const getTitle = computed(() => {
-    return props.title || route.meta.title;
-  });
-
-  onMounted(() => {
-    data.mounted = true;
-  });
-</script>
-
 <style scoped lang="less">
   @import '../../../assets/less/var';
 
@@ -133,11 +133,17 @@
 
     &.base-container-card-transparent {
       padding: 0;
-      background-color: transparent;
+      background-color: transparent !important;
+      box-shadow: none !important;
 
       :deep(.el-card__body) {
         padding: 0px;
-        background-color: transparent;
+        background-color: transparent !important;
+      }
+
+      :deep(.el-card__header) {
+        background-color: transparent !important;
+        border-bottom: none !important;
       }
     }
 

@@ -1,4 +1,16 @@
+<script setup lang="ts">
+  export default {
+    name: 'TextBlock',
+    props: {
+      spaceBetween: Boolean,
+      inline: Boolean,
+      alignTop: Boolean,
+    },
+  };
+</script>
+
 <template>
+
   <div
     :class="[
       'text-block',
@@ -11,18 +23,8 @@
   </div>
 </template>
 
-<script>
-  export default {
-    name: 'TextBlock',
-    props: {
-      spaceBetween: Boolean,
-      inline: Boolean,
-      alignTop: Boolean,
-    },
-  };
-</script>
-
 <style scoped lang="less">
+
   .text-block {
     display: flex;
     flex-direction: row;

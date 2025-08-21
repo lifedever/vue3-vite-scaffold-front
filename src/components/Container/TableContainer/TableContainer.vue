@@ -1,78 +1,3 @@
-<template>
-  <base-container
-    :loading="tableConfig.loading"
-    :hideHead="hideHead"
-    :back="back"
-    clazz="table-container"
-  >
-    <template v-if="title" v-slot:headTitle>
-      <div style="font-size: 16px">{{ title }}</div>
-    </template>
-    <template v-slot:headTitle v-if="$slots.headTitle">
-      <slot name="headTitle"></slot>
-    </template>
-    <template v-slot:headRight v-if="$slots.headRight">
-      <slot name="headRight"></slot>
-    </template>
-    <template v-slot:headAction v-if="$slots.headAction">
-      <slot name="headAction"></slot>
-    </template>
-    <el-table
-      @sort-change="handleSortChange"
-      :show-summary="showSummary"
-      :summary-method="summaryMethod"
-      sum-text="合计"
-      ref="tableRef"
-      v-bind="tableConfig"
-      :class="[
-        !!$slots.headAction ? 'table-has-action' : 'table-no-action',
-        tableClass,
-      ]"
-    >
-      <el-table-column
-        reserve-selection
-        v-if="selection"
-        width="40px"
-        type="selection"
-        fixed="left"
-        align="center"
-      />
-      <el-table-column
-        show-overflow-tooltip
-        fixed="left"
-        prop="id"
-        v-if="tableConfig.showIndex"
-        align="center"
-        type="index"
-        label="#"
-        width="60px"
-      >
-        <template v-slot="scope">
-          <span v-if="tableConfig.pagination">
-            {{
-              scope.$index +
-              1 +
-              (tableConfig.pagination.currentPage - 1) *
-                tableConfig.pagination.pageSize
-            }}
-          </span>
-          <span v-else>{{ scope.$index + 1 }}</span>
-        </template>
-      </el-table-column>
-      <slot></slot>
-    </el-table>
-    <template v-slot:footer v-if="tableConfig.pagination">
-      <el-pagination
-        class="table-pagination"
-        background
-        layout="prev, pager, next, jumper, total"
-        v-bind="tableConfig.pagination"
-        @current-change="handleCurrentChange"
-      />
-    </template>
-  </base-container>
-</template>
-
 <script setup lang="ts">
   import BaseContainer from '@/components/Container/BaseContainer/BaseContainer.vue';
   import { get } from '@/core/request';
@@ -267,6 +192,81 @@
 
   defineExpose({ reload, search, getSelectionRows, loadingStart, loadingEnd });
 </script>
+
+<template>
+  <base-container
+    :loading="tableConfig.loading"
+    :hideHead="hideHead"
+    :back="back"
+    clazz="table-container"
+  >
+    <template v-if="title" v-slot:headTitle>
+      <div style="font-size: 16px">{{ title }}</div>
+    </template>
+    <template v-slot:headTitle v-if="$slots.headTitle">
+      <slot name="headTitle"></slot>
+    </template>
+    <template v-slot:headRight v-if="$slots.headRight">
+      <slot name="headRight"></slot>
+    </template>
+    <template v-slot:headAction v-if="$slots.headAction">
+      <slot name="headAction"></slot>
+    </template>
+    <el-table
+      @sort-change="handleSortChange"
+      :show-summary="showSummary"
+      :summary-method="summaryMethod"
+      sum-text="合计"
+      ref="tableRef"
+      v-bind="tableConfig"
+      :class="[
+        !!$slots.headAction ? 'table-has-action' : 'table-no-action',
+        tableClass,
+      ]"
+    >
+      <el-table-column
+        reserve-selection
+        v-if="selection"
+        width="40px"
+        type="selection"
+        fixed="left"
+        align="center"
+      />
+      <el-table-column
+        show-overflow-tooltip
+        fixed="left"
+        prop="id"
+        v-if="tableConfig.showIndex"
+        align="center"
+        type="index"
+        label="#"
+        width="60px"
+      >
+        <template v-slot="scope">
+          <span v-if="tableConfig.pagination">
+            {{
+              scope.$index +
+              1 +
+              (tableConfig.pagination.currentPage - 1) *
+                tableConfig.pagination.pageSize
+            }}
+          </span>
+          <span v-else>{{ scope.$index + 1 }}</span>
+        </template>
+      </el-table-column>
+      <slot></slot>
+    </el-table>
+    <template v-slot:footer v-if="tableConfig.pagination">
+      <el-pagination
+        class="table-pagination"
+        background
+        layout="prev, pager, next, jumper, total"
+        v-bind="tableConfig.pagination"
+        @current-change="handleCurrentChange"
+      />
+    </template>
+  </base-container>
+</template>
 
 <style lang="less">
   .base-container-card.table-container {

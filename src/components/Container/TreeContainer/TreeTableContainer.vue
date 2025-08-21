@@ -1,3 +1,40 @@
+<script setup lang="ts">
+  import { ref } from 'vue';
+  import TreeContainer from '@/components/Container/TreeContainer/TreeContainer.vue';
+  import TableContainer from '@/components/Container/TableContainer/TableContainer.vue';
+
+  const tableRef = ref(null);
+  const props = defineProps({
+    treeUrl: String,
+    treeConfig: Object,
+    tableConfig: Object,
+    tableUrl: String,
+    empty: Boolean,
+    hideHead: Boolean,
+    back: Boolean,
+    tableQuery: Object,
+    leftWidth: {
+      type: [Number],
+      default: 200,
+    },
+  });
+
+  const emitter = defineEmits(['nodeClick']);
+  const handleNodeClick = e => {
+    emitter('nodeClick', e);
+  };
+
+  const reloadTable = () => {
+    tableRef.value.reload();
+  };
+
+  const searchTable = query => {
+    tableRef.value.search(query);
+  };
+
+  defineExpose({ reloadTable, searchTable });
+</script>
+
 <template>
   <tree-container
     :hide-head="hideHead"
@@ -37,42 +74,6 @@
     </table-container>
   </tree-container>
 </template>
-
-<script setup lang="ts">
-  import TreeContainer from '@/components/Container/TreeContainer/TreeContainer.vue';
-  import TableContainer from '@/components/Container/TableContainer/TableContainer.vue';
-
-  const tableRef = ref(null);
-  const props = defineProps({
-    treeUrl: String,
-    treeConfig: Object,
-    tableConfig: Object,
-    tableUrl: String,
-    empty: Boolean,
-    hideHead: Boolean,
-    back: Boolean,
-    tableQuery: Object,
-    leftWidth: {
-      type: [Number],
-      default: 200,
-    },
-  });
-
-  const emitter = defineEmits(['nodeClick']);
-  const handleNodeClick = e => {
-    emitter('nodeClick', e);
-  };
-
-  const reloadTable = () => {
-    tableRef.value.reload();
-  };
-
-  const searchTable = query => {
-    tableRef.value.search(query);
-  };
-
-  defineExpose({ reloadTable, searchTable });
-</script>
 
 <style scoped lang="less">
   .tree-table-head {

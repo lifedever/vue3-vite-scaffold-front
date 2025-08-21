@@ -1,13 +1,3 @@
-<template>
-  <a
-    :href="href"
-    :class="linkClass"
-    @click="handleClick"
-  >
-    <slot />
-  </a>
-</template>
-
 <script setup lang="ts">
 import { computed } from 'vue';
 import { createMicroAppLinkHandler } from '@/composables/useMicroAppRouter';
@@ -50,7 +40,19 @@ const linkClass = computed(() => {
 });
 </script>
 
+<template>
+
+  <a
+    :href="href"
+    :class="linkClass"
+    @click="handleClick"
+  >
+    <slot />
+  </a>
+</template>
+
 <style scoped>
+
 .micro-app-link-active {
   color: #409EFF;
   font-weight: bold;
