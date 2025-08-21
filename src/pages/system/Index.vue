@@ -41,6 +41,12 @@
     </template>
     
     <div class="system-management">
+      <!-- 子路由占位符 -->
+      <el-row>
+        <el-col>
+          <router-view />
+        </el-col>
+      </el-row>
       <el-row :gutter="20">
         <!-- 系统信息 -->
         <el-col :span="12">
@@ -115,9 +121,9 @@
       <!-- 路由信息 -->
       <div class="info-section">
         <el-alert
-          title="自动路由示例"
+          title="嵌套路由示例"
           type="error"
-          description="这是系统管理页面，路径：src/pages/system/Index.vue，对应路由：/pages/system。展示了系统信息和配置管理功能。"
+          description="这是系统管理页面，路径：src/pages/system/Index.vue，对应路由：/system。子路由会在上方的 router-view 中渲染。"
           show-icon
           :closable="false">
         </el-alert>

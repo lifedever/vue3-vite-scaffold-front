@@ -1,8 +1,8 @@
 <script setup lang="ts">
-  import { computed, ref, watch, onMounted, provide } from 'vue';
-  import { useRouter } from 'vue-router';
+  import { computed, ref, watch, onMounted } from 'vue';
+  import { useRouter, useRoute } from 'vue-router';
   import { buildMicroAppUrl, getAppParams } from '@/utils/microAppParams.ts';
-  import { microAppRouter } from '@/utils/microAppRouter';
+  import { createMicroAppRouteHelper } from '@/utils/microAppRouteHelper';
 
   interface Props {
     currentApp?: {
@@ -16,6 +16,7 @@
 
   const props = defineProps<Props>();
   const router = useRouter();
+  const route = useRoute();
 
   // iframe加载状态
   const iframeLoading = ref(true);
@@ -47,80 +48,30 @@
     iframeError.value = true;
   };
 
-  // 获取相对路径对应的组件（使用微应用路由管理器）
-  const getRelativePathComponent = (url: string) => {
-    console.log(`🔍 查找相对路径组件: ${url}`);
-
-    // 使用微应用路由管理器获取组件
-    const componentLoader = microAppRouter.getRouteComponent(url);
-
-    if (componentLoader) {
-      console.log(`✅ 找到相对路径组件映射: ${url}`);
-      return componentLoader;
-    } else {
-      console.warn(`❌ 未找到相对路径组件映射: ${url}`);
-      console.log('📋 支持的相对路径:', microAppRouter.getSupportedRoutes());
-      return null;
-    }
+  // 使用原生Vue Router进行路由导航
+  const navigateToMicroApp = (url: string) => {
+    console.log(`🧭 导航到微应用路由: ${url}`);
+    // 直接使用绝对路径进行导航
+    console.log(`🔗 绝对路径: ${url}`);
+    router.push(url);
   };
-
-  // 当前相对路径组件
-  const currentRelativeComponent = ref<any>(null);
-
-  // 微应用路由状态
-  const microAppRoute = microAppRouter.currentRoute;
-
-  // 为子组件提供微应用路由器
-  provide('microAppRouter', microAppRouter);
 
   // 监听应用切换，重置状态
   watch(() => props.currentApp, async (newApp) => {
     if (newApp) {
       if (newApp.url.startsWith('/')) {
-        // 相对路径，加载对应组件
-        console.log(`相对路径微应用，在容器中加载: ${newApp.url}`);
-
-        // 初始化微应用路由
-        microAppRouter.replace(newApp.url);
-
-        const componentLoader = getRelativePathComponent(newApp.url);
-        if (componentLoader) {
-          try {
-            currentRelativeComponent.value = await componentLoader();
-          } catch (error) {
-            console.error(`加载相对路径组件失败: ${newApp.url}`, error);
-            currentRelativeComponent.value = null;
-          }
-        } else {
-          console.warn(`未找到相对路径对应的组件: ${newApp.url}`);
-          currentRelativeComponent.value = null;
-        }
+        // 相对路径，使用Vue Router导航
+        console.log(`相对路径微应用，使用Vue Router导航: ${newApp.url}`);
+        navigateToMicroApp(newApp.url);
         return;
       }
 
       // 否则使用iframe加载
-      currentRelativeComponent.value = null;
       iframeLoading.value = true;
       iframeError.value = false;
       console.log(`切换到微应用: ${newApp.title} (${newApp.url})`);
     }
   }, { immediate: true });
-
-  // 监听微应用内部路由变化
-  watch(microAppRoute, async (newRoute) => {
-    if (newRoute && isRelativePath.value) {
-      console.log(`🧭 微应用路由变化: ${newRoute.currentPath}`);
-
-      const componentLoader = getRelativePathComponent(newRoute.currentPath);
-      if (componentLoader) {
-        try {
-          currentRelativeComponent.value = await componentLoader();
-        } catch (error) {
-          console.error(`加载微应用路由组件失败: ${newRoute.currentPath}`, error);
-        }
-      }
-    }
-  }, { deep: true });
 
   onMounted(() => {
     console.log('MicroIframe 组件已挂载');
@@ -131,20 +82,9 @@
   <div class="micro-main">
     <!-- 微应用容器 -->
     <div class="app-container">
-      <!-- 相对路径组件（在容器中渲染） -->
+      <!-- 相对路径组件（使用Vue Router嵌套路由） -->
       <div v-if="currentApp && isRelativePath" class="relative-path-container">
-        <component
-          v-if="currentRelativeComponent"
-          :is="currentRelativeComponent.default || currentRelativeComponent"
-          class="relative-path-component"
-        />
-        <div v-else class="relative-path-error">
-          <div class="error-content">
-            <i class="fa-solid fa-exclamation-triangle error-icon"></i>
-            <p>无法加载 {{ currentApp.title }}</p>
-            <p class="error-detail">相对路径 {{ currentApp.url }} 对应的组件未找到</p>
-          </div>
-        </div>
+        <router-view />
       </div>
 
       <!-- iframe微应用（仅用于外部URL） -->
@@ -222,25 +162,6 @@
     height: 100%;
     overflow: auto;
     background: white;
-
-    .relative-path-component {
-      width: 100%;
-      height: 100%;
-      min-height: 100%;
-    }
-  }
-
-  .relative-path-error {
-    position: absolute;
-    top: 0;
-    left: 0;
-    right: 0;
-    bottom: 0;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    background: white;
-    z-index: 2;
   }
 }
 

@@ -53,9 +53,7 @@
 
     <!-- 中间：应用信息 -->
     <div class="header-center">
-      <el-tag size="small" type="success">
-        Wujie微前端
-      </el-tag>
+
     </div>
 
     <!-- 右侧：用户操作区域 -->

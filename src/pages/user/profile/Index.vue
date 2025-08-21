@@ -19,7 +19,7 @@
   };
 
   const goBack = () => {
-    router.push('/pages/user');
+    router.push('/user');
   };
 </script>
 
@@ -91,9 +91,9 @@
       <!-- 路由信息 -->
       <div class="info-section">
         <el-alert
-          title="子路由示例"
+          title="嵌套子路由示例"
           type="success"
-          description="这是用户资料子页面，路径：src/pages/user/profile/Index.vue，对应路由：/pages/user/profile，是 /pages/user 的子路由。"
+          description="这是用户资料子页面，路径：src/pages/user/profile/Index.vue，对应路由：/user/profile，是 /user 的子路由，通过父组件的 router-view 渲染。"
           show-icon
           :closable="false">
         </el-alert>

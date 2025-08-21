@@ -1,5 +1,6 @@
 import { createRouter, createWebHistory } from 'vue-router';
 import constantRoutes from './routes';
+import { microAppRouter } from '@/utils/microAppRouter';
 
 const router = createRouter({
   history: createWebHistory(),
@@ -12,6 +13,9 @@ const router = createRouter({
     }
   },
 });
+
+// 设置微应用路由管理器的Vue Router实例
+microAppRouter.setRouter(router);
 
 // 简化的路由守卫
 router.beforeEach((to, from, next) => {

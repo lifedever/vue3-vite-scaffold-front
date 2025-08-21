@@ -48,11 +48,11 @@ import { ref, reactive } from 'vue';
   };
 
   const goToProfile = () => {
-    router.push('/pages/user/profile');
+    router.push('/user/profile');
   };
 
   const goToSettings = () => {
-    router.push('/pages/user/settings');
+    router.push('/user/settings');
   };
 
   const handleAddUser = () => {
@@ -133,12 +133,15 @@ import { ref, reactive } from 'vue';
       </el-table>
     </el-card>
 
+    <!-- 子路由占位符 -->
+    <router-view />
+
     <!-- 路由信息 -->
     <div class="info-section">
       <el-alert
-        title="自动路由示例"
+        title="嵌套路由示例"
         type="info"
-        description="这是用户管理主页面，路径：src/pages/user/Index.vue，对应路由：/pages/user。点击上方按钮可以访问子页面。"
+        description="这是用户管理主页面，路径：src/pages/user/Index.vue，对应路由：/user。子路由会在上方的 router-view 中渲染。"
         show-icon
         :closable="false"
       ></el-alert>

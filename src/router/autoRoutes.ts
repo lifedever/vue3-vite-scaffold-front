@@ -50,6 +50,12 @@ export class AutoRouteGenerator {
     const configModules = (import.meta as any).glob('/src/pages/**/index.js', {
       eager: true,
     });
+    // 获取Vue组件内容用于检测微应用框架
+    const componentContents = (import.meta as any).glob('/src/pages/**/Index.vue', {
+      query: '?raw',
+      import: 'default',
+      eager: true,
+    });
 
     const routes: RouteRecordRaw[] = [];
     const configRoutes = new Map<string, RouteRecordRaw[]>();
@@ -83,6 +89,23 @@ export class AutoRouteGenerator {
         } else {
           // 使用约定生成的路由
           const route = this.createRoute(routeInfo, modules[path]);
+
+          // 检查是否为微应用框架页面
+          const componentContent = componentContents[path] || '';
+          const isMicroAppFrameByContent = this.detectMicroAppFrame(componentContent);
+
+          // 检查配置文件中是否标记为微应用框架
+          const configPath = path.replace('/Index.vue', '/index.js');
+          const config = configModules[configPath]?.default || {};
+          const isMicroAppFrameByConfig = config.isMicroAppFrame === true;
+
+          const isMicroAppFrame = isMicroAppFrameByContent || isMicroAppFrameByConfig;
+
+          if (isMicroAppFrame) {
+            route.meta = { ...route.meta, isMicroAppFrame: true };
+            console.log(`🎯 检测到微应用框架页面: ${route.path} (${isMicroAppFrameByContent ? '内容检测' : '配置文件'})`);
+          }
+
           routes.push(route);
         }
       } else {
@@ -148,7 +171,7 @@ export class AutoRouteGenerator {
     };
   }
 
-  // 处理路由段，支持动态参数
+  // 处理路由段，支持动态参数和嵌套路由
   private processRouteSegments(cleanPath: string): {
     routePath: string;
     routeName: string;
@@ -209,20 +232,135 @@ export class AutoRouteGenerator {
     };
   }
 
-  // 构建路由树结构（扁平化处理，不构建嵌套）
+  // 构建路由树结构（智能嵌套，支持微应用框架）
   private buildRouteTree(routes: RouteRecordRaw[]): RouteRecordRaw[] {
-    // 对于自动路由，我们采用扁平化结构，不构建父子嵌套
-    // 这样可以确保每个Index.vue都能生成独立的路由
-    return routes;
+    console.log('🔧 构建智能嵌套路由结构...');
+
+    // 按路径深度排序，确保父路由在前
+    const sortedRoutes = routes.sort((a, b) => {
+      const depthA = a.path.split('/').filter(Boolean).length;
+      const depthB = b.path.split('/').filter(Boolean).length;
+      return depthA - depthB;
+    });
+
+    const routeMap = new Map<string, RouteRecordRaw>();
+    const rootRoutes: RouteRecordRaw[] = [];
+    const processedPaths = new Set<string>();
+
+    // 第一遍：创建所有路由的映射
+    sortedRoutes.forEach(route => {
+      routeMap.set(route.path, { ...route });
+    });
+
+    // 第二遍：构建嵌套关系
+    sortedRoutes.forEach(route => {
+      const parentPath = this.findBestParentPath(route.path, routeMap);
+
+      if (parentPath && routeMap.has(parentPath)) {
+        // 找到父路由，检查是否应该嵌套
+        const parentRoute = routeMap.get(parentPath)!;
+        const shouldNest = this.shouldNestRoute(parentRoute, route);
+
+        if (shouldNest) {
+          const childRoute = routeMap.get(route.path)!;
+
+          if (!parentRoute.children) {
+            parentRoute.children = [];
+          }
+
+          // 子路由路径改为相对路径
+          const relativePath = this.getRelativePath(route.path, parentPath);
+          childRoute.path = relativePath;
+
+          parentRoute.children.push(childRoute);
+          processedPaths.add(route.path);
+
+          console.log(`📁 添加子路由: ${parentRoute.path} -> ${childRoute.path} (原路径: ${route.path})`);
+        }
+      }
+
+      // 如果没有被处理为子路由，则作为根路由
+      if (!processedPaths.has(route.path)) {
+        rootRoutes.push(routeMap.get(route.path)!);
+        processedPaths.add(route.path);
+      }
+    });
+
+    console.log('✅ 智能嵌套路由构建完成，根路由数量:', rootRoutes.length);
+    return rootRoutes;
   }
 
-  // 获取父级路径（保留方法以备将来使用）
+  // 获取父级路径
   private getParentPath(path: string): string | null {
     const segments = path.split('/').filter(Boolean);
     if (segments.length <= 1) return null;
 
     const parentSegments = segments.slice(0, -1);
     return '/' + parentSegments.join('/');
+  }
+
+  // 检测是否为微应用框架页面
+  private detectMicroAppFrame(componentContent: string): boolean {
+    // 检查组件内容是否包含 <micro-layout> 标签
+    const microLayoutRegex = /<micro-layout[\s>]/i;
+    const importMicroLayoutRegex = /import.*micro-layout/i;
+
+    // 检查是否导入了 MicroAppPage 组件（间接引用）
+    const microAppPageRegex = /<micro-app-page[\s>]/i;
+    const importMicroAppPageRegex = /import.*MicroAppPage/i;
+
+    return microLayoutRegex.test(componentContent) ||
+           importMicroLayoutRegex.test(componentContent) ||
+           microAppPageRegex.test(componentContent) ||
+           importMicroAppPageRegex.test(componentContent);
+  }
+
+  // 查找最佳父路由路径
+  private findBestParentPath(childPath: string, routeMap: Map<string, RouteRecordRaw>): string | null {
+    const segments = childPath.split('/').filter(Boolean);
+
+    // 从最近的父路径开始查找
+    for (let i = segments.length - 1; i > 0; i--) {
+      const parentSegments = segments.slice(0, i);
+      const parentPath = '/' + parentSegments.join('/');
+
+      if (routeMap.has(parentPath)) {
+        return parentPath;
+      }
+    }
+
+    return null;
+  }
+
+  // 判断是否应该嵌套路由
+  private shouldNestRoute(parentRoute: RouteRecordRaw, childRoute: RouteRecordRaw): boolean {
+    // 如果父路由是微应用框架页面，则应该嵌套
+    if (parentRoute.meta?.isMicroAppFrame) {
+      console.log(`🎯 微应用框架页面 ${parentRoute.path} 将嵌套子路由 ${childRoute.path}`);
+      return true;
+    }
+
+    // 如果父路由包含 <router-view>，则应该嵌套（这里简化判断）
+    // 实际项目中可以通过检查组件内容来判断
+    const parentName = parentRoute.name?.toString() || '';
+    const hasRouterView = ['Route_System', 'Route_User'].includes(parentName);
+
+    if (hasRouterView) {
+      console.log(`📍 检测到包含router-view的父路由 ${parentRoute.path} 将嵌套子路由 ${childRoute.path}`);
+      return true;
+    }
+
+    return false;
+  }
+
+  // 获取相对路径
+  private getRelativePath(childPath: string, parentPath: string): string {
+    const childSegments = childPath.split('/').filter(Boolean);
+    const parentSegments = parentPath.split('/').filter(Boolean);
+
+    // 获取子路径相对于父路径的部分
+    const relativeSegments = childSegments.slice(parentSegments.length);
+    return relativeSegments.join('/');
   }
 
   // 获取所有路由列表

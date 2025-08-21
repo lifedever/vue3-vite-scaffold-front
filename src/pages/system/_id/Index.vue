@@ -1,12 +1,5 @@
 <template>
   <div class="system-detail-page">
-    <base-layout>
-      <template v-slot:mainHead>
-        <div style="font-size: 16px">
-          <span>系统详情 - ID: {{ $route.params.id }}</span>
-        </div>
-      </template>
-      
       <el-card>
         <template #header>
           <div class="card-header">
@@ -18,10 +11,10 @@
         <div class="system-detail">
           <el-descriptions :column="2" border>
             <el-descriptions-item label="系统ID">
-              {{ $route.params.id }}
+              {{ route.params.id }}
             </el-descriptions-item>
             <el-descriptions-item label="系统名称">
-              系统 {{ $route.params.id }}
+              系统 {{ route.params.id }}
             </el-descriptions-item>
             <el-descriptions-item label="创建时间">
               2024-01-01 10:00:00
@@ -30,7 +23,7 @@
               <el-tag type="success">运行中</el-tag>
             </el-descriptions-item>
             <el-descriptions-item label="描述" :span="2">
-              这是系统 {{ $route.params.id }} 的详细信息页面，展示动态路由参数的使用。
+              这是系统 {{ route.params.id }} 的详细信息页面，展示动态路由参数的使用。
             </el-descriptions-item>
           </el-descriptions>
           
@@ -40,13 +33,11 @@
           </div>
         </div>
       </el-card>
-    </base-layout>
   </div>
 </template>
 
 <script setup lang="ts">
 import { useRouter, useRoute } from 'vue-router';
-import BaseLayout from '@/components/Layout/BaseLayout.vue';
 
 const router = useRouter();
 const route = useRoute();
@@ -66,8 +57,8 @@ const deleteSystem = () => {
 
 <style scoped lang="less">
 .system-detail-page {
-  padding: 20px;
-  
+  padding: 20px 0;
+
   .card-header {
     display: flex;
     justify-content: space-between;

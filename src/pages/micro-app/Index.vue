@@ -1,29 +1,9 @@
 <script setup lang="ts">
-  import { onMounted } from 'vue';
-  import { useRoute } from 'vue-router';
-  import MicroLayout from '@/components/Layout/micro/MicroLayout.vue';
-
-  const route = useRoute();
-
-  onMounted(() => {
-    // 设置页面标题
-    const appParam = route.query.app as string;
-    if (appParam) {
-      document.title = `微前端 - ${appParam}`;
-    } else {
-      document.title = '微前端应用';
-    }
-  });
+  // 使用通用的微应用页面组件
+  import MicroAppPage from '@/components/Layout/micro/MicroAppPage.vue';
 </script>
 
 <template>
-  <micro-layout />
+  <!-- 直接使用通用微应用页面组件 -->
+  <micro-app-page />
 </template>
-
-<style scoped>
-  /* 确保页面占满全屏 */
-  :deep(.micro-layout) {
-    height: 100vh;
-    overflow: hidden;
-  }
-</style>

@@ -152,15 +152,12 @@
 
 <script setup lang="ts">
   import { useRouter } from 'vue-router';
-  import { useMicroAppRouter } from '@/composables/useMicroAppRouter';
-
-  const { currentRoute, isInMicroApp, push, back } = useMicroAppRouter();
 
   const router = useRouter();
 
-  const goToDemo = (type: string) => {
-    const url = `/demo/${type}`;
-    push(url);
+  const goToDemo = (id: string) => {
+    const url = `/micro-app/demo/${id}`;
+    router.push(url)
   };
 
   const goToMicroApp = () => {

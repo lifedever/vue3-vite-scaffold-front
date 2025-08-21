@@ -99,7 +99,7 @@
 <script setup lang="ts">
   import { ref, onMounted } from 'vue';
   import { ElMessage } from 'element-plus';
-  import { useMicroAppRouter } from '@/composables/useMicroAppRouter';
+  import { useMicroAppRouter } from '@/composables/useMicroAppRouter.ts';
 
   // 使用微应用路由器
   const { currentRoute, isInMicroApp, push, back } = useMicroAppRouter();

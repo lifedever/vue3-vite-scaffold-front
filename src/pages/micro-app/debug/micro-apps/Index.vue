@@ -110,8 +110,8 @@
 import { ref, onMounted } from 'vue';
 import { useRouter } from 'vue-router';
 import BaseLayout from '@/components/Layout/BaseLayout.vue';
-import { getAllMenus } from '@/config/micro/menu/config';
-import type { MenuItem } from '@/config/micro/menu/types';
+import { getAllMenus } from '@/config/micro/menu/config.ts';
+import type { MenuItem } from '@/config/micro/menu/types.ts';
 
 const router = useRouter();
 
@@ -161,9 +161,9 @@ const testPath = async (path: string) => {
       '/dashboard': () => import('@/pages/dashboard/Index.vue'),
       '/user': () => import('@/pages/user/Index.vue'),
       '/settings': () => import('@/pages/settings/Index.vue'),
-      '/example': () => import('@/pages/example/Index.vue'),
-      '/demo/auto-routes': () => import('@/pages/demo/auto-routes/Index.vue'),
-      '/demo/micro-frontend': () => import('@/pages/demo/micro-frontend/Index.vue'),
+      '/example': () => import('@/pages/micro-app/example/Index.vue'),
+      '/demo/auto-routes': () => import('@/pages/micro-app/demo/auto-routes/Index.vue'),
+      '/demo/micro-frontend': () => import('@/pages/micro-app/demo/micro-frontend/Index.vue'),
     };
     
     const componentLoader = routeMap[path];

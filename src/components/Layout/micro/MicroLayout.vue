@@ -1,11 +1,12 @@
 <script setup lang="ts">
-  import { computed, onMounted } from 'vue';
-  import { useRouter } from 'vue-router';
+  import { computed, onMounted, watch } from 'vue';
+  import { useRouter, useRoute } from 'vue-router';
   import MicroLogo from './MicroLogo.vue';
   import MicroMenu from './MicroMenu.vue';
   import MicroHeader from './MicroHeader.vue';
   import MicroMainIframe from './MicroMainIframe.vue';
   import { useMenu } from '@/config/micro/menu';
+  import { createMicroAppRouteHelper } from '@/utils/microAppRouteHelper';
   import type { MenuItem } from '@/config/micro/menu/types.ts';
 
   // 使用菜单系统
@@ -19,6 +20,7 @@
 
   // 路由实例
   const router = useRouter();
+  const route = useRoute();
 
   // 当前应用信息
   const currentApp = computed(() => {
@@ -34,31 +36,39 @@
     };
   });
 
+  // 判断是否为相对路径微应用
+  const isRelativePathApp = computed(() => {
+    return currentApp.value?.url?.startsWith('/') || false;
+  });
+
   // 缓存当前激活的微应用
   const cacheActiveApp = (appId: string) => {
     localStorage.setItem('micro-app-active', appId);
     sessionStorage.setItem('micro-app-active', appId);
   };
 
-  // 获取缓存的激活应用
-  const getCachedActiveApp = (): string | null => {
-    // 优先使用sessionStorage（浏览器会话期间有效）
-    return sessionStorage.getItem('micro-app-active') ||
-           localStorage.getItem('micro-app-active');
-  };
-
   // 切换菜单
   const handleMenuChange = (menuItem: MenuItem) => {
     // 检查是否为微应用
     if (menuItem.meta?.isMicroApp) {
-      // 微应用菜单，设置激活状态并更新浏览器地址栏
+      // 微应用菜单，设置激活状态
       setActiveMenu(menuItem.id);
       cacheActiveApp(menuItem.id); // 缓存状态
 
-      // 更新浏览器地址栏，显示当前微应用路径
-      const newPath = `/micro-app?app=${menuItem.id}`;
-      if (router.currentRoute.value.fullPath !== newPath) {
-        router.replace(newPath);
+      // 如果是绝对路径微应用，直接跳转
+      if (menuItem.url?.startsWith('/')) {
+        console.log(`🔗 跳转到绝对路径微应用: ${menuItem.url}`);
+        router.push(menuItem.url);
+      } else {
+        // 外部URL微应用，更新浏览器地址栏
+        const helper = createMicroAppRouteHelper(router, route);
+        const rootPath = helper.getMicroAppRootPath();
+        if (rootPath) {
+          const newPath = `${rootPath}?app=${menuItem.id}`;
+          if (router.currentRoute.value.fullPath !== newPath) {
+            router.replace(newPath);
+          }
+        }
       }
     } else {
       // 本地页面菜单，直接跳转到对应路由
@@ -68,52 +78,60 @@
     }
   };
 
+  // 初始化激活菜单
   onMounted(() => {
     console.log('MicroLayout 组件已挂载，开始恢复状态...');
 
-    // 1. 优先检查URL参数中是否指定了应用
-    const urlParams = new URLSearchParams(window.location.search);
-    const appParam = urlParams.get('app');
-
+    // 从URL参数获取应用ID
+    const appParam = route.query.app as string;
     if (appParam) {
-      console.log(`从URL参数恢复应用: ${appParam}`);
-      const targetMenu = filteredMenus.value.find(menu => menu.id === appParam);
-      if (targetMenu && targetMenu.meta?.isMicroApp) {
-        setActiveMenu(appParam);
-        cacheActiveApp(appParam); // 更新缓存
-        return;
-      }
-    }
-
-    // 2. 尝试从缓存恢复状态
-    const cachedAppId = getCachedActiveApp();
-    if (cachedAppId) {
-      console.log(`从缓存恢复应用: ${cachedAppId}`);
-      const cachedMenu = filteredMenus.value.find(menu => menu.id === cachedAppId);
-      if (cachedMenu && cachedMenu.meta?.isMicroApp) {
-        setActiveMenu(cachedAppId);
-        // 更新浏览器地址栏以匹配缓存状态
-        const newPath = `/micro-app?app=${cachedAppId}`;
-        if (router.currentRoute.value.fullPath !== newPath) {
-          router.replace(newPath);
-        }
-        return;
-      }
-    }
-
-    // 3. 最后才使用默认菜单
-    console.log('使用默认微应用');
-    const defaultMicroApp = filteredMenus.value.find(menu => menu.meta?.isMicroApp);
-    if (defaultMicroApp && !activeMenuId.value) {
-      setActiveMenu(defaultMicroApp.id);
-      cacheActiveApp(defaultMicroApp.id); // 缓存默认选择
-      // 更新浏览器地址栏
-      const newPath = `/micro-app?app=${defaultMicroApp.id}`;
-      if (router.currentRoute.value.fullPath !== newPath) {
-        router.replace(newPath);
+      setActiveMenu(appParam);
+      cacheActiveApp(appParam);
+      console.log(`🎯 从URL参数设置菜单: ${appParam}`);
+    } else {
+      // 如果是嵌套路由，尝试从路径推断菜单
+      const menuFromPath = findMenuByPath(route.path);
+      if (menuFromPath) {
+        setActiveMenu(menuFromPath.id);
+        cacheActiveApp(menuFromPath.id);
+        console.log(
+          `🎯 从路径推断菜单: ${route.path} -> ${menuFromPath.title}`
+        );
+      } else {
+        // 尝试从缓存恢复
+        console.warn(`🔄 未找到菜单: ${route.query.app}`);
+        // const cachedApp = getCachedActiveApp();
+        // if (cachedApp) {
+        //   setActiveMenu(cachedApp);
+        //   console.log(`🔄 从缓存恢复菜单: ${cachedApp}`);
+        // }
       }
     }
   });
+
+  // 根据路径查找对应的菜单项（使用通用助手）
+  const findMenuByPath = (path: string): any | null => {
+    const helper = createMicroAppRouteHelper(router, route);
+    return helper.findMenuByPath(path);
+  };
+
+  // 监听路由变化，自动更新菜单状态
+  watch(
+    () => route.path,
+    newPath => {
+      console.log(`🔄 路由变化: ${newPath}`);
+
+      // 使用通用助手检查是否为微应用路由
+      const helper = createMicroAppRouteHelper(router, route);
+      if (helper.isPathInCurrentMicroApp(newPath)) {
+        const menuFromPath = findMenuByPath(newPath);
+        if (menuFromPath && menuFromPath.id !== activeMenuId.value) {
+          setActiveMenu(menuFromPath.id);
+          console.log(`🎯 路由变化自动更新菜单: ${menuFromPath.title}`);
+        }
+      }
+    }
+  );
 </script>
 
 <template>
@@ -139,14 +157,17 @@
     <div class="micro-right">
       <!-- 头部区域 -->
       <div class="micro-header-section">
-        <micro-header
-          :current-app="currentApp"
-        />
+        <micro-header :current-app="currentApp" />
       </div>
 
       <!-- 主内容区域 -->
       <div class="micro-main-section">
-        <micro-main-iframe :current-app="currentApp" />
+        <!-- 相对路径微应用使用插槽内容 -->
+        <div v-if="isRelativePathApp" class="relative-app-container">
+          <slot />
+        </div>
+        <!-- 外部URL微应用使用iframe -->
+        <micro-main-iframe v-else :current-app="currentApp" />
       </div>
     </div>
   </div>
@@ -204,6 +225,12 @@
         background: white;
         position: relative;
         z-index: 1; // 确保微应用内容不被左侧菜单覆盖
+
+        .relative-app-container {
+          width: 100%;
+          height: 100%;
+          overflow: auto;
+        }
       }
     }
   }
