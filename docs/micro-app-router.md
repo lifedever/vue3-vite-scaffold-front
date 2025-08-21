@@ -171,7 +171,7 @@ const manualRoutes = {
 
 ### 菜单配置
 
-在`menuData.ts`中配置微应用菜单：
+在`src/pages/micro-app/menuData.ts`中配置微应用菜单：
 
 ```typescript
 {

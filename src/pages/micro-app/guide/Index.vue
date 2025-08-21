@@ -161,7 +161,7 @@
             show-icon
             style="margin-bottom: 20px"
           >
-            菜单配置文件位于：<code>src/config/micro/menu/menuData.ts</code>
+            菜单配置文件位于：<code>src/pages/micro-app/menuData.ts</code>
           </el-alert>
 
           <el-tabs v-model="menuTab">
@@ -230,7 +230,7 @@
             <el-tab-pane label="完整示例" name="example">
               <div class="tab-content">
                 <h3>📝 完整配置示例</h3>
-                <pre><code>// src/config/micro/menu/menuData.ts
+                <pre><code>// src/pages/micro-app/menuData.ts
 export const localMenuData: MenuItem[] = [
   // 相对路径微应用示例
   {
@@ -500,7 +500,7 @@ touch src/pages/micro-app/my-app/Index.vue</code></pre>
 &lt;/style&gt;</code></pre>
 
                 <h4>步骤 3: 添加菜单配置</h4>
-                <pre><code>// src/config/micro/menu/menuData.ts
+                <pre><code>// src/pages/micro-app/menuData.ts
 export const localMenuData: MenuItem[] = [
   // ... 其他菜单项
   

@@ -85,7 +85,7 @@
                     </el-button>
                     <el-button
                       v-if="isRelativePath(menu.url)"
-                      @click="testComponentLoad(menu.url)"
+                      @click="testComponentLoad(menu.url!)"
                       type="success"
                       size="small"
                     >
@@ -125,8 +125,8 @@
 <script setup lang="ts">
   import { ref, onMounted } from 'vue';
   import { useRouter } from 'vue-router';
-  import { getAllMenus } from '@/config/micro/menu/config.ts';
-  import type { MenuItem } from '@/config/micro/menu/types.ts';
+  // 移除对全局菜单的依赖，调试页面应该提供自己的菜单数据或从 props 接收
+  import type { MenuItem } from '@/config/micro/menu';
 
   const router = useRouter();
 
@@ -184,13 +184,29 @@
     );
   };
 
-  // 加载微应用菜单
+  // 创建示例菜单数据用于调试
   onMounted(async () => {
     try {
-      const menus = await getAllMenus();
-      microAppMenus.value = menus.filter(menu => menu.meta?.isMicroApp);
+      // 调试页面应该自己定义示例菜单数据，而不是依赖全局菜单
+      microAppMenus.value = [
+        {
+          id: 'debug-example',
+          title: '调试示例',
+          icon: 'fa-solid fa-bug',
+          path: '/micro-app/debug/example',
+          url: '/micro-app/debug/example',
+          meta: {
+            isMicroApp: true,
+            description: '调试页面示例',
+            requireAuth: false,
+            hidden: false,
+            params: { debug: true }
+          }
+        }
+      ];
+      console.log('🔧 调试页面: 使用内置示例菜单数据');
     } catch (error) {
-      console.error('加载菜单失败:', error);
+      console.error('初始化调试菜单失败:', error);
     }
   });
 

@@ -1,5 +1,5 @@
 import { defineStore } from 'pinia';
-import type { MenuItem } from '@/config/micro/menu/types.ts';
+import type { MenuItem } from '@/config/micro/menu';
 
 interface MicroAppState {
   instance?: MenuItem;

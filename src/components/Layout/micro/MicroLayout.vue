@@ -8,16 +8,23 @@
   import { useMenu } from '@/config/micro/menu';
   import { createMicroAppRouteHelper } from '@/utils/microAppRouteHelper';
   import { useMicroAppStore } from '@/store/modules/microApp';
-  import type { MenuItem } from '@/config/micro/menu/types.ts';
+  import type { MenuItem } from '@/config/micro/menu';
 
-  // 使用菜单系统
+  interface Props {
+    /** 自定义菜单数据，如果提供则使用此数据，否则使用默认的菜单系统 */
+    menus?: MenuItem[];
+  }
+
+  const props = defineProps<Props>();
+
+  // 使用菜单系统，如果有外部菜单则传入
   const {
     filteredMenus,
     activeMenuId,
     activeMenu,
     setActiveMenu,
     getMenuParams,
-  } = useMenu();
+  } = useMenu(props.menus ? { menus: props.menus } : undefined);
 
   // 使用微应用状态管理
   const {
@@ -137,8 +144,12 @@
 
   // 根据路径查找对应的菜单项（使用通用助手）
   const findMenuByPath = (path: string): any | null => {
+    if (!filteredMenus.value || filteredMenus.value.length === 0) {
+      console.warn('⚠️ 未提供菜单数据，无法查找菜单');
+      return null;
+    }
     const helper = createMicroAppRouteHelper(router, route);
-    return helper.findMenuByPath(path);
+    return helper.findMenuByPath(path, filteredMenus.value);
   };
 
   // 监听路由变化，自动更新菜单状态

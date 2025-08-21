@@ -4,11 +4,20 @@
   import MicroLayout from './MicroLayout.vue';
   import { handleMicroAppAutoRedirect } from '@/utils/microAppRouteHelper';
   import { useMicroAppStore } from '@/store/modules/microApp.ts';
+  import type { MenuItem } from '@/config/micro/menu';
+
   /**
    * 通用的微应用页面组件
    * 任何需要微应用框架的页面都可以使用这个组件
-   * 自动处理默认路由跳转逻辑
+   * 支持通过 menus 属性自定义菜单数据，或使用默认菜单系统
    */
+
+  interface Props {
+    /** 自定义菜单数据，如果提供则使用此数据，否则使用默认的菜单系统 */
+    menus?: MenuItem[];
+  }
+
+  const props = defineProps<Props>();
 
   const microAppStore = useMicroAppStore();
   const route = useRoute();
@@ -37,13 +46,18 @@
       document.title = `微前端 - ${appParam}`;
     } else {
       // 没有app参数，尝试自动跳转到第一个菜单（相对路径微应用）
-      await handleMicroAppAutoRedirect(router, route);
+      // 必须有自定义菜单才能进行自动跳转
+      if (props.menus && props.menus.length > 0) {
+        await handleMicroAppAutoRedirect(router, route, props.menus);
+      } else {
+        console.warn('⚠️ 未提供自定义菜单数据，无法进行自动跳转');
+      }
     }
   });
 </script>
 
 <template>
-  <micro-layout>
+  <micro-layout :menus="props.menus">
     <!-- 微应用子路由占位符 -->
     <slot>
       <router-view />

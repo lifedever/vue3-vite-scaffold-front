@@ -1,5 +1,5 @@
 <script setup lang="ts">
-  import type { MenuItem } from '@/config/micro/menu/types.ts';
+  import type { MenuItem } from '@/config/micro/menu';
   import FontAwesomeIcon from '@/components/FontAwesome/vue/FontAwesomeIcon.vue';
 
   interface Props {

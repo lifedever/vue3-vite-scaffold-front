@@ -5,7 +5,7 @@ const constantRoutes: RouteRecordRaw[] = [
   {
     name: 'Index',
     path: '/',
-    redirect: '/micro-app'
+    redirect: '/dashboard'
   },
   {
     path: '/:pathMatch(.*)*',

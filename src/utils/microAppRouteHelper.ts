@@ -1,7 +1,6 @@
 import type { Router, RouteLocationNormalizedLoaded } from 'vue-router';
-import { getMenuData } from '@/config/micro/menu/menuData';
 import { useMicroAppStore } from '@/store/modules/microApp.ts';
-import type { MenuItem } from '@/config/micro/menu/types';
+import type { MenuItem } from '@/config/micro/menu';
 
 /**
  * 微应用路由助手类
@@ -64,9 +63,10 @@ export class MicroAppRouteHelper {
 
   /**
    * 查找第一个可访问的菜单项
+   * @param menuData 必须传入菜单数据，不再支持全局菜单回退
    */
-  findFirstAccessibleMenu(menuData?: MenuItem[]): MenuItem | null {
-    const menus = menuData || getMenuData();
+  findFirstAccessibleMenu(menuData: MenuItem[]): MenuItem | null {
+    const menus = menuData;
 
     const searchInMenus = (menus: MenuItem[]): MenuItem | null => {
       for (const menu of menus) {
@@ -92,11 +92,12 @@ export class MicroAppRouteHelper {
 
   /**
    * 自动跳转到第一个菜单项
+   * @param menuData 必须传入菜单数据，不再支持全局菜单回退
    */
-  async redirectToFirstMenu(): Promise<boolean> {
+  async redirectToFirstMenu(menuData: MenuItem[]): Promise<boolean> {
     try {
-      const menuData = getMenuData();
       console.log('📋 微应用菜单数据:', menuData);
+      console.log('🎯 使用传入的菜单数据');
 
       // 查找第一个可访问的菜单项
       const firstMenu = this.findFirstAccessibleMenu(menuData);
@@ -140,9 +141,11 @@ export class MicroAppRouteHelper {
 
   /**
    * 根据路径查找对应的菜单项
+   * @param path 路径
+   * @param menuData 必须传入菜单数据，不再支持全局菜单回退
    */
-  findMenuByPath(path: string, menuData?: MenuItem[]): MenuItem | null {
-    const menus = menuData || getMenuData();
+  findMenuByPath(path: string, menuData: MenuItem[]): MenuItem | null {
+    const menus = menuData;
     const rootPath = this.getMicroAppRootPath();
 
     if (!rootPath) return null;
@@ -188,21 +191,30 @@ export function createMicroAppRouteHelper(
 /**
  * 通用的微应用自动跳转逻辑
  * 可以在任何微应用框架页面中使用
+ * @param router 路由实例
+ * @param currentRoute 当前路由
+ * @param menuData 必须传入菜单数据，不再支持全局菜单回退
  */
 export async function handleMicroAppAutoRedirect(
   router: Router,
-  currentRoute: RouteLocationNormalizedLoaded
+  currentRoute: RouteLocationNormalizedLoaded,
+  menuData: MenuItem[]
 ): Promise<boolean> {
   console.log('🚀 开始处理微应用自动跳转逻辑');
   console.log(`📍 当前路由: ${currentRoute.path}`);
   console.log(`🏷️ 路由meta:`, currentRoute.meta);
+
+  if (!menuData || menuData.length === 0) {
+    console.error('❌ 未提供菜单数据，无法进行自动跳转');
+    return false;
+  }
 
   const helper = createMicroAppRouteHelper(router, currentRoute);
 
   // 只有在微应用根路径时才自动跳转
   if (helper.isAtMicroAppRoot()) {
     console.log('✅ 确认为微应用根路径，开始自动跳转');
-    return await helper.redirectToFirstMenu();
+    return await helper.redirectToFirstMenu(menuData);
   } else {
     console.log('❌ 不是微应用根路径，跳过自动跳转');
   }

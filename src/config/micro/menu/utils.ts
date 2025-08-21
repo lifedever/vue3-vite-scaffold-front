@@ -2,6 +2,10 @@ import type { MenuItem } from './types.ts';
 
 // 菜单工具函数
 export class MenuUtils {
+  // 根据ID查找菜单项
+  static findMenuById(menus: MenuItem[], id: string): MenuItem | undefined {
+    return menus.find(menu => menu.id === id);
+  }
   // 扁平化菜单结构
   static flattenMenus(menus: MenuItem[]): MenuItem[] {
     const result: MenuItem[] = [];
@@ -130,12 +134,10 @@ export class MenuUtils {
     return breadcrumb;
   }
 
-  // 排序菜单
+  // 排序菜单（按标题字母顺序）
   static sortMenus(menus: MenuItem[]): MenuItem[] {
     return menus.sort((a, b) => {
-      const orderA = a.meta?.order || 999;
-      const orderB = b.meta?.order || 999;
-      return orderA - orderB;
+      return a.title.localeCompare(b.title);
     });
   }
 }
