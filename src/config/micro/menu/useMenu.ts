@@ -1,10 +1,6 @@
 import { computed, readonly, ref, watch } from 'vue';
 import type { MenuConfig, MenuItem } from './types.ts';
-import {
-  findMenuById,
-  getAllMenus,
-  menuConfig,
-} from './config.ts';
+import { findMenuById, getAllMenus, menuConfig, } from './config.ts';
 import MenuUtils from './utils.ts';
 import { microAppStateManager } from '@/utils/microAppState.ts';
 
@@ -19,8 +15,8 @@ const menuLoading = ref<boolean>(false);
 const loadMenus = async () => {
   try {
     menuLoading.value = true;
-    const menus = await getAllMenus();
-    menuItems.value = menus;
+
+    menuItems.value = await getAllMenus();
 
     // 初始化菜单状态
     initializeMenuState();

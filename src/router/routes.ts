@@ -6,7 +6,6 @@ const constantRoutes: RouteRecordRaw[] = [
     name: 'Index',
     path: '/',
     redirect: '/micro-app'
-    // component: () => import('@/pages/index/Index.vue')
   },
   {
     path: '/:pathMatch(.*)*',
