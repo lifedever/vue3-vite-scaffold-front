@@ -30,6 +30,10 @@
             <span class="label">标题:</span>
             <span>{{ currentInstance?.title }}</span>
           </div>
+          <div class="info-item">
+            <span class="label">信息:</span>
+            <span>{{ currentInstance }}</span>
+          </div>
         </div>
       </div>
     </el-card>
